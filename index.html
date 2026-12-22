@@ -76,9 +76,197 @@ nav .brief small{display:block;font-size:13px;letter-spacing:.4px;font-weight:40
 #graph.magnify{overflow-x:auto;overscroll-behavior-x:contain}#graph.magnify svg{width:max(730px, 175vw);max-width:850px}}
 @media screen and (max-width:365px){#shortcut:not([hidden]){gap:3px}#shortcut span{margin-right:0}#shortcut button{min-width:32px;padding:7px 6px}}
 @media print{#shortcut:not([hidden]),.open-detail{display:none!important}}
+
+/* 训练入口在阅读模式中始终可见。 */
+#openSprint{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ padding:9px 11px;border:1px solid #efd0b9;color:#994014;background:#fff3e8;
+ font-size:14px;white-space:nowrap;line-height:1.6;font-variant-numeric:tabular-nums;
+}
+#openSprint[data-status="running"]{color:#00695f;border-color:#91c9ba;background:#e4f4ef}
+#openSprint[data-status="done"],#openSprint.urgent{background:#a43d12;color:white;border-color:#a43d12}
+#openSprint:hover{box-shadow:inset 0 0 0 1px currentColor}
+#sprint{margin:0;min-height:100vh;padding-bottom:26px}
+#sprint [hidden],#study[hidden],#sprint[hidden]{display:none!important}
+#sprint button{line-height:1.45}
+.track,.drillWrap{max-width:800px;margin:auto}
+.track{
+ position:sticky;top:0;z-index:3;padding:12px 24px 13px;background:#fff;
+ border:1px solid #d4e3e4;border-top:0;border-radius:0 0 14px 14px;
+ box-shadow:0 5px 16px #13364708;
+}
+.trackTop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#backStudy{justify-self:start;font-size:15px;color:var(--s);padding:7px 8px;margin-left:-8px}
+.track h1{margin:0;font-size:19px;letter-spacing:.3px}
+#runState{justify-self:end;color:#516877;font-size:13px;font-weight:600;padding:3px 10px;border-radius:18px;background:#edf3f5}
+#sprint[data-status="running"] #runState{background:#dfefe9;color:#006358}
+#sprint[data-status="paused"] #runState,#sprint[data-status="done"] #runState{background:#fff0e5;color:#993d14}
+.stopwatch{display:grid;grid-template-columns:1fr 1fr 1.6fr;align-items:center;padding:13px 0 14px}
+.digits{display:flex;flex-direction:column;gap:3px;line-height:1.35}
+.digits+.digits{padding-left:26px;border-left:1px solid var(--l)}
+.digits span{color:#405e6f;font-size:14px}
+.digits strong{font:700 36px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:.1px;font-variant-numeric:tabular-nums}
+#stageLeft{color:var(--s)}
+#sprint.urgent #stageLeft,#sprint[data-status="done"] .digits strong{color:#ac4316}
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+#timerToggle,#timerReset{padding:11px 17px;font-size:16px;white-space:nowrap}
+#timerToggle{background:var(--s);color:white;min-width:111px}
+#timerToggle:hover{background:#075348}
+#timerReset{border:1px solid #b9ced3;color:#355363}
+.meter{background:#e2edee;height:5px;border-radius:3px;overflow:hidden}
+#elapsedFill{height:100%;width:0;background:#007765;border-radius:inherit}
+#stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+#stages button{min-width:0;padding:7px 1px;border:1px solid transparent;color:#3e596a;font-size:15px;line-height:1.4}
+#stages button small{margin-left:7px;font-size:13px;font-weight:400}
+#stages button.live{border-color:#79b9a6;color:#00695f}
+#stages button[aria-current="true"]{background:#e2f2ed;color:#005e55}
+#stages button[aria-current="true"].live{background:#00695f;color:#fff;border-color:#00695f}
+#stageMessage{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#4d6471;font-size:14px;line-height:1.65;margin:14px 4px}
+#currentStage{flex:none;padding:6px 10px;background:#e2f2ed;color:var(--s);font-size:14px}
+#sprint[data-status="done"] #stageMessage,#transient{color:#9c4017;font-weight:600}
+.drill{border:1px solid #d4e3e4;background:white;padding:22px 26px 15px;border-radius:14px;font-size:17px;line-height:1.78;overflow-wrap:anywhere}
+.drillHead,.drillFoot,.references{display:flex;align-items:center;gap:8px}
+.drillHead,.drillFoot{justify-content:space-between}
+.drillHead h2{font-size:22px;line-height:1.45;margin:0}
+.drillHead h2 span{font:600 15px/1.2 Arial,sans-serif;margin-right:10px;color:var(--s);vertical-align:middle}
+.drillHead button,.drillFoot button,.references button{color:var(--s);padding:7px 10px;font-size:15px}
+.drillHead button{flex:none;border:1px solid #c5d9db;font-size:14px}
+.drill .prompt{margin:5px 0 14px;color:#526b77;font-size:15px}
+.drill p{margin:8px 0}
+.drill b{color:var(--s)}
+.drill .rule{padding:10px 16px;border-radius:0 8px 8px 0;border-left:3px solid var(--s);background:#edf7f3}
+.drill .rule p{margin:4px 0}
+.drill .note{color:#994219;font-size:15px;margin:12px 0}
+.drill .stem{margin:18px 0 14px}
+.drill .stem b{margin-right:10px}
+.drill details{border-top:1px solid #d5e4e5}
+.drill summary{font-weight:600;color:#20587e;cursor:pointer;padding:12px 0;line-height:1.65}
+.drill summary:focus-visible{outline:2px solid #85b8d2}
+.drill details[open] summary{color:var(--s)}
+.drill details p{border-left:3px solid #bee3d8;margin:0 0 12px;padding-left:13px}
+.references{border-top:1px solid #d5e4e5;padding:14px 0 6px;font-size:14px;color:#456371;flex-wrap:wrap}
+.references button{background:#f1f6f7;font-size:14px}
+.references button:hover{background:#dbf0e9}
+.drillFoot{margin-top:10px}
+.drillFoot button:last-child{background:#e5f4ef}
+.sprintTip{font-size:13px;margin:15px 5px;color:#516c79}
+#resetDialog{color:var(--ink);max-width:min(380px,90vw);border:none;padding:22px 24px;border-radius:13px}
+#resetDialog::backdrop{background:#152f4277}
+#resetDialog h2{margin:0;font-size:20px}
+#resetDialog p{font-size:16px}
+#resetDialog div{display:flex;justify-content:flex-end;gap:12px}
+#clearTimer{background:#a83e12;color:#fff}
+@media (max-width:1180px) and (min-width:1051px), (max-width:850px) and (min-width:761px){
+ header{padding:9px;gap:6px}#tabs button{min-width:0;padding-inline:6px}
+ #openSprint{padding-inline:7px}#move button{padding-inline:6px;min-width:30px}
+}
+@media(max-width:820px){
+ .track{border-radius:0;border-left:none;border-right:none;padding:7px 14px 10px}
+ .drillWrap{padding:0 12px}
+ .stopwatch{padding:8px 0 11px}
+ .drill{padding:16px}
+}
+@media(max-width:760px){
+ header{grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:5px}
+ #openSprint{grid-area:1/4;padding:5px 6px;gap:3px;font-size:13px;min-width:94px}
+ #openSprint svg{width:15px;height:15px}
+ #tabs{grid-area:2/1/3/4}#reveal{grid-area:2/4}
+ #name{font-size:13px}
+}
+@media(max-width:625px){
+ #stages{gap:3px;margin-top:8px}#stages button{padding:4px 0;font-size:14px}#stages button small{display:block;font-size:12px;margin-left:0}
+ .track h1{font-size:17px}#backStudy{font-size:14px}#runState{font-size:12px;padding:3px 7px}
+ .stopwatch{grid-template-columns:1fr 1.09fr auto}
+ .digits strong{font-size:27px}.digits span{font-size:12px}
+ .digits+.digits{padding-left:12px}
+ #timerToggle,#timerReset{font-size:14px;padding:10px;min-width:0}
+ .actions{gap:5px}
+ #stageMessage{font-size:13px;margin:10px 2px}
+ .drill{font-size:16px}.drillHead h2{font-size:19px}
+ .drillHead h2 span{font-size:13px;margin-right:6px}
+ .drill .rule{padding:8px 11px}.drill .note,.drill .prompt{font-size:14px}
+ .drillHead button{font-size:13px;padding:7px}
+}
+@media(max-width:365px){
+ .track{padding-inline:9px}.drillWrap{padding:0 8px}.drill{padding:13px}
+ .digits strong{font-size:23px}.digits+.digits{padding-left:7px}
+ #timerToggle,#timerReset{font-size:13px;padding:9px 7px}
+ #openSprint svg{display:none}#openSprint{min-width:80px}
+ header{column-gap:3px}#mobile{padding-inline:2px}
+}
+@media screen and (max-height:540px){.track{position:static}}
+@media print{
+ #openSprint,.track,#stageMessage,.drillFoot,.references,.hideRule,.sprintTip{display:none!important}
+ #sprint .drill,#sprint .rule{display:block!important}#sprint .drill{break-before:page;border:0;border-radius:0}
+ #sprint .drill:first-of-type{break-before:auto}#sprint details{break-inside:avoid}
+}
+/* 一次只练一个动作。手机上分两行列出 8 个计时段。 */
+#stages{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#stages button{padding:5px 1px;font-size:14px}
+#stages button small{display:block;margin:0;font-size:12px}
+#stages button:nth-child(3):not(.live):not([aria-current=true]),#stages button:nth-child(6):not(.live):not([aria-current=true]){color:#70818a}
+.stopwatch{grid-template-columns:1.35fr 1fr 1.55fr}
+.stepMenu,.stepMarks,.guides,#practiceTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stepMenu,#practiceTools{justify-content:space-between}
+.stepMenu{margin-bottom:15px;color:#536b7a;font-size:14px}
+.stepMarks button{color:#415d70;background:#eff4f6;padding:6px 10px;font-size:14px;min-width:33px}
+.stepMarks .pass{background:#e1f4ec;color:#00695f}
+.stepMarks .retry{background:#fff1e3;color:#a34211}
+.stepMarks button[aria-current="true"]{background:#163e51;color:white}
+.drill h2{font-size:21px;margin:0;line-height:1.45}
+.drillHead{margin:2px 0 14px}
+.checkRow{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.checkRow label{flex:1;min-width:95px;font-size:14px;color:#38586b;font-weight:600}
+.checkRow input{font-size:17px;margin:3px 0 0;padding:9px 11px;border-color:#b2c8cf}
+.checkRow .verify,.ahead{color:#fff;background:#00695f;padding:11px 22px;font-size:16px}
+.choices{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.choices button{text-align:left;border:1px solid #cbdbdf;font-size:16px;padding:11px 14px;font-weight:500}
+.result,.oneHint,.answerSteps{font-size:16px;line-height:1.7;padding:10px 14px;border-radius:7px;margin:9px 0}
+.drill .answerSteps p{margin:5px 0}
+.checkRow .yes,.result.yes{background:#e6f6ef;border-color:#5ca994;color:#00695f}
+.checkRow .no,.checkRow input[aria-invalid=true],.result.no,.oneHint{background:#fff2e8;color:#923d14;border-color:#c57745}
+.answerSteps{background:#edf4f9;color:#184660}
+.guides button,#practiceTools button{font-size:14px;padding:8px 12px;background:#edf3f7;color:#194f73}
+.guides button:hover,#practiceTools button:hover{background:#e0eef6}
+.drillFoot{border-top:1px solid var(--l);padding-top:12px;margin-top:16px}
+.drillFoot button:last-child{color:white;background:#00695f;padding:10px 16px}
+#practiceTools{margin-top:10px}
+#practiceTools #retryMistakes{color:#933f19;background:#fff0df}
+#practiceTools #reviewChapter{background:transparent;text-align:left;margin-left:auto}
+#sprintTip{color:#38586b}
+@media(max-width:625px){
+ #stages{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:8px}
+ #stages button{font-size:13px;padding:6px 0}
+ #stages button small{display:inline;margin-left:4px;font-size:11px}
+ .stopwatch{grid-template-columns:1.38fr 1.02fr auto;gap:2px;padding:5px 0 9px}
+ .digits strong{font-size:clamp(21px,6vw,28px);letter-spacing:0}
+ .digits+.digits{padding-left:10px}
+ #timerToggle,#timerReset{padding:10px 8px}
+ .stepMarks{gap:4px}.stepMarks button{min-width:28px;padding:6px 5px;font-size:13px}
+ .stepMenu{font-size:12px;margin-bottom:12px}
+ .drill h2{font-size:18px}.drillHead{margin-bottom:10px}
+ .drill .stem{margin:12px 0}
+ .checkRow{gap:6px}.checkRow label{min-width:90px;font-size:13px}
+ .checkRow input{padding:8px}.checkRow .verify{padding:10px 14px;font-size:15px}
+ .guides{gap:5px}.guides button{padding:8px 10px}
+ .result,.oneHint,.answerSteps{font-size:15px}
+}
+@media(max-width:365px){
+ #timerToggle,#timerReset{font-size:13px;padding:9px 6px}
+ #stages button small{display:block;margin:0;font-size:11px}
+ #stages button{padding:3px 0}
+ .stepMarks{gap:3px}.stepMarks button{min-width:24px}
+ .digits+.digits{padding-left:5px}
+ .checkRow .verify{padding-inline:11px}
+ .drill h2{font-size:17px}
+ .guides button{padding:7px 8px;font-size:13px}
+}
+@media(max-height:600px){.track{position:static}}
 </style>
 </head>
-<body><div id="mask"></div>
+<body>
+<div id="study">
+<div id="mask"></div>
 <aside id="side"><div id="sideTop"><strong>宏观经济学<small>6 图 · 20 讲</small></strong><button id="exit" aria-label="关闭目录">✕</button></div>
 <input type="search" id="find" placeholder="搜专题、公式或易错点" aria-label="搜索专题">
 <nav id="list" aria-label="专题目录"></nav><div id="dict">← →　切换专题<br>点击遮挡处，逐条查看结论</div></aside>
@@ -87,8 +275,69 @@ nav .brief small{display:block;font-size:13px;letter-spacing:.4px;font-weight:40
 <div id="move"><button id="prev" aria-label="上一专题">←</button><span id="pos"></span><button id="next" aria-label="下一专题">→</button></div>
 <div id="tabs"><button data-state="0">极简回忆</button><button data-state="1">学习导图</button><button data-state="2">详细讲解</button></div>
 <button id="reveal" aria-pressed="false">遮住结论</button>
+<button id="openSprint" title="2 小时抢分训练" aria-label="2 小时抢分训练">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="14" r="8.5"/><path d="M10 2h4M12 2v3M18 7l2-2M12 10v4l3 2"/>
+  </svg>
+  <span id="quickText">2 小时抢分</span>
+</button>
 </header>
 <div id="shortcut" aria-label="本图对应详解"></div><div id="desk"><div id="graph"></div><article id="reader" hidden></article></div>
+</main>
+</div>
+<main id="sprint" hidden>
+  <div class="track">
+    <div class="trackTop">
+      <button id="backStudy">← 阅读器</button>
+      <h1>2 小时抢分</h1>
+      <span id="runState">未开始</span>
+    </div>
+    <div class="stopwatch">
+      <div class="digits">
+        <span>全程剩余</span>
+        <strong id="totalLeft" role="timer" aria-label="全程剩余">02:00:00</strong>
+      </div>
+      <div class="digits">
+        <span id="stageName">核算剩余</span>
+        <strong id="stageLeft" role="timer" aria-labelledby="stageName">20:00</strong>
+      </div>
+      <div class="actions">
+        <button id="timerToggle">开始计时</button>
+        <button id="timerReset" disabled>重置</button>
+      </div>
+    </div>
+    <div class="meter" role="progressbar" aria-label="已用时间" aria-valuemin="0" aria-valuemax="7200" aria-valuenow="0">
+      <div id="elapsedFill"></div>
+    </div>
+    <div id="stages" role="group" aria-label="浏览训练内容，不改变倒计时">
+      <button data-minutes="20" data-label="核算" aria-controls="exercise">核算<small>20 分钟</small></button>
+      <button data-minutes="15" data-label="均衡" aria-controls="exercise">均衡<small>15 分钟</small></button>
+      <button data-minutes="5" data-label="休息" aria-controls="exercise">休息<small>5 分钟</small></button>
+      <button data-minutes="15" data-label="乘数" aria-controls="exercise">乘数<small>15 分钟</small></button>
+      <button data-minutes="25" data-label="IS–LM" aria-controls="exercise">IS–LM<small>25 分钟</small></button>
+      <button data-minutes="5" data-label="休息" aria-controls="exercise">休息<small>5 分钟</small></button>
+      <button data-minutes="20" data-label="简答" aria-controls="exercise">简答<small>20 分钟</small></button>
+      <button data-minutes="15" data-label="复练" aria-controls="exercise">复练<small>15 分钟</small></button>
+    </div>
+  </div>
+  <div class="drillWrap">
+    <div id="stageMessage"><span id="notice" role="status"></span><button id="currentStage" hidden>回到计时段</button></div>
+    <p id="transient" hidden>当前浏览器无法保存进度，请保持页面打开。</p>
+    <section class="drill" id="exercise" aria-label="分步练习">
+      <div class="stepMenu" id="stepMenu"></div>
+      <div id="question"></div>
+    </section>
+    <div id="practiceTools">
+      <button id="retryMistakes" hidden></button>
+      <button id="reviewChapter" hidden></button>
+    </div>
+    <div class="sprintTip">110 分钟练习，另有两次 5 分钟休息。请另外预留赴考时间。题目据历年卷改编。</div>
+  </div>
+  <dialog id="resetDialog" aria-labelledby="resetHeading">
+    <h2 id="resetHeading">重置这次训练？</h2>
+    <p>倒计时会回到 02:00:00，答题进度和错题记录也会清空。</p>
+    <div><button id="cancelReset" autofocus>取消</button><button id="clearTimer">确认重置</button></div>
+  </dialog>
 </main>
 <script>
 // 详细学习版按专题顺序排列。words 依次保存问题、导语、各节内容和易错点。
@@ -3559,8 +3808,28 @@ function draw(){
  const current=$('list').querySelector('[aria-current=true]');if(current&&current.offsetParent){let b=current.getBoundingClientRect();if(b.bottom>innerHeight||b.top<0)$('side').scrollTop+=b.top-190}
  window.scrollTo(0,0);
 }
-function go(j,v){if(j<0||j>=DB.length||v<0||v>2)return;cur=j;mode=v;if(v!==0)covered=false;history.replaceState(null,'','#'+num(j)+'-'+v);draw()}
-function readHash(){let m=location.hash.match(/^#(\d\d)-([012])$/);if(m&&+m[1]>=1&&+m[1]<=DB.length){cur=+m[1]-1;mode=+m[2]}draw()}
+function go(j,v,addHistory=false){
+ if(j<0||j>=DB.length||v<0||v>2)return;
+ leaveSprint();
+ cur=j;mode=v;
+ if(v!==0)covered=false;
+ history[addHistory?'pushState':'replaceState'](null,'','#'+num(j)+'-'+v);
+ draw();
+}
+function readHash(){
+ const ref=location.hash;
+ const sprintRef=ref.match(/^#sprint(?:-([1-8]))?$/);
+ const legacy=ref.match(/^#p([1-5])$/);
+ if(sprintRef || legacy || (!ref && document.body.dataset.entry==='sprint')){
+   const number=sprintRef?.[1]||(legacy ? [1,4,5,7,8][Number(legacy[1])-1] : null);
+   enterSprint(number?Number(number)-1:null);
+   return;
+ }
+ leaveSprint();
+ const m=ref.match(/^#(\d\d)-([012])$/);
+ if(m&&+m[1]>=1&&+m[1]<=DB.length){cur=+m[1]-1;mode=+m[2]}
+ draw();
+}
 function turn(d){if(mode===0){const s=SHEETS[which()+d];if(s)go(s.ids[0],0)}else go(cur+d,mode)}
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 $('reveal').onclick=()=>{if(mode!==0)return go(cur,0);covered=!covered;if(covered)document.querySelectorAll('.veil.shown').forEach(r=>r.classList.remove('shown'));applyCover()};
@@ -3568,11 +3837,1115 @@ $('find').oninput=directory;$('find').onkeydown=e=>{if(e.key==='Enter')$('list')
 $('mobile').onclick=()=>document.body.classList.add('open');$('exit').onclick=$('mask').onclick=closeMenu;
 tabs.forEach(t=>t.onclick=()=>go(cur,+t.dataset.state));
 addEventListener('keydown',e=>{
+ if(!$('sprint').hidden)return;
  if(e.key==='Escape'){closeMenu();$('find').blur();return}
  if(e.target===$('find')||e.ctrlKey||e.metaKey||e.altKey||document.body.classList.contains('open'))return;
  if(e.key==='ArrowRight')turn(1);else if(e.key==='ArrowLeft')turn(-1);
  if(e.key===' '&&mode===0&&e.target.tagName!=='BUTTON'){e.preventDefault();$('reveal').click()}
 });
-addEventListener('hashchange',readHash);readHash()
+// 每题只练一个动作。时间单位为分钟，选项下标从 0 开始。
+const plan = [
+  {
+    "label": "核算",
+    "minutes": 20,
+    "cue": "先抄绿框一次。遮住后再算，忘了就点一句提示。",
+    "steps": [
+      {
+        "minutes": 3,
+        "chapter": 1,
+        "title": "净投资先补回折旧",
+        "model": "总投资＝净投资＋折旧|例如净投资 80、折旧 20，总投资就是 100。",
+        "prompt": "现在换一组数。净投资 130，折旧 60，求总投资。",
+        "hint": "题目给的是“净”，把折旧加回去。",
+        "answer": [
+          "总投资＝130＋60＝190。",
+          "题目若已给总投资，直接用，不再加折旧。"
+        ],
+        "fields": [
+          [
+            "总投资",
+            190
+          ]
+        ]
+      },
+      {
+        "minutes": 4,
+        "chapter": 1,
+        "title": "算 GDP，只加四项",
+        "model": "GDP＝消费＋总投资＋政府购买＋净出口|净出口＝出口−进口。",
+        "prompt": "消费 700，总投资 190，政府购买 220，净出口 20，政府转移支付 100。求 GDP。",
+        "hint": "转移支付不属于政府购买。把另外四项相加。",
+        "answer": [
+          "GDP＝700＋190＋220＋20＝1130。",
+          "政府给居民补助时没有买进产品。居民拿补助消费时，支出才计入消费。"
+        ],
+        "fields": [
+          [
+            "GDP",
+            1130
+          ]
+        ]
+      },
+      {
+        "minutes": 4,
+        "chapter": 1,
+        "title": "扣折旧，再处理税和补贴",
+        "model": "国内生产净值 NDP＝GDP−折旧|国民收入 NI＝NDP＋国外净要素收入−企业间接税＋生产补贴",
+        "prompt": "GDP 为 1130，折旧 60，间接税 80。国外净要素收入和生产补贴均为零。",
+        "hint": "先减 60。再用刚得到的数减 80。",
+        "answer": [
+          "NDP＝1130−60＝1070。",
+          "NI＝1070−80＝990。",
+          "若求国民生产总值，GNP＝GDP＋国外净要素收入。国民生产净值 NNP＝GNP−折旧。"
+        ],
+        "fields": [
+          [
+            "NDP",
+            1070
+          ],
+          [
+            "NI",
+            990
+          ]
+        ]
+      },
+      {
+        "minutes": 4,
+        "chapter": 1,
+        "title": "个人到手的钱，最后扣个税",
+        "model": "个人收入 PI＝NI−公司所得税−未分配利润−个人社保缴费＋政府给个人的转移支付|可支配收入 DPI＝PI−个人所得税",
+        "prompt": "NI 为 990，公司所得税 65，未分配利润 90，居民补助 100，个人所得税 85，社保缴费为零。",
+        "hint": "先从 990 里扣掉公司的两项，再加居民补助。85 留到最后。",
+        "answer": [
+          "PI＝990−65−90＋100＝935。",
+          "DPI＝935−85＝850。",
+          "政府补给企业生产的钱用在 NI。补给居民的钱用在 PI。"
+        ],
+        "fields": [
+          [
+            "PI",
+            935
+          ],
+          [
+            "DPI",
+            850
+          ]
+        ]
+      },
+      {
+        "minutes": 3,
+        "chapter": 1,
+        "title": "看到工资和租金，直接算 NI",
+        "model": "NI＝工资＋租金＋利息＋公司税前利润＋非公司企业主收入|公司利润中已含红利。",
+        "prompt": "工资 500，租金 140，利息 25，公司税前利润 250，非公司企业主收入 200，红利 100。均按本国居民口径计算，求 NI。",
+        "hint": "只加前五项。红利不能重复加。",
+        "answer": [
+          "NI＝500＋140＋25＋250＋200＝1115。",
+          "若接着求 PI，只给公司税前利润和红利，可以用“减公司税前利润、加红利”代替“减公司所得税、减未分配利润”。社保和居民补助照常处理。"
+        ],
+        "fields": [
+          [
+            "NI",
+            1115
+          ]
+        ]
+      },
+      {
+        "minutes": 2,
+        "chapter": 1,
+        "title": "合上笔记，再算一次 GDP",
+        "model": "",
+        "prompt": "消费 700，净投资 130，折旧 60，政府购买 220，净出口 20，居民补助 100。求 GDP。",
+        "hint": "把净投资换成总投资。补助先不管。",
+        "answer": [
+          "总投资＝130＋60＝190。",
+          "GDP＝700＋190＋220＋20＝1130。",
+          "现在在纸上写出从 GDP 到 DPI 的五个字母组合。"
+        ],
+        "fields": [
+          [
+            "GDP",
+            1130
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "均衡",
+    "minutes": 15,
+    "cue": "只练移项和代回。先写第一行，算不完也要留下列式。",
+    "steps": [
+      {
+        "minutes": 4,
+        "chapter": 6,
+        "title": "把含 Y 的项移到一起",
+        "model": "两部门均衡时，收入 Y＝消费 C＋计划投资 I。|例如 Y＝40＋0.8Y＋20，移项后 0.2Y＝60，所以 Y＝300。",
+        "prompt": "消费 C＝100＋0.8Y，计划投资 I＝50。求均衡收入 Y。",
+        "hint": "写 Y＝100＋0.8Y＋50。左边的 Y 相当于 1 个 Y。",
+        "answer": [
+          "把 0.8Y 移到左边，得到 (1−0.8)Y＝100＋50。",
+          "0.2Y＝150，所以 Y＝150÷0.2＝750。"
+        ],
+        "fields": [
+          [
+            "均衡收入 Y",
+            750
+          ]
+        ]
+      },
+      {
+        "minutes": 3,
+        "chapter": 4,
+        "title": "把收入代回去，剩下的是储蓄",
+        "model": "两部门中，储蓄 S＝收入 Y−消费 C。",
+        "prompt": "已知均衡收入为 750，消费 C＝100＋0.8Y。求消费和储蓄。",
+        "hint": "先把式子中的 Y 改写成 750，再用 750 减消费。",
+        "answer": [
+          "C＝100＋0.8×750＝700。",
+          "S＝750−700＝50。两部门均衡时，储蓄等于计划投资。"
+        ],
+        "fields": [
+          [
+            "消费 C",
+            700
+          ],
+          [
+            "储蓄 S",
+            50
+          ]
+        ]
+      },
+      {
+        "minutes": 4,
+        "chapter": 6,
+        "title": "问意外存货，代实际产出",
+        "model": "意外存货＝实际产出−当期计划支出|两部门计划支出＝消费＋计划投资。",
+        "prompt": "C＝100＋0.8Y，计划投资 50。均衡收入 750，但本期实际产出是 800。求意外存货变动量。",
+        "hint": "算消费时用实际的 800。不要直接拿 800 减 750。",
+        "answer": [
+          "当期消费＝100＋0.8×800＝740。",
+          "意外存货＝800−740−50＝10。正数表示积压，企业倾向减产。负数表示动用库存，企业倾向增产。"
+        ],
+        "fields": [
+          [
+            "意外存货",
+            10
+          ]
+        ]
+      },
+      {
+        "minutes": 4,
+        "chapter": 6,
+        "title": "换个数字，自己列式",
+        "model": "",
+        "prompt": "两部门经济中 C＝80＋0.8Y，计划投资 I＝20。先在纸上列式，再填均衡收入和储蓄。",
+        "hint": "先写 Y＝C＋I。两部门均衡时 S＝I。",
+        "answer": [
+          "Y＝80＋0.8Y＋20，所以 0.2Y＝100，Y＝500。",
+          "消费＝480，储蓄＝500−480＝20。"
+        ],
+        "fields": [
+          [
+            "收入 Y",
+            500
+          ],
+          [
+            "储蓄 S",
+            20
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "休息",
+    "minutes": 5,
+    "cue": "放下笔，喝口水。倒计时继续，剩余时间归零后自动进入乘数。",
+    "steps": []
+  },
+  {
+    "label": "乘数",
+    "minutes": 15,
+    "cue": "先回想核算，再分清是投资变了，还是银行准备率变了。",
+    "steps": [
+      {
+        "minutes": 2,
+        "chapter": 1,
+        "title": "隔一会儿，再认一次补贴",
+        "model": "",
+        "prompt": "政府向居民发放失业救济。按旧卷核算口径，这笔钱在哪一步加？",
+        "hint": "先看钱给了谁，再看政府有没有买到产品。",
+        "answer": [
+          "救济发给个人，算 PI 时加上。",
+          "政府购买计入 GDP。企业生产补贴在从 NNP 推到 NI 时加。"
+        ],
+        "options": [
+          "作为政府购买加进 GDP",
+          "作为企业生产补贴加进 NI",
+          "作为转移支付加进 PI"
+        ],
+        "correct": 2
+      },
+      {
+        "minutes": 5,
+        "chapter": 8,
+        "title": "投资变化，收入跟着变多少",
+        "model": "简单两部门下，投资乘数＝1÷(1−b)。b 是边际消费倾向。|收入增量＝投资增量×投资乘数。",
+        "prompt": "C＝100＋0.8Y，投资从 300 亿元增加到 600 亿元。求投资乘数和收入增加额。",
+        "hint": "b 是 Y 前面的 0.8。投资增量用新数减旧数。",
+        "answer": [
+          "乘数＝1÷(1−0.8)＝5。",
+          "投资增加 600−300＝300。收入增加 300×5＝1500 亿元。",
+          "若题目改给储蓄函数 S＝−100＋0.2Y，直接用 0.2 作分母。"
+        ],
+        "fields": [
+          [
+            "投资乘数",
+            5
+          ],
+          [
+            "收入增加额（亿元）",
+            1500
+          ]
+        ]
+      },
+      {
+        "minutes": 5,
+        "chapter": 11,
+        "title": "看到准备率，两个比率先相加",
+        "model": "不考虑现金漏损、准备率固定时，货币乘数＝1÷(法定准备率＋超额准备率)。|货币增量＝新增基础货币×货币乘数。",
+        "prompt": "法定准备率 15%，超额准备率 5%，无现金漏损，基础货币增加 2000 亿元。",
+        "hint": "15%＋5%＝20%＝0.20。用 1 除以 0.20。",
+        "answer": [
+          "货币乘数＝1÷(0.15＋0.05)＝5。",
+          "货币增加 2000×5＝10000 亿元。若题目已经给总准备率，就别再加一遍。"
+        ],
+        "fields": [
+          [
+            "货币乘数",
+            5
+          ],
+          [
+            "货币增量（亿元）",
+            10000
+          ]
+        ]
+      },
+      {
+        "minutes": 3,
+        "chapter": 8,
+        "title": "不看公式，分清两个乘数",
+        "model": "",
+        "prompt": "两部门边际消费倾向为 0.8。银行法定准备率为 20%，超额准备率为 5%，无现金漏损。分别求两个乘数。",
+        "hint": "投资用 1 减去消费倾向。银行用两个准备率相加。",
+        "answer": [
+          "投资乘数＝1÷(1−0.8)＝5。",
+          "货币乘数＝1÷(0.20＋0.05)＝4。"
+        ],
+        "fields": [
+          [
+            "投资乘数",
+            5
+          ],
+          [
+            "货币乘数",
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "IS–LM",
+    "minutes": 25,
+    "cue": "同一道题拆成小步。先会写两条方程，再练联立。",
+    "steps": [
+      {
+        "minutes": 4,
+        "chapter": 12,
+        "title": "先把税扣掉，代进消费",
+        "model": "Y 是收入，r 是利率。可支配收入 Yd＝Y−税＋转移支付。|定额税 50、转移支付为零时，Yd＝Y−50。",
+        "prompt": "消费函数 C＝100＋0.8Yd，定额税为 50，无转移支付。展开后 C＝多少＋0.8Y？",
+        "hint": "0.8 要乘括号中的每一项，包括 50。",
+        "answer": [
+          "C＝100＋0.8(Y−50)＝100−40＋0.8Y＝60＋0.8Y。",
+          "若税收为 0.25Y 且无补助，Yd＝0.75Y。"
+        ],
+        "fields": [
+          [
+            "常数项",
+            60
+          ]
+        ]
+      },
+      {
+        "minutes": 5,
+        "chapter": 12,
+        "title": "列 IS，先加所有常数",
+        "model": "封闭三部门的产品市场均衡式是 Y＝C＋I＋G。|把所有纯数字相加。含 Y 的项移到左边。",
+        "prompt": "消费 C＝60＋0.8Y，投资 I＝150−6r，政府购买 G＝40。代入并移项，得到 0.2Y＝□−6r。填入方框中的数。",
+        "hint": "加 60、150 和 40。把右边的 0.8Y 移到左边。",
+        "answer": [
+          "Y＝60＋0.8Y＋150−6r＋40。",
+          "IS 方程为 0.2Y＝250−6r。两部门则省去政府购买，直接写 Y＝C＋I。"
+        ],
+        "fields": [
+          [
+            "常数项",
+            250
+          ]
+        ]
+      },
+      {
+        "minutes": 4,
+        "chapter": 12,
+        "title": "列 LM，名义货币量先除物价",
+        "model": "货币市场均衡时，实际货币需求 L＝名义货币供给 M÷物价 P。",
+        "prompt": "L＝0.2Y−4r，M＝150，P＝1.2。写出 0.2Y−4r＝□，右边是多少？",
+        "hint": "给了名义量，算 150÷1.2。",
+        "answer": [
+          "LM 方程为 0.2Y−4r＝125。",
+          "移项得到 0.2Y＝125＋4r。若给的是实际货币量，直接用，不再除 P。"
+        ],
+        "fields": [
+          [
+            "实际货币量",
+            125
+          ]
+        ]
+      },
+      {
+        "minutes": 5,
+        "chapter": 12,
+        "title": "左右对齐，先解利率",
+        "model": "左边相同，右边也相等。|只要把 Y 消掉，就只剩一个未知数 r。",
+        "prompt": "IS 为 0.2Y＝250−6r，LM 为 0.2Y＝125＋4r。把右边写成等式，求 r。按题设单位填数字。",
+        "hint": "250−6r＝125＋4r。把 125 移到左边，把 −6r 移到右边。",
+        "answer": [
+          "250−125＝4r＋6r，所以 125＝10r。",
+          "r＝125÷10＝12.5。若两式左边不同，可以先把两式都整理成 Y＝… 再令右边相等。"
+        ],
+        "fields": [
+          [
+            "利率 r",
+            12.5
+          ]
+        ]
+      },
+      {
+        "minutes": 3,
+        "chapter": 12,
+        "title": "代回任意一条式子求收入",
+        "model": "先算出等号右侧的值，再除以 Y 前面的系数。",
+        "prompt": "LM 为 0.2Y＝125＋4r。利率 r＝12.5，求均衡收入 Y。",
+        "hint": "先算 125＋4×12.5，最后别忘了除以 0.2。",
+        "answer": [
+          "0.2Y＝125＋50＝175，Y＝175÷0.2＝875。",
+          "代回 IS 检查，250−6×12.5＝175。两个市场给出相同的值。"
+        ],
+        "fields": [
+          [
+            "均衡收入 Y",
+            875
+          ]
+        ]
+      },
+      {
+        "minutes": 4,
+        "chapter": 12,
+        "title": "从原题重新写第一行",
+        "model": "",
+        "prompt": "三部门经济，C＝100＋0.8Yd，I＝150−6r，政府购买 40，定额税 50。L＝0.2Y−4r，名义货币量 150，物价 1.2。先在纸上写出 IS 和 LM，再选正确的一组。",
+        "hint": "检查消费有没有扣税，名义货币量有没有除以物价。",
+        "answer": [
+          "IS　Y＝100＋0.8(Y−50)＋150−6r＋40。",
+          "LM　0.2Y−4r＝150÷1.2。",
+          "化简后 250−6r＝125＋4r，得到 r＝12.5、Y＝875。"
+        ],
+        "options": [
+          "Y＝100＋0.8Y＋150−6r＋40，L＝125",
+          "Y＝100＋0.8(Y−50)＋150−6r＋40，L＝125",
+          "Y＝100＋0.8(Y−50)＋150−6r＋40，L＝150"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  {
+    "label": "休息",
+    "minutes": 5,
+    "cue": "暂时离开屏幕，伸展一下。计时继续，下一段练简答。",
+    "steps": []
+  },
+  {
+    "label": "简答",
+    "minutes": 20,
+    "cue": "先把答案说出来，再选。简答写结论、原因和条件，名词先写定义。",
+    "steps": [
+      {
+        "minutes": 4,
+        "chapter": 15,
+        "title": "政府增购，为什么私人投资会减少？",
+        "model": "按物价和货币供给固定、IS 向右下且 LM 向右上的情形分析。|政府增购 → 收入上升 → 交易性货币需求上升。",
+        "prompt": "常规 IS–LM 模型中，政府增购，实际货币供给不变。哪条链是挤出效应？",
+        "hint": "想买东西的人需要更多货币，但货币总量没变。",
+        "answer": [
+          "财政扩张引起私人支出减少，称为挤出效应。",
+          "政府增购使 IS 右移，收入和交易性货币需求上升。实际货币供给不变，利率上升，私人投资减少。",
+          "试着盖住答案，把“收入、货币需求、利率、投资”连成一句话。"
+        ],
+        "options": [
+          "利率上升，私人投资减少",
+          "利率下降，私人投资增加",
+          "利率不变，私人投资必然清零"
+        ],
+        "correct": 0
+      },
+      {
+        "minutes": 3,
+        "chapter": 10,
+        "title": "央行买债，货币流向哪里？",
+        "model": "",
+        "prompt": "央行买入债券，向市场投放货币。在常规 IS–LM 图中，哪种结果正确？",
+        "hint": "央行改变的是货币供给，所以看 LM。",
+        "answer": [
+          "这是扩张性货币政策。央行买债使货币供给增加，LM 右移。利率下降带动投资和收入上升。",
+          "在流动性陷阱中，继续增加货币供给的效果较弱。"
+        ],
+        "options": [
+          "IS 右移，利率和收入都上升",
+          "LM 左移，利率升、收入降",
+          "LM 右移，利率降、收入升"
+        ],
+        "correct": 2
+      },
+      {
+        "minutes": 3,
+        "chapter": 18,
+        "title": "两个市场都均衡，就一定充分就业吗？",
+        "model": "",
+        "prompt": "判断这句话。只要 IS 和 LM 相交，经济就不存在失业。",
+        "hint": "交点只保证两个市场均衡。想想总需求可能够不够。",
+        "answer": [
+          "错。产品和货币市场都均衡，产出仍可能低于潜在产出，存在周期性失业。",
+          "充分就业是周期性失业消除，仍可有摩擦性和结构性失业。"
+        ],
+        "options": [
+          "对",
+          "错"
+        ],
+        "correct": 1
+      },
+      {
+        "minutes": 3,
+        "chapter": 9,
+        "title": "自动稳定器为什么能缓和衰退？",
+        "model": "自动稳定器是无需政府临时决策，就能缓和经济波动的制度。",
+        "prompt": "经济衰退时，哪种变化可以作为自动稳定器，缓冲居民消费下降？",
+        "hint": "衰退时收入减少，失业人数通常增多。",
+        "answer": [
+          "衰退时，所得税自动减少、失业救济增加，使可支配收入少降一些，缓和消费下降。",
+          "繁荣时方向相反，可以抑制需求过热。"
+        ],
+        "options": [
+          "所得税减少，失业救济增加",
+          "所得税增加，失业救济减少"
+        ],
+        "correct": 0
+      },
+      {
+        "minutes": 3,
+        "chapter": 16,
+        "title": "区分成本推动和需求拉动",
+        "model": "",
+        "prompt": "房东因水电、人工成本上升而涨租金。商店因顾客排队抢购而涨价。两者依次反映什么机制？",
+        "hint": "先找涨价的起因。是生产贵了，还是买的人多了？",
+        "answer": [
+          "成本上升使短期总供给左移。需求增加使总需求右移。",
+          "通货膨胀指物价总水平持续上涨。个别商品涨价不能直接证明通胀。通胀率仍为正但降低时，物价总体仍在上涨。"
+        ],
+        "options": [
+          "都是需求拉动",
+          "先成本推动，后需求拉动",
+          "先需求拉动，后成本推动"
+        ],
+        "correct": 1
+      },
+      {
+        "minutes": 2,
+        "chapter": 18,
+        "title": "失业率除以谁？",
+        "model": "劳动力＝就业人数＋失业人数。",
+        "prompt": "某地有 90 人就业、10 人失业，另有 20 人没有工作也不找工作。失业率是多少？只填百分号前的数字。",
+        "hint": "没有工作也不找工作的 20 人不计入劳动力。",
+        "answer": [
+          "失业率＝失业人数÷劳动力×100%＝10÷(90＋10)×100%＝10%。",
+          "失业者要同时满足没有工作、当前能上岗、正在求职。"
+        ],
+        "fields": [
+          [
+            "失业率（%）",
+            10
+          ]
+        ]
+      },
+      {
+        "minutes": 2,
+        "chapter": 4,
+        "title": "名词解释，先说一句完整的话",
+        "model": "",
+        "prompt": "收入每增加 100 元，其中 80 元用于消费。若这里的收入是可支配收入，边际消费倾向是多少？填小数。",
+        "hint": "用消费增加额除以可支配收入增加额。",
+        "answer": [
+          "边际消费倾向是新增消费占新增可支配收入的比例。80÷100＝0.8。",
+          "再背一句。GDP 是一定时期内，一国或地区境内新生产的最终产品和服务的市场价值。"
+        ],
+        "fields": [
+          [
+            "边际消费倾向",
+            0.8
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "复练",
+    "minutes": 15,
+    "cue": "先独立写。实在想不起来，再点提示。最后看一遍还没答对的题。",
+    "steps": [
+      {
+        "minutes": 4,
+        "chapter": 1,
+        "title": "复练 1　重走核算过程",
+        "model": "",
+        "prompt": "消费 500，净投资 80，折旧 20，政府购买 100，净出口 30，间接税 50。无其他调整项。求 GDP 和 NI。",
+        "hint": "净投资加折旧才是总投资。算完 GDP 后，先扣折旧，再扣间接税。",
+        "answer": [
+          "总投资＝80＋20＝100。GDP＝500＋100＋100＋30＝730。",
+          "NDP＝730−20＝710。NI＝710−50＝660。",
+          "若继续问个人收入，再扣公司税、未分配利润和个人社保缴费，加政府给个人的转移支付。"
+        ],
+        "fields": [
+          [
+            "GDP",
+            730
+          ],
+          [
+            "NI",
+            660
+          ]
+        ]
+      },
+      {
+        "minutes": 2,
+        "chapter": 6,
+        "title": "复练 2　移项求均衡",
+        "model": "",
+        "prompt": "两部门中，C＝100＋0.8Y，计划投资 50。求均衡收入。",
+        "hint": "写出 Y＝C＋I。把 0.8Y 移到左边。",
+        "answer": [
+          "Y＝100＋0.8Y＋50。0.2Y＝150，所以 Y＝750。"
+        ],
+        "fields": [
+          [
+            "均衡收入",
+            750
+          ]
+        ]
+      },
+      {
+        "minutes": 3,
+        "chapter": 11,
+        "title": "复练 3　两个分母别弄反",
+        "model": "",
+        "prompt": "简单两部门中，边际消费倾向为 0.75。银行法定准备率 15%，超额准备率 5%，无现金漏损。",
+        "hint": "一个分母用减法，另一个用加法。",
+        "answer": [
+          "投资乘数＝1÷(1−0.75)＝4。",
+          "货币乘数＝1÷(0.15＋0.05)＝5。"
+        ],
+        "fields": [
+          [
+            "投资乘数",
+            4
+          ],
+          [
+            "货币乘数",
+            5
+          ]
+        ]
+      },
+      {
+        "minutes": 4,
+        "chapter": 12,
+        "title": "复练 4　独立写两条式子",
+        "model": "",
+        "prompt": "C＝100＋0.8Yd，I＝120−4r，政府购买 40，定额税 50。L＝0.2Y−4r，名义货币量 150，物价 1.5。求 r 和 Y。",
+        "hint": "先写 Y＝100＋0.8(Y−50)＋120−4r＋40。再写 0.2Y−4r＝150÷1.5。",
+        "answer": [
+          "IS　0.2Y＝220−4r。LM　0.2Y＝100＋4r。",
+          "右边相等，220−4r＝100＋4r，得到 8r＝120，r＝15。",
+          "0.2Y＝100＋4×15＝160，所以 Y＝800。"
+        ],
+        "fields": [
+          [
+            "利率 r",
+            15
+          ],
+          [
+            "收入 Y",
+            800
+          ]
+        ]
+      },
+      {
+        "minutes": 2,
+        "chapter": 15,
+        "title": "复练 5　用一句话说清因果",
+        "model": "",
+        "prompt": "实际货币供给固定，曲线斜率常规。先说出增购到投资的完整过程，再判断。政府增购后，收入和利率通常怎样变化？",
+        "hint": "增购使 IS 右移。比较它与央行买债的不同。",
+        "answer": [
+          "政府增购使收入上升，交易性货币需求增加，利率上升，私人投资受到挤出。",
+          "进入考场，计算保留列式和代入，简答先写结论，再写因果和条件。"
+        ],
+        "options": [
+          "收入上升、利率下降",
+          "收入下降、利率上升",
+          "收入上升、利率上升"
+        ],
+        "correct": 2
+      }
+    ]
+  }
+];
+
+// 训练页和导图共用一个计时器。记录结束时刻，后台节流不会把倒计时拖慢。
+const stageButtons = [...document.querySelectorAll('#stages button')];
+
+const cutoffs = [];
+for (const button of stageButtons) {
+  cutoffs.push((cutoffs.at(-1) || 0) + Number(button.dataset.minutes) * 60000);
+}
+const duration = cutoffs.at(-1);
+const timerKey = 'macroeconomics-reader:sprint:2h:v1';
+const lastStage = stageButtons.length - 1;
+const initialTimer = () => ({status:'idle', remaining:duration, deadline:0});
+let timer = loadTimer();
+let intervalId = null;
+let current = -1, displayed = -1, previousStatus = '';
+let studyScroll = 0, drillScroll = 0, lastDrill = -1, lastTimedStage = -1;
+
+function loadTimer() {
+  try {
+    const raw = localStorage.getItem(timerKey);
+    if (raw) {
+      const state = JSON.parse(raw);
+      if (state.status === 'running' && Number.isFinite(state.deadline) && state.deadline > 0) return state;
+      if (state.status === 'paused' && Number.isFinite(state.remaining) &&
+          state.remaining > 0 && state.remaining <= duration) return state;
+    }
+  } catch {
+    $('transient').hidden = false;
+  }
+  return initialTimer();
+}
+function saveTimer() {
+  try {
+    if (timer.status === 'idle') localStorage.removeItem(timerKey);
+    else localStorage.setItem(timerKey, JSON.stringify(timer));
+  } catch {
+    $('transient').hidden = false;
+  }
+}
+function snapshot() {
+  const remaining = timer.status === 'running'
+    ? Math.max(0, Math.min(duration, timer.deadline - Date.now()))
+    : timer.remaining;
+  const used = duration - remaining;
+  const stage = remaining ? cutoffs.findIndex(end => end > used) : lastStage;
+  return {remaining, used, stage, within:cutoffs[stage]-used,
+          status:remaining === 0 ? 'done' : timer.status};
+}
+function clockLabel(ms,full=false) {
+  const seconds = Math.ceil(ms / 1000);
+  const pieces = full ? [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+    : [Math.floor(seconds / 60), seconds % 60];
+  return pieces.map(n => String(n).padStart(2,'0')).join(':');
+}
+function updateText(id, text) {
+  if ($(id).textContent !== text) $(id).textContent = text;
+}
+function stageLabel(n) { return stageButtons[n].dataset.label; }
+function noticeFor(s) {
+  const preview = displayed !== s.stage;
+  let notice;
+  if (s.status === 'idle') notice = preview
+    ? '当前是预览。点开始计时，从核算练起。'
+    : '每次只做一步。看示范，遮住后填空。到点自动换段。';
+  else if (s.status === 'done') notice = '2 小时到。收好证件和文具，准备进场。';
+  else if (preview) notice = '正在浏览其他段，' + stageLabel(s.stage) + (s.status === 'paused' ? '计时已暂停。' : '仍在计时。');
+  else if (s.status === 'paused') notice = '计时已暂停。点继续计时，从这里接着练。';
+  else if (!plan[s.stage].steps.length) notice = '休息也算在两小时内。到点自动进入下一段。';
+  else if (s.within <= 60000) notice = s.stage === lastStage ? '最后 1 分钟。再想一遍最易忘的公式。'
+    : '本段最后 1 分钟。接下来是' + stageLabel(s.stage+1) + '。';
+  else notice = plan[s.stage].cue;
+  updateText('notice',notice);
+  $('currentStage').hidden = !preview || s.status === 'done';
+  updateText('currentStage',s.status === 'idle' ? '回到核算' : '回到计时段');
+}
+function showDrill(n, scroll=true) {
+  if (!plan[n]) return;
+  const needsRender = displayed !== n || !$('question').firstElementChild;
+  displayed = n;
+  stageButtons.forEach((b,i) => b.setAttribute('aria-current',String(i === n)));
+  if (needsRender) { closeKeyboard(); renderExercise(); }
+  if (!$('sprint').hidden) {
+    document.title = stageLabel(n) + ' · 2 小时抢分 · 宏观经济学';
+    noticeFor(snapshot());
+    if (scroll) window.scrollTo(0,0);
+  }
+}
+function renderTimer() {
+  const s = snapshot();
+  const total = clockLabel(s.remaining,true), segment = clockLabel(s.within);
+  const running = s.status === 'running';
+  const urgent = running && s.within <= 60000;
+  const changed = s.stage !== current;
+  const was = previousStatus;
+  const actionChanged = was !== s.status;
+  current = s.stage;
+  previousStatus = s.status;
+  if (changed || actionChanged) {
+    const label = stageLabel(current);
+    $('sprint').dataset.status = $('openSprint').dataset.status = s.status;
+    updateText('stageName', label + '剩余');
+    updateText('runState', {idle:'未开始',running:'计时中',paused:'已暂停',done:'已结束'}[s.status]);
+    updateText('timerToggle', {idle:'开始计时',running:'暂停',paused:'继续计时',done:'再练一次'}[s.status]);
+    $('timerReset').disabled = s.status === 'idle';
+    stageButtons.forEach((b,i) => {
+      b.classList.toggle('live',i===current && s.status !== 'done');
+      b.setAttribute('aria-label',stageLabel(i)+'，'+b.dataset.minutes+' 分钟'+
+        (i===current && (running || s.status==='paused') ? '，当前计时段':''));
+    });
+    if (changed || s.status === 'idle' || (running && (was === 'idle' || was === 'done')) || s.status === 'done') {
+      showDrill(current,!$('sprint').hidden);
+    }
+    if (s.status === 'done' && $('resetDialog').open) $('resetDialog').close();
+    if (!running && intervalId !== null) {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+  }
+  $('sprint').classList.toggle('urgent',urgent);
+  $('openSprint').classList.toggle('urgent',urgent);
+  updateText('totalLeft',total);
+  updateText('stageLeft',segment);
+  const quick = {idle:'2 小时抢分',running:stageLabel(current)+' '+segment,paused:'已暂停',done:'训练结束'}[s.status];
+  updateText('quickText',quick);
+  $('openSprint').title = s.status === 'idle' ? '2 小时抢分训练' : '回到抢分训练 · '+quick+' · 全程剩余 '+total;
+  $('openSprint').setAttribute('aria-label',$('openSprint').title);
+  $('elapsedFill').style.width = (100*s.used/duration)+'%';
+  const bar = $('elapsedFill').parentElement;
+  bar.setAttribute('aria-valuenow', Math.floor(s.used/1000));
+  bar.setAttribute('aria-valuetext','全程剩余 '+total);
+  if (!$('sprint').hidden) noticeFor(s);
+}
+function syncTimer() {
+  renderTimer();
+  if (previousStatus==='running' && intervalId===null) intervalId = setInterval(renderTimer,250);
+}
+function resetExercises() {
+  clearPractice();
+  $('question').replaceChildren();
+  drillScroll = 0;
+  lastDrill = -1;
+}
+$('timerToggle').onclick = () => {
+  const s = snapshot();
+  if (s.status === 'running') {
+    timer = {status:'paused',remaining:s.remaining,deadline:0};
+  } else {
+    if (s.status === 'done') resetExercises();
+    const remaining = s.status === 'paused' ? s.remaining : duration;
+    timer = {status:'running',remaining,deadline:Date.now()+remaining};
+  }
+  saveTimer();
+  syncTimer();
+};
+$('timerReset').onclick = () => $('resetDialog').showModal();
+$('cancelReset').onclick = () => $('resetDialog').close();
+$('clearTimer').onclick = () => {
+  $('resetDialog').close();
+  timer = initialTimer();
+  resetExercises();
+  current = -1;
+  saveTimer();
+  syncTimer();
+};
+function restoreTimer() {
+  if (!$('transient').hidden) { syncTimer(); return; }
+  const old = timer;
+  timer = loadTimer();
+  if (timer.status === 'idle' && old.status !== 'idle') { practice = newPractice(); $('question').replaceChildren(); }
+  syncTimer();
+}
+addEventListener('storage',e => {
+  if (e.key === timerKey || e.key === null) restoreTimer();
+});
+document.addEventListener('visibilitychange',() => {
+  if (!document.hidden) restoreTimer();
+});
+addEventListener('pageshow',restoreTimer);
+
+function enterSprint(requested=null) {
+  closeMenu();
+  if (!$('study').hidden) studyScroll = window.scrollY;
+  syncTimer();
+  $('study').hidden = true;
+  $('sprint').hidden = false;
+  const n = requested ?? (lastDrill >= 0 && lastTimedStage===current ? lastDrill : current);
+  showDrill(n,false);
+  window.scrollTo(0,requested===null && lastDrill===n ? drillScroll : 0);
+}
+function leaveSprint() {
+  if ($('sprint').hidden) return;
+  drillScroll = window.scrollY;
+  lastDrill = displayed;
+  lastTimedStage = current;
+  $('sprint').hidden = true;
+  $('study').hidden = false;
+}
+$('openSprint').onclick = () => {
+  history.pushState(null,'','#sprint');
+  enterSprint();
+};
+$('backStudy').onclick = () => {
+  go(cur,mode,true);
+  window.scrollTo(0,studyScroll);
+};
+stageButtons.forEach((b,i) => { b.onclick=() => showDrill(i); });
+$('currentStage').onclick = () => showDrill(current);
+
+// 练习按小步推进。看提示或答错后，需独立重答一次才从重练列表移除。
+const practiceKey = timerKey + ':practice';
+const newPractice = () => ({positions:plan.map(() => 0), records:{}});
+const items = plan.flatMap((part,p) => part.steps.map((_,n) => [p,n]));
+const keyOf = (p,n) => p+'-'+n;
+let practice = loadPractice();
+
+function loadPractice() {
+  const fresh = newPractice();
+  try {
+    const data = JSON.parse(localStorage.getItem(practiceKey));
+    if (!data) return fresh;
+    for (const [p,n] of items) {
+      if (data.positions?.[p]===n) fresh.positions[p]=n;
+      const key=keyOf(p,n), record=data.records?.[key];
+      if (record && typeof record==='object' && !Array.isArray(record)) fresh.records[key]=record;
+    }
+  } catch { $('transient').hidden=false; }
+  return fresh;
+}
+function storePractice() {
+  try { localStorage.setItem(practiceKey, JSON.stringify(practice)); }
+  catch { $('transient').hidden=false; }
+}
+function clearPractice() {
+  practice = newPractice();
+  storePractice();
+}
+function closeKeyboard() {
+  if (document.activeElement?.matches('#exercise input')) document.activeElement.blur();
+}
+function retries() {
+  return items.filter(([p,n]) => practice.records[keyOf(p,n)]?.retry);
+}
+function taskButton(text,action,cls='') {
+  const b=mk('button',text,cls);
+  b.type='button'; b.onclick=action;
+  return b;
+}
+function jumpStep(p,n,again=false) {
+  if (!plan[p].steps[n]) return;
+  closeKeyboard();
+  practice.positions[p]=n;
+  const key=keyOf(p,n);
+  if (again) practice.records[key]={retry:true,covered:true};
+  storePractice();
+  if (p!==displayed) showDrill(p);
+  else { renderExercise(); window.scrollTo(0,0); }
+}
+function updateTools() {
+  const pending=retries();
+  const retry=$('retryMistakes'), chapter=$('reviewChapter');
+  const s=plan[displayed].steps[practice.positions[displayed]];
+  retry.hidden=!pending.length || !s;
+  retry.textContent='重练 '+pending.length+' 题';
+  retry.onclick=() => {
+    const other=pending.find(([p,n]) => p!==displayed || n!==practice.positions[p]) || pending[0];
+    if (other) jumpStep(...other,true);
+  };
+  chapter.hidden=!s;
+  if (s) {
+    chapter.textContent='查详解 · '+DB[s.chapter-1].title+' ↗';
+    chapter.onclick=() => go(s.chapter-1,2,true);
+  }
+  $('timerReset').disabled = previousStatus==='idle' && !Object.keys(practice.records).length;
+}
+function stepMenu() {
+  const menu=$('stepMenu'), p=displayed, group=plan[p], at=practice.positions[p];
+  menu.replaceChildren();
+  menu.hidden=!group.steps.length;
+  if (menu.hidden) return;
+  const list=mk('div','','stepMarks');
+  group.steps.forEach((step,n) => {
+    const record=practice.records[keyOf(p,n)];
+    const flag=record?.retry?'retry':record?.pass?'pass':'';
+    const button=taskButton(String(n+1),()=>jumpStep(p,n),flag);
+    button.title=step.title;
+    button.setAttribute('aria-current',String(n===at));
+    button.setAttribute('aria-label','第 '+(n+1)+' 步，'+step.title+(flag==='retry'?'，待重练':flag==='pass'?'，已掌握':''));
+    list.append(button);
+  });
+  menu.append(list,mk('span','建议 '+group.steps[at].minutes+' 分钟'));
+}
+function renderExercise() {
+  const p=displayed, group=plan[p], n=practice.positions[p], step=group.steps[n];
+  const box=$('question');
+  stepMenu();
+  box.replaceChildren();
+  updateTools();
+  if (!step) {
+    box.append(mk('h2','休息 5 分钟'),mk('p',p===2?'放下笔，喝口水。下一段练投资乘数和货币乘数。':'离开屏幕，活动一下。回来后练习用两三句话回答问题。'),
+      taskButton('预览下一段 · '+stageLabel(p+1)+' →',()=>showDrill(p+1),'ahead'));
+    return;
+  }
+  const key=keyOf(p,n);
+  const rec=practice.records[key] || {};
+  const save=()=>{
+    practice.records[key]=rec;
+    storePractice(); stepMenu(); updateTools();
+  };
+  const title=mk('h2',step.title);
+  const head=mk('div','','drillHead');
+  head.append(title); box.append(head);
+  let model;
+  if (step.model) {
+    model=mk('div','','rule'); model.id='example';
+    for (const line of step.model.split('|')) model.append(mk('p',line));
+    const update=()=>{
+      model.hidden=!!rec.covered;
+      toggle.textContent=model.hidden?'显示示范':'遮住示范';
+      toggle.setAttribute('aria-expanded',String(!model.hidden));
+    };
+    const toggle=taskButton('',()=>{rec.covered=!rec.covered;update();save()},'hideRule');
+    toggle.setAttribute('aria-controls','example');update();
+    head.append(toggle); box.append(model);
+  }
+  box.append(mk('p',step.prompt,'stem'));
+  const form=mk('form','','checkRow'), result=mk('div','','result');
+  result.setAttribute('role','status');
+  const inputs=[], choices=[];
+  const note=mk('p',step.hint,'oneHint');
+  const work=mk('div','','answerSteps');
+  for (const line of step.answer) work.append(mk('p',line));
+  function assist() {
+    if (!rec.pass) { rec.retry=true; rec.help=true; }
+  }
+  const clue=taskButton('',()=>{rec.hint=!rec.hint;if(rec.hint)assist();paint();save()});
+  const reveal=taskButton('',()=>{rec.answer=!rec.answer;if(rec.answer)assist();paint();save()});
+  const repeat=taskButton('遮住重做',()=>jumpStep(p,n,true));
+  function paint() {
+    note.hidden=!rec.hint;work.hidden=!rec.answer;
+    clue.textContent=rec.hint?'收起提示':'一句提示';
+    reveal.textContent=rec.answer?'收起步骤':'看步骤';
+    clue.setAttribute('aria-expanded',String(!!rec.hint));
+    reveal.setAttribute('aria-expanded',String(!!rec.answer));
+    repeat.hidden=!(rec.answer || rec.hint || rec.checked || rec.retry);
+    result.hidden=!rec.checked;
+    result.className='result '+(rec.pass?'yes':'no');
+    result.textContent=rec.pass
+      ? rec.retry?'答对了。遮住重做一次，试试能否独立写出。':'答对了。把过程说一遍，再做下一步。'
+      : '再试一次。可以先看一句提示。';
+    choices.forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String(i===rec.choice));
+      b.classList.toggle('yes',i===rec.choice && !!rec.pass);
+      b.classList.toggle('no',i===rec.choice && !rec.pass);
+    });
+    inputs.forEach((input,i)=>{
+      const bad=rec.checked && parse(input.value)!==step.fields[i][1];
+      input.setAttribute('aria-invalid',String(!!bad));
+      input.classList.toggle('yes',!!rec.checked && !bad);
+    });
+  }
+  function check(ok) {
+    rec.pass=ok;
+    rec.checked=true;
+    if (!ok) rec.help=true;
+    rec.retry=!ok || !!rec.help;
+    paint();save();
+  }
+  function parse(value) {
+    const clean=value.normalize('NFKC').trim().replace(/−/g,'-');
+    return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(clean) ? Number(clean) : NaN;
+  }
+  if (step.options) {
+    form.classList.add('choices');
+    step.options.forEach((option,i)=>{
+      const b=taskButton(String.fromCharCode(65+i)+'　'+option,()=>{rec.choice=i;check(i===step.correct)});
+      choices.push(b);form.append(b);
+    });
+    form.onsubmit=e=>e.preventDefault();
+  } else {
+    if (!Array.isArray(rec.values)) rec.values=[];
+    step.fields.forEach(([name],i)=>{
+      const label=mk('label',name);
+      const input=mk('input');
+      input.inputMode='decimal';input.autocomplete='off';input.maxLength=16;
+      input.value=String(rec.values[i]??'').slice(0,16);
+      input.placeholder='填数字';input.setAttribute('aria-label',name);
+      input.oninput=()=>{
+        rec.values[i]=input.value;rec.checked=false;rec.pass=false;
+        paint(); save();
+      };
+      inputs.push(input);label.append(input);form.append(label);
+    });
+    form.append(mk('button','核对','verify'));
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const empty=inputs.find(input=>!Number.isFinite(parse(input.value)));
+      if (empty) {
+        result.hidden=false; result.className='result no'; result.textContent='请在每个空里填数字，不用写单位。';
+        empty.focus();return;
+      }
+      closeKeyboard();
+      check(inputs.every((input,i)=>parse(input.value)===step.fields[i][1]));
+    };
+  }
+  const help=mk('div','','guides');
+  help.append(clue,reveal,repeat);
+  const foot=mk('div','','drillFoot');
+  const prev=taskButton('← 上一步',()=>jumpStep(p,n-1));
+  prev.disabled=n===0;
+  let next;
+  if (n+1<group.steps.length) next=taskButton('下一步 →',()=>jumpStep(p,n+1));
+  else if (p<lastStage) next=taskButton('预览下一段 →',()=>showDrill(p+1));
+  else next=taskButton('回到第一题',()=>jumpStep(0,0));
+  foot.append(prev,next);
+  box.append(form,result,help,note,work,foot);
+  paint();
+}
+addEventListener('storage',event=>{
+  if (event.key!==practiceKey && event.key!==null) return;
+  practice=loadPractice();
+  if (displayed>=0 && document.activeElement?.tagName!=='INPUT') renderExercise();
+});
+
+addEventListener('hashchange',readHash);
+readHash();
+syncTimer();
 
 </script></body></html>
