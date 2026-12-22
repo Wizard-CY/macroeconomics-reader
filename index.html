@@ -408,14 +408,14 @@ const DB = [
     words: [
       "混合条件怎么拆，补贴应该加在哪一步？",
       "先看一笔钱为什么支付、谁收到。收入法与支出法算到国民收入 NI 后，往下的步骤完全相同。",
-      ["先选一条算得通的路，另一条用来核对", "有消费、总投资、政府购买、进出口，就先算国内生产总值 GDP。若只给净投资，先加折旧。给的是工资、租金、利息、公司税前利润和非公司企业主收入，按本国常住居民口径相加得到 NI。两组信息都给时，分别计算，别把两组加在一起。"],
+      ["先选一条算得通的路，另一条用来核对", "有消费、实际总投资、政府购买、进出口，就先算国内生产总值 GDP。净投资先加折旧。若只给计划投资，还要加意外存货变动。给的是工资、租金、利息、公司税前利润和非公司企业主收入，按本国常住居民口径相加得到 NI。两组信息都给时，分别计算，别把两组加在一起。"],
       ["把境内生产换成居民所得，再扣除资本损耗", "国外净要素收入是本国居民从国外取得的要素收入，减去外国居民从本国取得的要素收入。加在 GDP 上得到 GNP，再减折旧得到 NNP。先减折旧得到 NDP，再补国外净要素收入也可以。若题设忽略这项差额，NDP 与 NNP 才相等。"],
       ["企业生产补贴和居民转移支付，看钱给谁", "市场价格含间接税，生产补贴又会使企业取得的收入高于买方直接支付的金额。因此由 NNP 转成 NI 要减企业间接税、加生产补贴。居民收到的失业救济等属于转移支付，算 PI 时加。只写“政府补贴”说明了谁出钱，仍需看收款对象与用途。"],
       ["公司赚到的钱，有多少真正分给了个人", "公司税前利润已经计入 NI。其中公司所得税交给政府，未分配利润留在企业，只有红利分给股东。减公司税前利润再加红利，与只扣前两项等价。再减个人社保缴费、加个人转移收入即得 PI。扣个人所得税得 DPI，扣消费得个人储蓄。"],
       ["两条路算出的 NI 不一致，先查哪里？", "核对总投资是否含折旧、净出口和国外净要素收入是否混用、红利是否加了两次。"],
     ],
     map: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
-<title id="ttl">国民收入核算双入口思维导图</title><desc id="dc">左边从支出法算国内生产总值，转为国民生产净值再算国民收入。右边将五项要素收入相加得到国民收入。两条路径在 NI 汇合，继续求个人收入、可支配收入和个人储蓄。右下是公司利润的分配和政府预算。</desc>
+<title id="ttl">国民收入核算双入口思维导图</title><desc id="dc">按实际投资核算国内生产总值，按居民要素报酬核算国民收入，再求个人可支配收入。</desc>
 <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif} .latin{font-family:Arial,"Microsoft YaHei",sans-serif;letter-spacing:0.4px}path{stroke-linejoin:round;stroke-linecap:round}</style>
 <rect x="0" y="0" width="1120" height="1584" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.8"/>
 <circle cx="68" cy="61" r="22" fill="#00695F"/>
@@ -427,10 +427,10 @@ const DB = [
 <text x="791" y="72" font-size="33" fill="#215785" font-weight="700" text-anchor="start">收入法</text>
 <path d="M908 62 L1070 62" fill="none" stroke="#B0CADF" stroke-width="2.3"/>
 <text x="61" y="132" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="92" y="132" font-size="34" fill="#00695F" font-weight="700" text-anchor="start">GDP ＝ C ＋ I ＋ G ＋ (X − M)</text>
+<text x="92" y="132" font-size="34" fill="#00695F" font-weight="700" text-anchor="start">GDP ＝ C ＋ I实 ＋ G ＋ (X − M)</text>
 <path d="M62 158V224Q62 236 74 236H91M62 174H91M62 205H91" fill="none" stroke="#7AAE9F" stroke-width="2.7"/>
 <text x="106" y="181" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">C 消费　　　   G 政府购买</text>
-<text x="106" y="213" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">I 总投资 ＝ 净投资 ＋ 折旧</text>
+<text x="106" y="213" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">I实 实际总投资＝净投资＋折旧</text>
 <text x="106" y="245" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">X−M 净出口 ＝ 出口 − 进口</text>
 <text x="48" y="292" font-size="23.5" fill="#00695F" font-weight="700" text-anchor="start">国外净要素收入 F</text>
 <text x="241" y="292" font-size="21.8" fill="#415B69" font-weight="500" text-anchor="start">＝从国外取得的要素收入 − 付给国外的要素收入</text>
@@ -553,8 +553,8 @@ const DB = [
 <text x="308" y="1472" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">已给总投资，存货变动和折旧都不再另加。</text>
 <text x="50" y="1509" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 旧货与证券</text>
 <text x="308" y="1509" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">转售金额不计入 GDP，当期新增的中介服务费计入。</text>
-<text x="50" y="1546" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 题目没给的数</text>
-<text x="308" y="1546" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">能倒推的先推。未列的其他调整项按卷面简化口径视为零。</text>
+<text x="50" y="1546" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 题目缺少数据</text>
+<text x="308" y="1546" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">先按已知关系倒推。只有题设或模型明确忽略的项才取零。</text>
 </svg>`
   },
   // 02  GDP 核算边界与实际产出
@@ -673,8 +673,8 @@ const DB = [
     words: [
       "私人储蓄不够投资时，差额从哪里来？",
       "按两部门、三部门、四部门依次加入新的资金来源。先固定口径，T 表示税收总额，TR 表示转移支付，S 表示私人储蓄。",
-      ["两部门，先让同一个收入出现两次", "从产品的去向看，实际产出用于消费和实际投资。从家庭与企业的收入使用看，收入用于消费和储蓄。两种写法指向同一个 Y，消去共同的消费就是投资和储蓄的恒等关系。|~C＋I＝Y＝C＋S　→　I＝S|实际投资包括意外存货，所以事后核算不要求企业恰好卖完计划中的产量。"],
-      ["加入政府，先计算政府储蓄", "税收是政府收入，购买和转移支付是这里的政府支出。政府储蓄为正表示有盈余，为负表示有赤字。居民取得的转移支付抵消一部分税负，因此收入使用端写净税收。|~C＋I＋G＝C＋S＋(T−TR)　→　I＝S＋(T−TR−G)"],
+      ["两部门，先让同一个收入出现两次", "从产品的去向看，实际产出用于消费和实际投资。从家庭与企业的收入使用看，收入用于消费和储蓄。两种写法指向同一个 Y，消去共同的消费就是投资和储蓄的恒等关系。|~C＋I实＝Y＝C＋S　→　I实＝S|实际投资包括意外存货变动。只有这部分为零，即产品市场均衡时，才有 S＝I计。"],
+      ["加入政府，先计算政府储蓄", "税收是政府收入，购买和转移支付是这里的政府支出。政府储蓄为正表示有盈余，为负表示有赤字。居民取得的转移支付抵消一部分税负，因此收入使用端写净税收。|~C＋I实＋G＝C＋S＋(T−TR)　→　I实＝S＋(T−TR−G)"],
       ["加入国外部门，净出口为什么会反号", "支出端比三部门多了净出口 X−M。把它移到等号另一边，就变成 M−X。忽略跨境要素收入与净转移时，进口大于出口意味着国内支出超过国内产出，差额对应使用国外储蓄。出口大于进口则表示一部分国内储蓄用于国外。"],
       ["别把个人、私人和国民储蓄当成一个数", "个人储蓄等于个人可支配收入减消费。私人储蓄还含企业储蓄。国民储蓄则是私人储蓄加政府储蓄。若算总投资，要配总储蓄。若算净投资，要用扣除资本损耗后的净储蓄。识别题目给的是哪一级，再判断是否需要加政府或国外那一项。"],
       ["题目只写 T，怎么判断还要不要扣 TR？", "先找 T 的定义。若已是净税收，政府储蓄直接用 T−G。重复扣除 TR 会夸大赤字。"],
@@ -697,7 +697,7 @@ const DB = [
 <text x="268" y="307" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">产出用于消费与投资，收入用于消费与储蓄</text>
 <path d="M232 345 L256 345" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="232" cy="345" r="3.7" fill="#00695F"/>
-<text x="268" y="354" font-size="25" fill="#00695F" font-weight="600" text-anchor="start">实际投资 I＝私人储蓄 S</text>
+<text x="268" y="354" font-size="25" fill="#00695F" font-weight="600" text-anchor="start">始终有 I实＝S。均衡时才有 I计＝S。</text>
 <path d="M560 388 L560 444" fill="none" stroke="#143747" stroke-width="3"/>
 <path d="M560 454 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
 <text x="582" y="429" font-size="23" fill="#143747" font-weight="600" text-anchor="start">加入政府</text>
@@ -709,7 +709,7 @@ const DB = [
 <text x="268" y="586" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">政府储蓄＝净税收−政府购买 G</text>
 <path d="M232 624 L256 624" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
 <circle cx="232" cy="624" r="3.7" fill="#215785"/>
-<text x="268" y="633" font-size="25" fill="#215785" font-weight="600" text-anchor="start">I＝S＋(T−TR−G)</text>
+<text x="268" y="633" font-size="25" fill="#215785" font-weight="600" text-anchor="start">I实＝S＋(T−TR−G)</text>
 <path d="M560 669 L560 725" fill="none" stroke="#143747" stroke-width="3"/>
 <path d="M560 735 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
 <text x="582" y="710" font-size="23" fill="#143747" font-weight="600" text-anchor="start">加入国外部门</text>
@@ -721,7 +721,7 @@ const DB = [
 <text x="268" y="865" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">X 是出口，M 是进口。暂不计跨境要素收入及转移。</text>
 <path d="M232 903 L256 903" fill="none" stroke="#BFD0D3" stroke-width="2.5"/>
 <circle cx="232" cy="903" r="3.7" fill="#143747"/>
-<text x="268" y="912" font-size="25" fill="#143747" font-weight="600" text-anchor="start">I＝S＋(T−TR−G)＋(M−X)</text>
+<text x="268" y="912" font-size="25" fill="#143747" font-weight="600" text-anchor="start">I实＝S＋(T−TR−G)＋(M−X)</text>
 <rect x="48" y="959" width="1024" height="69" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
 <text x="560" y="1002.41" font-size="27" fill="#A94018" font-weight="700" text-anchor="middle">★　支出法加净出口 X−M。投资恒等式加国外储蓄 M−X。</text>
 <circle cx="69" cy="1101" r="22" fill="#143747"/>
@@ -743,7 +743,7 @@ const DB = [
 <text x="48" y="1498" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 跨境转移</text>
 <text x="230" y="1498" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">若另列本国对国外的净转移支付，按讲义口径把它加到 M−X 上。</text>
 <text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 计划与实际</text>
-<text x="230" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">事后核算包括意外存货。两部门只有均衡时才有计划储蓄等于计划投资。</text>
+<text x="230" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">实际投资 I实＝计划投资 I计＋意外存货变动。均衡时只把最后一项设为零。</text>
 </svg>`
   },
   // 04  消费储蓄与节俭悖论
@@ -755,7 +755,7 @@ const DB = [
       ["从一条消费函数读出平均与边际", "若 C＝a＋bYd，a 是不随当期收入变化的自发消费。新增收入只影响 bYd，所以线性消费函数的斜率就是边际消费倾向 b。把整个消费式除以正的可支配收入，得到平均消费倾向。|~APC＝a÷Yd＋b　　　MPC＝b|若 a 为正，APC 高于 MPC，且随着收入上升逐渐接近 b。"],
       ["为什么消费可以超过当期收入", "当期收入很低时，家庭可以动用以前的积蓄或借款来维持消费。此时消费大于可支配收入，APC 大于 1，储蓄为负。若可支配收入恰好为零，平均消费倾向没有定义。边际消费倾向递减是对变化趋势的讨论，不能直接覆盖题目给定的固定斜率。"],
       ["增加收入和增加消费，谁带动谁", "对单个家庭，收入增加会带来引致消费。对整个经济，信心改善引起的自发消费增加，会带来更多订单和收入。若低收入者的 MPC 更高，把一笔收入从高收入者转给低收入者，后者多花的部分可超过前者少花的部分，进而拉动均衡收入。"],
-      ["节俭悖论为什么不违背个人经验", "对家庭而言，收入固定时减少消费当然能多储蓄。若所有家庭同时压低自发消费，企业订单下降，产量与收入随之下降，原先想多存的钱会被收入减少抵消。两部门且计划投资固定时，新的均衡仍要求 S＝I，社会实际储蓄总量没有增加。"],
+      ["节俭悖论为什么不违背个人经验", "对家庭而言，收入固定时减少消费当然能多储蓄。若所有家庭同时压低自发消费，企业订单下降，产量与收入随之下降，原先想多存的钱会被收入减少抵消。两部门且计划投资固定时，新的均衡仍要求 S＝I计，社会实际储蓄总量没有增加。"],
       ["两条曲线都与 45° 线相交，哪个才是均衡？", "消费线交点只说明储蓄为零。计入计划投资后的总支出线交点才说明产出等于计划支出。"],
     ],
     map: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
@@ -816,14 +816,14 @@ const DB = [
 <path d="M116 850 L456 680" fill="none" stroke="#00695F" stroke-width="4"/>
 <path d="M116 806 L456 636" fill="none" stroke="#215785" stroke-width="4"/>
 <text x="471" y="687" font-size="24" fill="#00695F" font-weight="700" text-anchor="start">C</text>
-<text x="471" y="644" font-size="23" fill="#215785" font-weight="700" text-anchor="start">C＋I</text>
+<text x="471" y="644" font-size="23" fill="#215785" font-weight="700" text-anchor="start">C＋I计</text>
 <path d="M268 774L268 926" stroke="#89A5B4" stroke-width="1.7" stroke-dasharray="6 6" fill="none"/>
 <path d="M356 686L356 926" stroke="#89A5B4" stroke-width="1.7" stroke-dasharray="6 6" fill="none"/>
 <circle cx="268" cy="774" r="7.2" fill="#A94018"/>
 <circle cx="356" cy="686" r="7.2" fill="#A94018"/>
 <text x="268" y="957" font-size="24" fill="#A94018" font-weight="700" text-anchor="middle">A</text>
 <text x="356" y="957" font-size="24" fill="#A94018" font-weight="700" text-anchor="middle">B</text>
-<text x="587" y="607" font-size="25" fill="#143747" font-weight="700" text-anchor="start">两部门下，Yd＝Y，投资 I 给定</text>
+<text x="587" y="607" font-size="25" fill="#143747" font-weight="700" text-anchor="start">两部门下，Yd＝Y，计划投资 I计 给定</text>
 <rect x="587" y="642" width="485" height="58" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
 <text x="829.5" y="679.25" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">A　消费线与 45° 线相交</text>
 <path d="M600 729 L600 787" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
@@ -835,7 +835,7 @@ const DB = [
 <text x="636" y="796" font-size="23" fill="#152F42" font-weight="400" text-anchor="start">A 左侧借钱或动用积蓄，APC 可大于 1</text>
 <rect x="587" y="838" width="485" height="58" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
 <text x="829.5" y="875.25" font-size="25" fill="#215785" font-weight="700" text-anchor="middle">B　计划支出线与 45° 线相交</text>
-<text x="587" y="950" font-size="24" fill="#152F42" font-weight="500" text-anchor="start">Y＝C＋I，计划储蓄等于计划投资。</text>
+<text x="587" y="950" font-size="24" fill="#152F42" font-weight="500" text-anchor="start">均衡时 Y＝C＋I计，S＝I计。</text>
 <circle cx="69" cy="1031" r="22" fill="#215785"/>
 <text x="69" y="1040" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">4</text>
 <text x="105" y="1042" font-size="33" fill="#215785" font-weight="700" text-anchor="start">节俭悖论 · 两部门且计划投资不变</text>
@@ -855,7 +855,7 @@ const DB = [
 <rect x="855" y="1086" width="217" height="66" rx="10" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
 <text x="963.5" y="1127.58" font-size="26" fill="#143747" font-weight="700" text-anchor="middle">均衡收入 ↓</text>
 <rect x="48" y="1193" width="1024" height="72" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
-<text x="560" y="1237.91" font-size="27" fill="#A94018" font-weight="700" text-anchor="middle">★　新均衡仍有 S＝I。投资没变，全社会实际储蓄也没增加。</text>
+<text x="560" y="1237.91" font-size="27" fill="#A94018" font-weight="700" text-anchor="middle">★　两部门新均衡仍有 S＝I计。计划投资没变，均衡储蓄也没变。</text>
 <path d="M48 1290 L1072 1290" fill="none" stroke="#143747" stroke-width="2.3"/>
 <text x="48" y="1330" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 符号与范围</text>
 <text x="244" y="1330" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">Yd 为可支配收入，a 为自发消费。常设 0＜b＜1。Yd 为零时不算平均值。</text>
@@ -877,7 +877,7 @@ const DB = [
     words: [
       "投资题先比较什么，才不会把未来收入直接相加？",
       "先把不同年份的净收益折到同一个时点，再和今天要付的成本比较。常规项目可以直接比较现值，无须先解出收益率。",
-      ["每一笔收益都要按自己的期限折现", "今天的资金按利率 r 增值，经过 t 期要乘 (1＋r)ᵗ。反过来，未来第 t 期的净收益折回今天就要除以这个倍数。各期净收益分别折现再相加。残值若在最后一期收回，与末期净收益一起折现。初始成本发生在今天，无须再次折现。"],
+      ["每一笔收益都要按自己的期限折现", "每期利率均为 r 时，经过 t 期要乘 (1＋r)ᵗ。反过来，未来第 t 期的净收益折回今天就要除以这个倍数。若利率不同，分母改为从第 1 期到第 t 期各个（1＋当期利率）的乘积。各笔收益分别折现再相加。残值若在最后一期收回，与末期净收益一起折现。初始成本发生在今天，无须再次折现。"],
       ["怎么由现值判断资本边际效率", "资本边际效率 MEC 是使未来净收益的现值合计等于设备供给价格的贴现率。对于先支出、以后取得正收益的项目，贴现率越高，现值越低。若按市场利率 r 算出的总现值高于买价，就需要提高贴现率才能使二者相等，所以 MEC 大于 r。低于买价时反过来。"],
       ["设备涨价与托宾 q 是不同的比较", "若许多企业一起投资，新增设备的供给价格可能升高。在未来收益不变时，新增投资的回报率就会下降，考虑这层影响的 MEI 曲线低于原 MEC 曲线。托宾 q 则比较已有资本的市场价值和重新建造的成本。q 大于 1 说明重建相对便宜，有利于新增投资。"],
       ["投资为什么会比产出波动得更大", "若目标资本与产出成比例，资本产出比为 v，及时调整时需要的净投资等于 v 乘产出增量。企业要看产出比上期多了多少。即使产出仍在增加，只要增量缩小，新增投资就会下降。设备可推迟购置、收益预期和融资成本变化，也会放大投资波动。"],
@@ -893,7 +893,7 @@ const DB = [
 <path d="M644.4 61 L1072 61" fill="none" stroke="#A2C8BF" stroke-width="2.2"/>
 <text x="62" y="133" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
 <text x="87" y="133" font-size="28" fill="#00695F" font-weight="700" text-anchor="start">第 t 期净收益的现值 ＝ 第 t 期预期净收益 ÷ (1＋r)ᵗ</text>
-<text x="48" y="191" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">r 是每期市场利率，t 是距今的期数。每期单独折现，最后把各期现值相加。</text>
+<text x="48" y="191" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">各期利率相同用 r，t 是距今期数。若利率不同，分母用各期的 (1＋当期利率) 连乘。</text>
 <rect x="148" y="236" width="824" height="67" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
 <text x="560" y="278.74" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">净现值 NPV ＝ 各期净收益现值之和 − 初始成本</text>
 <path d="M560 307 L560 331.5" fill="none" stroke="#143747" stroke-width="2.8"/>
@@ -980,123 +980,104 @@ const DB = [
   {
     title: "均衡收入与意外存货",
     words: [
-      "实际产出比均衡产出多，为什么不全是意外存货？",
-      "多生产会带来更多收入，也会带来更多消费。库存只吸收当期产出中没有被当期计划支出买走的部分。",
-      ["问“均衡收入”时，把 Y 当作未知数", "两部门只有家庭和企业，计划支出为消费加计划投资。均衡意味着计划支出恰好等于产出。|~Y＝a＋bY＋I　→　(1−b)Y＝a＋I|求出均衡收入 Y* 后，代回消费式求 C，再用 Y*−C 求储蓄。此时计划储蓄等于计划投资。"],
-      ["有政府时，到手收入和总支出分开写", "可支配收入决定家庭想买多少，总支出决定企业能卖掉多少。转移支付先改变家庭收入，只有被消费的部分才进入支出。|~Yd＝Y−T＋TR　　　E＝a＋bYd＋I＋G|给比例税时，先把 Y−tY 合为 (1−t)Y，再乘 b。"],
-      ["问“当期意外存货”时，实际产出已知", "把题给实际产出直接带入消费函数，求当期计划支出 E，再算 Y−E。结果为正，表示实际卖掉的少于预期，企业将倾向减产。结果为负，表示顾客动用了旧库存，企业倾向增产。若结果为零，计划内的存货仍然可以增加。"],
-      ["两个差额之间到底差了什么", "两部门、线性消费且计划投资固定时，产出比均衡水平多 Y−Y*，消费也比均衡时多 b(Y−Y*)。两者相减才是非自愿存货。|~意外存货＝(1−b)(Y−Y*)|若有比例税，消费对总收入的反应变为 b(1−t)。直接用 Y−E 更通用。"],
-      ["实际储蓄为什么仍然等于实际投资？", "两部门事后核算把意外存货也算进了实际投资。计划投资与实际投资可能不同。"],
+      "看到产出 Y，什么时候能写 Y＝计划支出？",
+      "求均衡才令产出等于计划支出。题目给当期产出时，先按这个产出算需求，差额就是意外存货变动。",
+      ["任意产出下，先算收入和计划支出", "税收 T 从收入扣掉，转移支付 TR 加回来。私人储蓄 S 是可支配收入 Yd 中没消费的部分。政府购买 G 直接计入支出。|~Yd＝Y−T＋TR　　　S＝Yd−C|~计划支出 E＝消费 C＋计划投资 I计＋G＋净出口 NX|三部门无外贸，令 NX＝0。两部门再令 G、T、TR 为零。"],
+      ["实际投资包含没预料到的库存变化", "产品卖不完，库存意外增加，U 为正。动用旧库存补货，U 为负。两个式子都能在失衡时使用。|~意外存货变动 U＝Y−E　　　实际投资 I实＝I计＋U|所以 Y＝C＋I实＋G＋NX 始终成立。将 S 的定义代入，得到|~I实＝S＋(T−TR−G)−NX"],
+      ["求均衡收入时，只把 U 设为零", "均衡表示没有意外库存变化。企业仍可以按计划增加存货。把消费、税收和进口函数代入后，解出均衡产出 Y*。|~U＝0　→　Y*＝E(Y*)　→　I实＝I计|两部门下若 C＝a＋bY、计划投资固定且 0＜b＜1，就有|~Y*＝(a＋I计)÷(1−b)"],
+      ["为什么不能直接用实际产出减均衡产出？", "多生产带来更多收入，居民也会多消费。两部门线性消费、计划投资固定时，消费多了 b(Y−Y*)。扣掉这部分才是意外存货。|~U＝(1−b)(Y−Y*)|若题设更复杂，直接用当期的 Y−E。"],
+      ["两部门题里，S＝I 到底要不要等到均衡？", "看 I 的含义。S＝I实 事后恒成立。只有 U＝0 时，才有 S＝I计。"],
     ],
     map: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
-<title id="ttl">均衡收入与意外存货</title><desc id="dc">先分清计划支出和实际产出，再看是否需要求均衡收入。</desc>
+<title id="ttl">均衡收入与意外存货</title><desc id="dc">任何产出先算计划支出。只有求产品市场均衡才令意外存货变动为零。</desc>
 <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif} .latin{font-family:Arial,"Microsoft YaHei",sans-serif;letter-spacing:0.4px}path{stroke-linejoin:round;stroke-linecap:round}</style>
 <rect x="0" y="0" width="1120" height="1584" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.8"/>
 <circle cx="69" cy="60" r="22" fill="#00695F"/>
 <text x="69" y="69" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">1</text>
-<text x="105" y="71" font-size="33" fill="#00695F" font-weight="700" text-anchor="start">消费与计划支出</text>
-<path d="M354 61 L1072 61" fill="none" stroke="#A2C8BF" stroke-width="2.2"/>
-<text x="62" y="128" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="87" y="128" font-size="29" fill="#00695F" font-weight="700" text-anchor="start">消费 C＝a＋bYd</text>
-<text x="601" y="128" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="626" y="128" font-size="29" fill="#215785" font-weight="700" text-anchor="start">储蓄 S＝Yd−C</text>
-<path d="M61 161 L61 218" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<path d="M61 175 L85 175" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="175" r="3.7" fill="#00695F"/>
-<text x="97" y="184" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">a 自发消费，b 边际消费倾向</text>
-<path d="M61 218 L85 218" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="218" r="3.7" fill="#00695F"/>
-<text x="97" y="227" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">Yd 可支配收入，Y 实际产出</text>
-<path d="M600 161 L600 218" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<path d="M600 175 L624 175" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="175" r="3.7" fill="#215785"/>
-<text x="636" y="184" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">I 计划投资，G 政府购买</text>
-<path d="M600 218 L624 218" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="218" r="3.7" fill="#215785"/>
-<text x="636" y="227" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">T 税收，TR 政府转移支付</text>
-<rect x="263" y="268" width="594" height="65" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
-<text x="560" y="310.07" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle">均衡条件　产出 Y＝计划支出 E</text>
-<path d="M560 336 L560 362.5" fill="none" stroke="#143747" stroke-width="2.8"/>
-<path d="M290 386 V371.5 Q290 362.5 300 362.5 H819 Q829 362.5 829 371.5 V386" fill="none" stroke="#143747" stroke-width="2.8"/>
-<path d="M290 368.5 L290 387" fill="none" stroke="#143747" stroke-width="2.8"/>
-<path d="M290 397 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<path d="M829 368.5 L829 387" fill="none" stroke="#143747" stroke-width="2.8"/>
-<path d="M829 397 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<rect x="48" y="401" width="485" height="60" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="439.58" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">两部门　家庭＋企业</text>
-<rect x="587" y="401" width="485" height="60" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="439.58" font-size="26" fill="#215785" font-weight="700" text-anchor="middle">三部门　再加政府</text>
-<path d="M61 490 L61 592" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<path d="M61 504 L85 504" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="504" r="3.7" fill="#00695F"/>
-<text x="97" y="513" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">到手收入 Yd＝Y</text>
-<path d="M61 548 L85 548" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="548" r="3.7" fill="#00695F"/>
-<text x="97" y="557" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">计划支出 E＝C＋I</text>
-<path d="M61 592 L85 592" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="592" r="3.7" fill="#00695F"/>
-<text x="97" y="601" font-size="25" fill="#00695F" font-weight="600" text-anchor="start">均衡时　S＝I</text>
-<path d="M600 490 L600 592" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<path d="M600 504 L624 504" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="504" r="3.7" fill="#215785"/>
-<text x="636" y="513" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">到手收入 Yd＝Y−T＋TR</text>
-<path d="M600 548 L624 548" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="548" r="3.7" fill="#215785"/>
-<text x="636" y="557" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">计划支出 E＝C＋I＋G</text>
-<path d="M600 592 L624 592" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="592" r="3.7" fill="#215785"/>
-<text x="636" y="601" font-size="25" fill="#215785" font-weight="600" text-anchor="start">定额税时，先展开 C 的括号</text>
-<rect x="48" y="633" width="485" height="68" rx="10" fill="#00695F" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="675.58" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle">均衡 Y*＝(a＋I) ÷ (1−b)</text>
-<rect x="587" y="633" width="485" height="68" rx="10" fill="#215785" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="675.58" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle">Y*＝(a＋I＋G−bT＋bTR) ÷ (1−b)</text>
-<circle cx="69" cy="767" r="22" fill="#143747"/>
-<text x="69" y="776" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">2</text>
-<text x="105" y="778" font-size="33" fill="#143747" font-weight="700" text-anchor="start">意外存货 · 用当期实际产出</text>
-<path d="M545.4000000000001 768 L1072 768" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
-<text x="62" y="836" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="87" y="836" font-size="29" fill="#00695F" font-weight="700" text-anchor="start">非自愿存货投资 ＝ 实际产出 Y − 当期计划支出 E(Y)</text>
-<rect x="48" y="875" width="217" height="64" rx="10" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
-<text x="156.5" y="915.58" font-size="26" fill="#143747" font-weight="700" text-anchor="middle">代入实际 Y</text>
-<path d="M270 907 L301 907" fill="none" stroke="#143747" stroke-width="2.6"/>
-<path d="M311 907 l-15 7 l0 -14 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<rect x="317" y="875" width="217" height="64" rx="10" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
-<text x="425.5" y="915.58" font-size="26" fill="#143747" font-weight="700" text-anchor="middle">算当期消费 C</text>
-<path d="M539 907 L570 907" fill="none" stroke="#143747" stroke-width="2.6"/>
-<path d="M580 907 l-15 7 l0 -14 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<rect x="586" y="875" width="217" height="64" rx="10" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
-<text x="694.5" y="915.58" font-size="26" fill="#143747" font-weight="700" text-anchor="middle">求计划支出 E</text>
-<path d="M808 907 L839 907" fill="none" stroke="#143747" stroke-width="2.6"/>
-<path d="M849 907 l-15 7 l0 -14 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<rect x="855" y="875" width="217" height="64" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
-<text x="963.5" y="915.58" font-size="26" fill="#A94018" font-weight="700" text-anchor="middle">用 Y 减 E</text>
-<path d="M560 944 L560 969" fill="none" stroke="#143747" stroke-width="2.8"/>
-<path d="M290 991 V978 Q290 969 300 969 H819 Q829 969 829 978 V991" fill="none" stroke="#143747" stroke-width="2.8"/>
-<path d="M290 975 L290 992" fill="none" stroke="#143747" stroke-width="2.8"/>
-<path d="M290 1002 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<path d="M829 975 L829 992" fill="none" stroke="#143747" stroke-width="2.8"/>
-<path d="M829 1002 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<rect x="48" y="1006" width="485" height="103" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="1051.5" font-size="28" fill="#00695F" font-weight="700" text-anchor="middle">Y ＞ E　卖不完</text>
-<text x="290.5" y="1085.5" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">意外存货增加 → 下一期减产</text>
-<rect x="587" y="1006" width="485" height="103" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="1051.5" font-size="28" fill="#215785" font-weight="700" text-anchor="middle">Y ＜ E　不够卖</text>
-<text x="829.5" y="1085.5" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">意外存货减少 → 下一期增产</text>
-<text x="560" y="1169" font-size="25" fill="#143747" font-weight="600" text-anchor="middle">Y＝E　意外存货为零，企业没有因库存而调整产量的压力</text>
-<rect x="48" y="1208" width="1024" height="96" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
-<text x="560" y="1247" font-size="27" fill="#A94018" font-weight="700" text-anchor="middle">★　Y−Y* 是产出差额，不能直接当成意外存货</text>
-<text x="560" y="1285" font-size="23" fill="#152F42" font-weight="400" text-anchor="middle">两部门且 I 固定时，新增收入还会带来消费，只有一部分变成积压。</text>
-<path d="M48 1336 L1072 1336" fill="none" stroke="#143747" stroke-width="2.3"/>
-<text x="48" y="1376" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 成立条件</text>
-<text x="245" y="1376" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">短期价格固定，有闲置资源。上面的均衡式假定计划投资给定。</text>
-<text x="48" y="1417" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 比例税</text>
-<text x="245" y="1417" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">若 T＝tY，三部门均衡式去掉 −bT，分母改为 1−b(1−t)。</text>
-<text x="48" y="1458" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 四部门</text>
-<text x="245" y="1458" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">计划支出还要加净出口 X−M。进口要扣除。</text>
-<text x="48" y="1499" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 两部门的 S＝I</text>
-<text x="245" y="1499" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">计划储蓄等于计划投资才均衡。事后实际储蓄恒等于实际投资。</text>
-<text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 实际投资</text>
-<text x="245" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">计划投资＋意外存货投资。库存按计划增加也可以处于均衡。</text>
+<text x="105" y="71" font-size="33" fill="#00695F" font-weight="700" text-anchor="start">任意产出 · 先写计划，再核算实际</text>
+<path d="M644.4 61 L1072 61" fill="none" stroke="#A2C8BF" stroke-width="2.2"/>
+<text x="48" y="123" font-size="24" fill="#415B69" font-weight="500" text-anchor="start">Y 为当期产出，Yd 为可支配收入，T 为税收，TR 为转移支付，G 为政府购买。</text>
+<rect x="48" y="156" width="485" height="57" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
+<text x="290.5" y="192.75" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">Yd＝Y−T＋TR　　S＝Yd−C</text>
+<rect x="587" y="156" width="485" height="57" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
+<text x="829.5" y="192.75" font-size="25" fill="#215785" font-weight="700" text-anchor="middle">NX＝出口−进口</text>
+<text x="48" y="263" font-size="24" fill="#415B69" font-weight="500" text-anchor="start">S 是私人储蓄，C 是消费。若题设线性消费，C＝a＋bYd，a 是自发消费，b 是边际消费倾向。</text>
+<rect x="48" y="297" width="1024" height="67" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
+<text x="560" y="339.41" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">计划总支出 E＝消费 C＋计划投资 I计＋政府购买 G＋净出口 NX</text>
+<path d="M560 369 L560 390" fill="none" stroke="#143747" stroke-width="2.8"/>
+<path d="M290 408 V399 Q290 390 300 390 H819 Q829 390 829 399 V408" fill="none" stroke="#143747" stroke-width="2.8"/>
+<path d="M290 396 L290 409" fill="none" stroke="#143747" stroke-width="2.8"/>
+<path d="M290 419 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
+<path d="M829 396 L829 409" fill="none" stroke="#143747" stroke-width="2.8"/>
+<path d="M829 419 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
+<rect x="48" y="424" width="485" height="103" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
+<text x="290.5" y="469.5" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">意外存货变动 U＝Y−E</text>
+<text x="290.5" y="503.5" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">实际产出减当期计划支出</text>
+<rect x="587" y="424" width="485" height="103" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
+<text x="829.5" y="469.5" font-size="26" fill="#215785" font-weight="700" text-anchor="middle">实际投资 I实＝I计＋U</text>
+<text x="829.5" y="503.5" font-size="23" fill="#152F42" font-weight="500" text-anchor="middle">计划内的存货变动已含在 I计 中</text>
+<text x="560" y="580" font-size="28" fill="#143747" font-weight="700" text-anchor="middle">事后核算始终成立　Y＝C＋I实＋G＋NX</text>
+<rect x="48" y="617" width="1024" height="54" rx="0" fill="#143747" stroke="none" stroke-width="1.8"/>
+<text x="133" y="651.92" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">模型</text>
+<path d="M218 618 L218 670" fill="none" stroke="#658393" stroke-width="1.2"/>
+<text x="420" y="651.92" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">去掉哪些项</text>
+<path d="M622 618 L622 670" fill="none" stroke="#658393" stroke-width="1.2"/>
+<text x="847" y="651.92" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">任意产出下的储蓄关系</text>
+<rect x="48" y="671" width="1024" height="54" rx="0" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
+<text x="133" y="705.92" font-size="24" fill="#00695F" font-weight="700" text-anchor="middle">四部门</text>
+<path d="M218 672 L218 724" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="420" y="705.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">保留政府和外贸</text>
+<path d="M622 672 L622 724" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="847" y="705.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">I实＝S＋(T−TR−G)−NX</text>
+<rect x="48" y="725" width="1024" height="54" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.8"/>
+<text x="133" y="759.92" font-size="24" fill="#00695F" font-weight="700" text-anchor="middle">三部门</text>
+<path d="M218 726 L218 778" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="420" y="759.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">无外贸，NX＝0</text>
+<path d="M622 726 L622 778" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="847" y="759.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">I实＝S＋(T−TR−G)</text>
+<rect x="48" y="779" width="1024" height="54" rx="0" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
+<text x="133" y="813.92" font-size="24" fill="#00695F" font-weight="700" text-anchor="middle">两部门</text>
+<path d="M218 780 L218 832" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="420" y="813.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">再令 G、T、TR 为零</text>
+<path d="M622 780 L622 832" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="847" y="813.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">I实＝S＝Y−C</text>
+<path d="M48 833 L1072 833" fill="none" stroke="#BFD0D3" stroke-width="1.6"/>
+<circle cx="69" cy="902" r="22" fill="#143747"/>
+<text x="69" y="911" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">2</text>
+<text x="105" y="913" font-size="33" fill="#143747" font-weight="700" text-anchor="start">求产品市场均衡时 · 只把意外存货变动设为零</text>
+<path d="M809.4 903 L1072 903" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
+<rect x="48" y="957" width="1024" height="68" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
+<text x="560" y="1000.57" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★　U＝0　→　Y*＝E(Y*)　→　I实＝I计</text>
+<text x="560" y="1077" font-size="24" fill="#143747" font-weight="600" text-anchor="middle">Y* 是均衡产出。两部门在均衡时才有 S＝I计。计划增加的存货仍可以非零。</text>
+<rect x="48" y="1114" width="485" height="58" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
+<text x="290.5" y="1150.92" font-size="24" fill="#00695F" font-weight="700" text-anchor="middle">问均衡收入　把 Y 当未知数</text>
+<rect x="587" y="1114" width="485" height="58" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
+<text x="829.5" y="1150.92" font-size="24" fill="#215785" font-weight="700" text-anchor="middle">问意外存货　用题给的实际 Y</text>
+<path d="M61 1197 L61 1255" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<path d="M61 1211 L85 1211" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<circle cx="61" cy="1211" r="3.7" fill="#00695F"/>
+<text x="97" y="1220" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">令 Y＝C＋I计＋G＋NX</text>
+<path d="M61 1255 L85 1255" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<circle cx="61" cy="1255" r="3.7" fill="#00695F"/>
+<text x="97" y="1264" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">先代入税收和消费式，再解 Y*</text>
+<path d="M600 1197 L600 1255" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<path d="M600 1211 L624 1211" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<circle cx="600" cy="1211" r="3.7" fill="#215785"/>
+<text x="636" y="1220" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">先算 Yd、C 和 E，再用 Y−E</text>
+<path d="M600 1255 L624 1255" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<circle cx="600" cy="1255" r="3.7" fill="#215785"/>
+<text x="636" y="1264" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">U＞0 倾向减产，U＜0 倾向增产</text>
+<path d="M48 1332 L1072 1332" fill="none" stroke="#143747" stroke-width="2.3"/>
+<text x="48" y="1372" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 通用解法</text>
+<text x="216" y="1372" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">先列 Y＝E(Y) 求均衡。税收、进口随收入变时，须把它们的函数代入。</text>
+<text x="48" y="1414" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 固定支出</text>
+<text x="216" y="1414" font-size="21.1" fill="#152F42" font-weight="400" text-anchor="start">若 I计、G、NX、T、TR 给定，线性消费下 Y*＝[a＋I计＋G＋NX＋b(TR−T)]÷(1−b)。</text>
+<text x="48" y="1456" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 容易混淆</text>
+<text x="216" y="1456" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">Y−Y* 是产出差额。两部门、投资固定且线性消费时，U＝(1−b)(Y−Y*)。</text>
+<text x="48" y="1498" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 适用口径</text>
+<text x="216" y="1498" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">简单收入模型，跨境要素净收入和净转移忽略不计，意外变动由存货吸收。</text>
+<text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 净税收</text>
+<text x="216" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">若题给的 T 已是净税收，直接写 Yd＝Y−T，不再加一次 TR。</text>
 </svg>`
   },
   // 07  有效需求与政策选择
@@ -1222,12 +1203,12 @@ const DB = [
     title: "乘数与收入缺口",
     words: [
       "乘数为什么有正有负？收入缺口该乘还是除？",
-      "先看政策改变了多少第一轮支出，再看这笔支出经过多少轮消费。第一轮决定正负，后续各轮决定放大程度。",
-      ["为什么支出增加会带来更大的收入变化", "一方新增的购买是另一方新增的收入，后者把其中的 b 用来消费，又成为下一方的收入。在定额税、无进口、价格和利率给定且存在闲置产能的条件下，连续各轮支出依次缩小。|~ΔY＝ΔI × (1＋b＋b²＋…)＝ΔI ÷ (1−b)"],
-      ["第一轮先看谁花了钱", "企业追加投资、政府增加购买，第一轮直接增加同额支出。增加定额税先减少可支配收入，居民消费只减少增税额的 b 倍。增加转移支付则让消费增加补助额的 b 倍。因此税收乘数为负，转移支付乘数为正，两者绝对值相同。"],
-      ["增购与增税同时发生，逐项相加", "若政府用等额增税来增加购买，第一轮净增加的是增购额扣掉居民少花的部分。后续再乘支出乘数，正好抵消。|~ΔG＝ΔT 时，ΔY＝[ΔG−bΔT]÷(1−b)＝ΔG|这个结论有模型条件。税收随收入变化或投资被挤出时，须重新分析。"],
-      ["把题目要找的那个量留在等号左边", "已知投资或政策变化，求收入增加多少，用变化量乘乘数。已知充分就业收入，先算目标收入减当前均衡收入，再除以所选政策的乘数。用减税补缺口时，算出的 ΔT 应为负，若问“减税多少”就写减少的绝对额。"],
-      ["储蓄函数中，收入前面的数能直接用吗？", "可以。若 S＝−a＋sYd，则 s 就是 1−b。简单支出乘数直接用 1÷s。"],
+      "先看政策第一轮直接改变了多少支出，再算后续能带动多少收入。乘数比较两次均衡，Δ 表示新值减旧值。",
+      ["按税收和进口条件选支出乘数", "设边际消费倾向为 b，比例税率为 t，每增加一元收入有 q 元用于新增进口。物价和利率固定、产能有余时，每轮留下的新增国内支出比例为 b(1−t)−q。|~支出乘数 k＝1÷[1−b(1−t)＋q]|若税收和进口都不随收入变化，t＝q＝0，就用 k＝1÷(1−b)。"],
+      ["先看第一轮，别把补助直接算成政府购买", "政府购买 G 和自发投资直接增加支出。定额税 T₀ 先减少可支配收入，转移支付 TR 先增加可支配收入。居民只把其中的 b 用来消费。若仅这三项政策改变，且各系数不变，就有|~ΔY*＝k×[ΔG＋b(ΔTR−ΔT₀)]|哪一项不变，把它的变化量写成零，原来的金额仍然保留。"],
+      ["同时等额增购和增税，何时乘数为 1？", "政府购买和定额税等额增加，第一轮净支出增加量是购买额增量的 1−b 倍。|~ΔG＝ΔT₀ 时，ΔY*＝(1−b)k×ΔG|若 t＝q＝0，乘数才简化为 1。若题目直接改税率，先分别计算新旧均衡收入，再相减。"],
+      ["把题目要找的那个量留在等号左边", "已知投资或政策变化，求收入增加多少，用变化量乘乘数。已知充分就业收入，先算目标收入减当前均衡收入，再除以所选政策的乘数。用减税补缺口时，算出的 ΔT₀ 应为负，若问“减税多少”就写减少的绝对额。"],
+      ["储蓄函数中，收入前面的数能直接用吗？", "若 S＝−a＋sYd，则 s＝1−b。仅在 t＝q＝0 时，支出乘数简化为 1÷s。"],
     ],
     map: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
 <title id="ttl">乘数与收入缺口</title><desc id="dc">从消费或储蓄函数识别分母，按政策的变化量计算收入变化。</desc>
@@ -1235,12 +1216,12 @@ const DB = [
 <rect x="0" y="0" width="1120" height="1584" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.8"/>
 <circle cx="69" cy="60" r="22" fill="#00695F"/>
 <text x="69" y="69" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">1</text>
-<text x="105" y="71" font-size="33" fill="#00695F" font-weight="700" text-anchor="start">给消费函数</text>
-<path d="M288 61 L531 61" fill="none" stroke="#A2C8BF" stroke-width="2.2"/>
+<text x="105" y="71" font-size="33" fill="#00695F" font-weight="700" text-anchor="start">线性消费函数</text>
+<path d="M321 61 L531 61" fill="none" stroke="#A2C8BF" stroke-width="2.2"/>
 <circle cx="608" cy="60" r="22" fill="#215785"/>
 <text x="608" y="69" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">2</text>
-<text x="644" y="71" font-size="33" fill="#215785" font-weight="700" text-anchor="start">给储蓄函数</text>
-<path d="M827 61 L1072 61" fill="none" stroke="#B2CDE1" stroke-width="2.2"/>
+<text x="644" y="71" font-size="33" fill="#215785" font-weight="700" text-anchor="start">对应的储蓄函数</text>
+<path d="M893 61 L1072 61" fill="none" stroke="#B2CDE1" stroke-width="2.2"/>
 <text x="62" y="132" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
 <text x="87" y="132" font-size="30" fill="#00695F" font-weight="700" text-anchor="start">C＝a＋bYd</text>
 <text x="601" y="132" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
@@ -1264,13 +1245,13 @@ const DB = [
 <circle cx="560" cy="286.2" r="4" fill="#143747"/>
 <path d="M560 286.2 L560 311" fill="none" stroke="#143747" stroke-width="3"/>
 <path d="M560 321 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<rect x="235" y="325" width="650" height="64" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
-<text x="560" y="366.9" font-size="30" fill="#FFFFFF" font-weight="700" text-anchor="middle">b＋s＝1　　支出乘数 k＝1 ÷ s</text>
+<rect x="95" y="325" width="930" height="64" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
+<text x="560" y="366.24" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">b＋s＝1　　支出乘数 k＝1÷[1−b(1−t)＋q]</text>
 <circle cx="69" cy="449" r="22" fill="#143747"/>
 <text x="69" y="458" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">3</text>
-<text x="105" y="460" font-size="33" fill="#143747" font-weight="700" text-anchor="start">看哪一项变了</text>
-<path d="M321 450 L1072 450" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
-<text x="48" y="506" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">定额税、无外贸、投资不随利率变，且价格固定、产能有余。Δ 表示新值减原值。</text>
+<text x="105" y="460" font-size="33" fill="#143747" font-weight="700" text-anchor="start">比较两次均衡 · 下表取 t＝q＝0</text>
+<path d="M615.3600000000001 450 L1072 450" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
+<text x="48" y="506" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">t 为比例税率，q 为边际进口倾向。物价和利率固定、产能有余。Δ 表示新值减原值。</text>
 <rect x="48" y="537" width="1024" height="56" rx="0" fill="#143747" stroke="none" stroke-width="1.8"/>
 <text x="171.5" y="572.92" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">变动项目</text>
 <path d="M295 538 L295 592" fill="none" stroke="#658393" stroke-width="1.2"/>
@@ -1321,7 +1302,7 @@ const DB = [
 <text x="942" y="852.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">ΔG ＝ ΔT</text>
 <path d="M48 873 L1072 873" fill="none" stroke="#BFD0D3" stroke-width="1.6"/>
 <text x="62" y="931" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="87" y="931" font-size="26" fill="#00695F" font-weight="700" text-anchor="start">几项同时变，先分别算出各自带来的收入变化，再相加。</text>
+<text x="87" y="931" font-size="24.1" fill="#00695F" font-weight="700" text-anchor="start">一般式　ΔY*＝k×[Δ自主消费＋Δ自主投资＋ΔG＋Δ自主净出口＋b(ΔTR−Δ定额税)]</text>
 <circle cx="69" cy="999" r="22" fill="#215785"/>
 <text x="69" y="1008" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">4</text>
 <text x="105" y="1010" font-size="33" fill="#215785" font-weight="700" text-anchor="start">补足充分就业收入缺口</text>
@@ -1345,10 +1326,10 @@ const DB = [
 <text x="257" y="1372" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">税收乘数带负号。减税时 ΔT 也为负，收入上升。</text>
 <text x="48" y="1414" font-size="23.9" fill="#A94018" font-weight="700" text-anchor="start">※ 增加到／增加了</text>
 <text x="257" y="1414" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">前者求新水平，即原收入加 ΔY。后者只求 ΔY，不加原收入。</text>
-<text x="48" y="1456" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 比例税 T＝tY</text>
-<text x="257" y="1456" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">此时政府购买乘数变为 1 ÷ [1−b(1−t)]，税率越高，乘数越小。</text>
+<text x="48" y="1456" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 固定系数</text>
+<text x="257" y="1456" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">比较两个均衡时 b、t、q 不变。若税率本身改变，要分别求新旧均衡收入。</text>
 <text x="48" y="1498" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 平衡预算</text>
-<text x="257" y="1498" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">政府购买与定额税等量同向变动，乘数为 1，不能套到等额增加补助。</text>
+<text x="257" y="1498" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">只把购买和定额税等量增加，乘数为 (1−b)k。上表条件下才等于 1。</text>
 <text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 乘数变小</text>
 <text x="257" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">进口、比例税会分走新增支出。若利率上升挤出投资，增产也会较少。</text>
 </svg>`
@@ -1588,9 +1569,9 @@ const DB = [
       "单家银行看存款中留了多少。整个体系看放出的贷款如何再次变成存款。先分清金额、比率和增量。",
       ["存款是分母，准备金是留存的金额", "法定准备金是必须留的部分，超额准备金是实际多留的部分。若已给存款 D、实际准备金 R 和法定准备率 rd，先求法定金额，再用 R 减去法定金额。超额准备率要除以存款 D，不能用超额准备金去除以实际准备金。"],
       ["法定准备率提高，先看哪些量保持不变", "若单家银行的存款和实际准备金暂时不变，法定准备金增加，原有超额准备金就减少。银行可以先使用这部分余量，不一定立即收回等额贷款。若看长期扩张能力，超额准备率保持原水平，法定准备率越高，乘数越小。"],
-      ["为什么乘数是总准备率的倒数", "设法定与超额准备率之和为 ρ。每一轮新增存款只留 ρ，其余贷出并重新存回。所有银行的准备金加起来恰好用完新增基础货币。|~ρ × 全部新增存款＝新增基础货币|公众不留现金时，新增货币就是新增存款，于是乘数等于 1÷ρ。"],
-      ["最后核对题目问的是总额还是派生部分", "若问货币供给增加多少，新增基础货币乘货币乘数，结果已包括初始金额。若明确问原始存款以外的派生存款，才从总存款增量中扣除原始存款。若题给总准备率，不能再加一次超额准备率。"],
-      ["什么时候不能套这个简化乘数？", "公众提取现金、银行额外留存资金或贷款无法全部再存入时，需要依据新条件重算。"],
+      ["全体银行和公众各留了多少钱？", "公众持有的现金除以存款得到现金存款比 c。货币供给 M 包含公众现金和存款。基础货币 B 包含公众现金和银行准备金。两边都除以存款，得到货币乘数 μ。|~μ＝M÷B＝(1＋c)÷(rd＋re＋c)|公众不留现金，令 c＝0。若银行也不留超额准备，再令 re＝0。"],
+      ["看清题目问总增量还是新派生的存款", "比率不变时，基础货币的增量 ΔB 乘货币乘数得到货币增量。|~ΔM＝μ×ΔB　　　ΔD＝ΔB÷(rd＋re＋c)|公众持有现金时，货币和存款的增量一般不同。若问原始存款之外的派生存款，从存款总增量 ΔD 中扣除原始存款。"],
+      ["准备率发生变化时，还能直接乘原来的乘数吗？", "分别求新旧货币量 M＝μ×B，再用新值减旧值。基础货币不变时，货币量也可能变化。"],
     ],
     map: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
 <title id="ttl">准备金与货币创造</title><desc id="dc">单家银行用存款乘准备率，整个银行体系用新增基础货币乘货币乘数。</desc>
@@ -1657,11 +1638,11 @@ const DB = [
 <path d="M963 808 V829 Q963 839 953 839 H166 Q156 839 156 829 V822" fill="none" stroke="#80B6AD" stroke-width="2.7"/>
 <path d="M156 830 L156 818" fill="none" stroke="#00695F" stroke-width="2.6"/>
 <path d="M156 808 l6.999999999999999 15 l-14 -8.572527594031472e-16 Z" fill="#00695F" stroke="#00695F" stroke-width="0.7"/>
-<text x="560" y="891" font-size="25" fill="#415B69" font-weight="500" text-anchor="middle">各轮存款依次变小，全部加起来才是存款总增量。</text>
+<text x="560" y="891" font-size="25" fill="#415B69" font-weight="500" text-anchor="middle">现金存款比 c＝公众持有现金÷存款。下方增量式要求各比率保持不变。</text>
 <rect x="48" y="931" width="485" height="67" rx="10" fill="#00695F" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="973.08" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle">货币乘数 m＝1 ÷ (rd＋re)</text>
+<text x="290.5" y="973.08" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle">货币乘数 μ＝(1＋c)÷(rd＋re＋c)</text>
 <rect x="587" y="931" width="485" height="67" rx="10" fill="#215785" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="973.08" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle">货币增量 ΔM＝m × ΔB</text>
+<text x="829.5" y="973.08" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle">货币增量 ΔM＝μ × ΔB</text>
 <path d="M290 1003 V1016.8 Q290 1025.8 300 1025.8 H560" fill="none" stroke="#00695F" stroke-width="3"/>
 <path d="M829 1003 V1016.8 Q829 1025.8 819 1025.8 H560" fill="none" stroke="#215785" stroke-width="3"/>
 <circle cx="560" cy="1025.8" r="4" fill="#143747"/>
@@ -1671,8 +1652,8 @@ const DB = [
 <text x="560" y="1107.91" font-size="27" fill="#143747" font-weight="700" text-anchor="middle">ΔB 为新增基础货币，ΔM 已含最初那一笔</text>
 <circle cx="69" cy="1192" r="22" fill="#143747"/>
 <text x="69" y="1201" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">3</text>
-<text x="105" y="1203" font-size="33" fill="#143747" font-weight="700" text-anchor="start">提高法定准备率 · 超额准备率不变</text>
-<path d="M644.4 1193 L1072 1193" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
+<text x="105" y="1203" font-size="33" fill="#143747" font-weight="700" text-anchor="start">提高法定准备率 · 其他比率不变</text>
+<path d="M611.4000000000001 1193 L1072 1193" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
 <rect x="48" y="1243" width="217" height="62" rx="10" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
 <text x="156.5" y="1282.58" font-size="26" fill="#143747" font-weight="700" text-anchor="middle">rd ↑</text>
 <path d="M270 1274 L301 1274" fill="none" stroke="#143747" stroke-width="2.6"/>
@@ -1688,14 +1669,14 @@ const DB = [
 <rect x="855" y="1243" width="217" height="62" rx="10" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
 <text x="963.5" y="1282.58" font-size="26" fill="#143747" font-weight="700" text-anchor="middle">总需求趋降</text>
 <path d="M48 1336 L1072 1336" fill="none" stroke="#143747" stroke-width="2.3"/>
-<text x="48" y="1376" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 适用前提</text>
-<text x="266" y="1376" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">无现金漏损，准备率固定，剩余资金都贷出并重新存入银行。</text>
+<text x="48" y="1376" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 符号口径</text>
+<text x="266" y="1376" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">M 是公众现金与存款之和。B 是公众现金与准备金之和。</text>
 <text x="48" y="1417" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 只给法定准备率</text>
 <text x="266" y="1417" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">若题设无超额准备，取 re＝0。若给了实际准备率，就不要再加 re。</text>
 <text x="48" y="1458" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 派生存款</text>
 <text x="266" y="1458" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">只问最初存款之外新派生的部分，要从存款总增量扣掉原始存款。</text>
 <text x="48" y="1499" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 现金漏损</text>
-<text x="266" y="1499" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">公众保留现金时，不能再直接套用上面的简化乘数。</text>
+<text x="266" y="1499" font-size="23.9" fill="#152F42" font-weight="400" text-anchor="start">无现金漏损时 c＝0，μ＝1÷(rd＋re)。若再无超额准备，才等于 1÷rd。</text>
 <text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 两个乘数</text>
 <text x="266" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">货币乘数看准备率。投资乘数看边际储蓄倾向。</text>
 </svg>`
@@ -1704,13 +1685,13 @@ const DB = [
   {
     title: "IS 与 LM 联立",
     words: [
-      "联立时，为什么可以把两条式子的右边画等号？",
-      "同一个交点只有一组收入 Y 和利率 r。把两个市场都写成 Y 的表达式，就能先消去 Y。",
-      ["产品市场先算家庭到手的钱", "消费函数 C＝a＋bYd 中，a 是没有收入时仍要维持的消费，b 表示可支配收入每增加一单位会多消费的比例。定额税是固定金额，先从收入扣掉税收 T，加回转移支付 TR，再让 b 乘整个括号。政府购买 G 直接进入支出，不进这个括号。"],
-      ["展开 IS，找到真正乘在 Y 前面的数", "将消费和投资代入均衡条件，再把带 Y 的项放到同一边。|~Y＝a＋b(Y−T＋TR)＋e−dr＋G|~(1−b)Y＝a＋e＋G−bT＋bTR−dr|若 T＝tY，就把 bY 换成 b(1−t)Y，右边不再保留定额税那一项。"],
-      ["货币市场先检查题给的是名义量还是实际量", "需求 L＝kY−hr 按实际购买力计算。名义供给 M 必须除以物价 P，已经给了实际量 m 就直接用。若需求式还带自发持币常数，保留它再移项。|~kY−hr＝m　→　Y＝(m＋hr)÷k"],
-      ["消去收入后，只剩利率一个未知数", "令图中 A＝a＋e＋G−bT＋bTR。去分母后展开括号，把含 r 的项移到左边。|~[kd＋(1−b)h]r＝kA−(1−b)m|右边除以左边系数即得 r。代回任一式求 Y，再用原始的消费、投资和货币需求验算。"],
-      ["不用另背一个长分式", "先列两条均衡条件。若某条只有一个未知数，直接先解它，再代入另一条。"],
+      "IS 与 LM 各自要求什么条件？怎样联立？",
+      "先写两个市场各自的均衡条件。只有交点处，同一组收入 Y 和利率 r 才能同时满足这两条式子。",
+      ["先算可支配收入，分清定额税和比例税", "定额税 T₀ 是固定金额，比例税率 t 乘收入 Y 才是金额。转移支付 TR 先进入家庭收入，政府购买 G 直接进入计划支出。|~T＝T₀＋tY　　　Yd＝Y−T＋TR|若 T 已是净税收，直接用 Yd＝Y−T。纯定额税时 t＝0，纯比例税时 T₀＝0。"],
+      ["产品市场均衡，产出等于计划支出", "消费 C＝a＋bYd，计划投资 I计＝e−dr。a、e 分别为自发消费、自发投资，b 为边际消费倾向，d 表示利率每升一单位投资少多少。净出口 NX 固定时，整理得到|~A＝a＋e＋G＋NX＋b(TR−T₀)　　　D＝1−b(1−t)|~IS　DY＝A−dr　　封闭经济令 NX＝0"],
+      ["货币市场均衡，实际需求等于实际供给", "名义货币量 M 除以物价水平 P 得实际供给 m。需求 L 中，L₀ 为常数，k、h 分别表示收入和利率对需求的影响幅度。|~L＝L₀＋kY−hr　　　H＝m−L₀|~LM　kY＝H＋hr　　若已给 m，不再除 P"],
+      ["用同一个 Y 消去未知数，再代回去验算", "把 IS 乘 k，LM 乘 D，两式左边都是 kDY。|~k(A−dr)＝D(H＋hr)　→　(kd＋Dh)r＝kA−DH|若利率的系数非零，用右侧除以它求 r，再代回求 Y。检查两件事，计划支出等于产出，货币需求等于实际供给。"],
+      ["题目把一项写成了函数怎么办？", "进口若随收入变，先把净出口函数代入再移项。只有与 Y、r 无关的量才能并入 A。"],
     ],
     map: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
 <title id="ttl">IS 与 LM 联立</title><desc id="dc">左边列产品市场，右边列货币市场，两式联立得均衡利率与收入。</desc>
@@ -1718,23 +1699,23 @@ const DB = [
 <rect x="0" y="0" width="1120" height="1584" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.8"/>
 <circle cx="69" cy="60" r="22" fill="#00695F"/>
 <text x="69" y="69" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">1</text>
-<text x="105" y="71" font-size="33" fill="#00695F" font-weight="700" text-anchor="start">产品市场 IS</text>
-<path d="M303.18000000000006 61 L531 61" fill="none" stroke="#A2C8BF" stroke-width="2.2"/>
+<text x="105" y="71" font-size="33" fill="#00695F" font-weight="700" text-anchor="start">产品市场均衡 IS</text>
+<path d="M369.18000000000006 61 L531 61" fill="none" stroke="#A2C8BF" stroke-width="2.2"/>
 <circle cx="608" cy="60" r="22" fill="#215785"/>
 <text x="608" y="69" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">2</text>
-<text x="644" y="71" font-size="33" fill="#215785" font-weight="700" text-anchor="start">货币市场 LM</text>
-<path d="M860 61 L1072 61" fill="none" stroke="#B2CDE1" stroke-width="2.2"/>
+<text x="644" y="71" font-size="33" fill="#215785" font-weight="700" text-anchor="start">货币市场均衡 LM</text>
+<path d="M926 61 L1072 61" fill="none" stroke="#B2CDE1" stroke-width="2.2"/>
 <text x="62" y="129" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="87" y="129" font-size="30" fill="#00695F" font-weight="700" text-anchor="start">Y ＝ C ＋ I ＋ G</text>
+<text x="87" y="129" font-size="29" fill="#00695F" font-weight="700" text-anchor="start">Y＝C＋I计＋G＋NX</text>
 <text x="601" y="129" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
 <text x="626" y="129" font-size="30" fill="#215785" font-weight="700" text-anchor="start">L ＝ M ÷ P</text>
 <path d="M61 161 L61 261" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <path d="M61 175 L85 175" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="61" cy="175" r="3.7" fill="#00695F"/>
-<text x="97" y="184" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">Y 收入，G 政府购买</text>
+<text x="97" y="184" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">Y 收入，G 政府购买，NX 净出口</text>
 <path d="M61 218 L85 218" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="61" cy="218" r="3.7" fill="#00695F"/>
-<text x="97" y="227" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">消费 C＝a＋bYd，投资 I＝e−dr</text>
+<text x="97" y="227" font-size="23.5" fill="#152F42" font-weight="400" text-anchor="start">消费 C＝a＋bYd，计划投资 I计＝e−dr</text>
 <path d="M61 261 L85 261" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="61" cy="261" r="3.7" fill="#00695F"/>
 <text x="97" y="270" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">可支配收入 Yd＝Y−T＋TR</text>
@@ -1749,29 +1730,29 @@ const DB = [
 <circle cx="600" cy="261" r="3.7" fill="#215785"/>
 <text x="636" y="270" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">M 名义货币供给，P 物价水平</text>
 <rect x="48" y="305" width="485" height="62" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="344.58" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">定额税 T，转移支付 TR</text>
+<text x="290.5" y="344.58" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">税收 T＝T₀＋tY，转移支付 TR</text>
 <rect x="587" y="305" width="485" height="62" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="344.58" font-size="26" fill="#215785" font-weight="700" text-anchor="middle">货币需求 L＝kY−hr</text>
+<text x="829.5" y="344.58" font-size="26" fill="#215785" font-weight="700" text-anchor="middle">货币需求 L＝L₀＋kY−hr</text>
 <text x="53" y="418" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">a 自发消费，b 边际消费倾向</text>
 <text x="53" y="461" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">e 自发投资，d 表示投资对利率的敏感度</text>
 <text x="592" y="418" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">k 表示货币需求对收入的敏感度</text>
 <text x="592" y="461" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">h 表示货币需求对利率的敏感度</text>
-<text x="48" y="522" font-size="25" fill="#00695F" font-weight="700" text-anchor="start">把消费、投资代回产品市场</text>
+<text x="48" y="522" font-size="25" fill="#00695F" font-weight="700" text-anchor="start">固定净出口，代入并移项</text>
 <text x="587" y="522" font-size="25" fill="#215785" font-weight="700" text-anchor="start">货币需求与实际供给相等</text>
-<text x="48" y="571" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">合并常数 A＝a＋e＋G−b(T−TR)</text>
-<text x="587" y="571" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">kY−hr＝m，把含 r 的项移到右边</text>
+<text x="48" y="571" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">A＝a＋e＋G＋NX＋b(TR−T₀)</text>
+<text x="587" y="571" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">令 H＝m−L₀，得到 kY−hr＝H</text>
 <path d="M560 95 L560 584" fill="none" stroke="#BFD0D3" stroke-width="1.6"/>
 <rect x="48" y="606" width="485" height="68" rx="10" fill="#00695F" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="648.91" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">IS　Y＝(A−dr) ÷ (1−b)</text>
+<text x="290.5" y="648.91" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">IS　DY＝A−dr，D＝1−b(1−t)</text>
 <rect x="587" y="606" width="485" height="68" rx="10" fill="#215785" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="648.91" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">LM　Y＝(m＋hr) ÷ k</text>
+<text x="829.5" y="648.91" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">LM　kY＝H＋hr</text>
 <path d="M290 679 V693.2 Q290 702.2 300 702.2 H560" fill="none" stroke="#00695F" stroke-width="3"/>
 <path d="M829 679 V693.2 Q829 702.2 819 702.2 H560" fill="none" stroke="#215785" stroke-width="3"/>
 <circle cx="560" cy="702.2" r="4" fill="#143747"/>
 <path d="M560 702.2 L560 727" fill="none" stroke="#143747" stroke-width="3"/>
 <path d="M560 737 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
 <rect x="194" y="743" width="732" height="69" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
-<text x="560" y="786.74" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">令两式相等　(A−dr) ÷ (1−b) ＝ (m＋hr) ÷ k</text>
+<text x="560" y="786.74" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">同时均衡　k(A−dr)＝D(H＋hr)</text>
 <circle cx="69" cy="875" r="22" fill="#143747"/>
 <text x="69" y="884" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">3</text>
 <text x="105" y="886" font-size="33" fill="#143747" font-weight="700" text-anchor="start">联立与验算</text>
@@ -1779,7 +1760,7 @@ const DB = [
 <path d="M61 922 L61 1086" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <path d="M61 936 L85 936" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="61" cy="936" r="3.7" fill="#00695F"/>
-<text x="97" y="945" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">去分母　k(A−dr)＝(1−b)(m＋hr)</text>
+<text x="97" y="945" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">整理　(kd＋Dh)r＝kA−DH</text>
 <path d="M61 986 L85 986" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="61" cy="986" r="3.7" fill="#00695F"/>
 <text x="97" y="995" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">含 r 的项移到左边，常数移到右边</text>
@@ -1792,7 +1773,7 @@ const DB = [
 <text x="48" y="1157" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">A 只把不含 Y、r 的项合在一起。</text>
 <text x="48" y="1196" font-size="24" fill="#415B69" font-weight="400" text-anchor="start">题给消费和投资函数，直接代入即可。</text>
 <text x="62" y="1262" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="87" y="1262" font-size="25" fill="#00695F" font-weight="700" text-anchor="start">代回检查　C＋I＋G＝Y，L＝m</text>
+<text x="87" y="1262" font-size="25" fill="#00695F" font-weight="700" text-anchor="start">代回检查　C＋I计＋G＋NX＝Y，L＝m</text>
 <path d="M665 1202 L1030 1202" fill="none" stroke="#143747" stroke-width="2.4"/>
 <path d="M1040 1202 l-15 7 l0 -14 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
 <path d="M665 1202 L665 896" fill="none" stroke="#143747" stroke-width="2.4"/>
@@ -1811,16 +1792,16 @@ const DB = [
 <text x="842" y="1015" font-size="25" fill="#A94018" font-weight="700" text-anchor="middle">E</text>
 <text x="845" y="1284" font-size="24" fill="#215785" font-weight="600" text-anchor="middle">交点 E 同时满足两条式子</text>
 <path d="M48 1336 L1072 1336" fill="none" stroke="#143747" stroke-width="2.3"/>
-<text x="48" y="1376" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 比例税</text>
-<text x="229" y="1376" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">若 T＝tY，A 中去掉 −bT，IS 的分母改为 1−b(1−t)。</text>
+<text x="48" y="1376" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 税收与外贸</text>
+<text x="229" y="1376" font-size="23.9" fill="#152F42" font-weight="400" text-anchor="start">T₀ 是定额税，t 是税率。封闭时 NX＝0。若进口随收入变，先代函数再移项。</text>
 <text x="48" y="1417" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 缺一项 r</text>
 <text x="229" y="1417" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">投资固定，先用 IS 求 Y。货币需求只看收入，先用 LM 求 Y。</text>
 <text x="48" y="1458" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 两部门</text>
-<text x="229" y="1458" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">无政府、无外贸时，Y＝C＋I，且 Yd＝Y。</text>
+<text x="229" y="1458" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">G、T、TR、NX 均为零。任意收入下 Yd＝Y，产品均衡时才有 Y＝C＋I计。</text>
 <text x="48" y="1499" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 数值单位</text>
 <text x="229" y="1499" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">题目已给实际货币量 m，就别再除 P。利率按原题单位代入。</text>
-<text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 均衡与就业</text>
-<text x="229" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">两市场同时均衡，仍可能有闲置产能和失业。</text>
+<text x="48" y="1540" font-size="23.3" fill="#A94018" font-weight="700" text-anchor="start">※ 自主货币需求</text>
+<text x="229" y="1540" font-size="22.5" fill="#152F42" font-weight="400" text-anchor="start">L₀ 是货币需求的常数项。若题设 L＝kY−hr，则 L₀＝0。均衡不保证充分就业。</text>
 </svg>`
   },
   // 13  IS 与 LM 四个区域
@@ -1832,7 +1813,7 @@ const DB = [
       ["先判断产品市场怎么调", "IS 线上，当前产量等于计划支出。点在 IS 上方时，同一收入下利率偏高，企业愿意投资的金额偏少。计划购买小于产出，卖不完的产品进入库存，企业有减产压力。点在 IS 下方时，计划支出超过产出，企业有增产压力。"],
       ["再判断货币市场怎么调", "LM 线上，实际货币供给等于实际货币需求。点在 LM 上方时，利率偏高，持有货币放弃的收益较多，公众想持有的钱少于现有供给。多余货币用来买债，债价上涨，利率下降。点在 LM 下方时，公众想卖债换取货币，利率有上升压力。"],
       ["交点右侧的夹角为什么是减产、利率上升", "在两条线之间，交点右侧的点高于向右下的 IS，又低于向右上的 LM。前者说明产品供过于求，Y 有下降压力。后者说明货币供不应求，r 有上升压力。换成交点左侧夹角，两个市场的方向都反过来。判断时要同时交代两个市场。"],
-      ["斜率的正负和陡缓如何读", "横轴是 Y、纵轴是 r，就要把 r 放在等号左边。定额税下，IS 斜率是 −(1−b)÷d。投资对利率越敏感，d 越大，曲线越平。LM 斜率是 k÷h。货币需求对收入越敏感，k 越大，曲线越陡。若对利率越敏感，h 越大，曲线越平。"],
+      ["斜率的正负和陡缓如何读", "横轴是 Y、纵轴是 r。定额税、净出口固定时，IS 斜率是 −(1−b)÷d。投资对利率越敏感，d 越大，IS 越平。LM 斜率为 k÷h。收入敏感度 k 越大，LM 越陡。利率敏感度 h 越大，LM 越平。若 d 或 h 为零，相应的线通常垂直，直接看原式。"],
       ["恰好落在一条线上怎么办？", "那条线对应的市场已均衡。只需判断另一个市场的供求压力，只有交点同时满足两个条件。"],
     ],
     map: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
@@ -1952,9 +1933,9 @@ const DB = [
 <text x="48" y="1368" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 斜率看坐标</text>
 <text x="240" y="1368" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">横轴 Y、纵轴 r，先把公式写成 r＝…，再读 Y 前的系数。</text>
 <text x="48" y="1411" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ IS 斜率</text>
-<text x="240" y="1411" font-size="23.9" fill="#152F42" font-weight="400" text-anchor="start">定额税时为 −(1−b)÷d。边际消费倾向 b 或投资利率敏感度 d 越大，越平。</text>
+<text x="240" y="1411" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">定额税、净出口固定时为 −(1−b)÷d。若 d＝0，不能除以 d。</text>
 <text x="48" y="1454" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ LM 斜率</text>
-<text x="240" y="1454" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">L＝kY−hr 时为 k÷h。收入敏感度 k 越大越陡，利率敏感度 h 越大越平。</text>
+<text x="240" y="1454" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">L＝L₀＋kY−hr 且 h 非零时为 k÷h。h＝0 且 k＞0 时，LM 垂直。</text>
 <text x="48" y="1497" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 实际货币量</text>
 <text x="240" y="1497" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">m＝M÷P，先统一单位。若题给名义货币需求，用它与名义供给 M 比。</text>
 <text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 点与线</text>
@@ -2477,7 +2458,7 @@ const DB = [
       ["比较价格指数，分母用上期", "先用本期价格指数减去上期指数，再除以上期指数，按百分比表示。若指数继续上升，只是涨幅变小，属于通胀放缓。若物价总水平持续下降，才是通货紧缩。原卷将“通货收缩”和“通货紧缩”并列时，可直接补写前者涨幅回落、后者价格下降，避免术语歧义。"],
       ["名义利率写在合同上，实际利率看能买多少", "签约时只能用预期通胀估计回报。到期后才知道物价实际涨了多少。常用近似算法是名义利率减去相应通胀率。若要求精确值，要比较本息增长倍数与物价增长倍数，各项先用小数。|~事后实际利率＝(1＋名义利率) ÷ (1＋实际通胀率)−1"],
       ["意外涨价把购买力转给了谁", "固定名义债务到期需要偿还的钱已写进合同。实际通胀超过预期时，还款能买到的商品比预计少，债权人受损、债务人受益。持有现金或固定名义收入的人购买力也会下降。新合同若能调整，长期名义利率通常会随预期通胀上升。"],
-      ["题目给货币和产出增速，先看流通速度", "由 MV＝PY，把新一期与原来相除。若流通速度 V 不变，物价变化倍数等于货币变化倍数除以实际产出变化倍数。得到倍数后还要减去 1 才是通胀率。直接用货币增长率减实际增长率只适合近似计算。"],
+      ["货币与产出增速题，流通速度变不变？", "M 表示货币量，V 表示流通速度，P 表示物价水平，Y 表示实际产出。由 MV＝PY，把新旧两期相除可得|~1＋通胀率＝(1＋货币增速)×(1＋V 的增速)÷(1＋实际产出增速)|若 V 固定，就把它的增速写成零。最后减去 1。增速较小时，才可用货币增速加流通速度增速减实际产出增速近似计算。"],
       ["如何识别货币幻觉？", "名义工资虽然提高，若上涨速度慢于物价，实际工资反而下降。只看金额会高估购买力。"],
     ],
     map: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
@@ -2554,7 +2535,7 @@ const DB = [
 <text x="326" y="1161" font-size="24" fill="#152F42" font-weight="500" text-anchor="start">M 货币量，V 流通速度，P 物价，Y 实际产出</text>
 <text x="48" y="1221" font-size="25" fill="#152F42" font-weight="500" text-anchor="start">V 不变时，若货币量增长比实际产出更快，物价上升。</text>
 <rect x="48" y="1252" width="1024" height="67" rx="10" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
-<text x="560" y="1293.75" font-size="25" fill="#143747" font-weight="700" text-anchor="middle">精确关系　1＋π ＝ (1＋货币增长率) ÷ (1＋实际产出增长率)　［V 不变］</text>
+<text x="560" y="1293.75" font-size="25" fill="#143747" font-weight="700" text-anchor="middle">1＋π＝(1＋货币增速)×(1＋流通速度增速)÷(1＋实际产出增速)</text>
 <path d="M48 1340 L1072 1340" fill="none" stroke="#143747" stroke-width="2.3"/>
 <text x="48" y="1380" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 原卷措辞</text>
 <text x="241" y="1380" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">“通货收缩”与“通货紧缩”并列时，原卷答案把前者用作通胀放缓。</text>
@@ -2563,7 +2544,7 @@ const DB = [
 <text x="48" y="1460" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 费雪效应</text>
 <text x="241" y="1460" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">长期实际利率给定时，预期通胀上升，名义利率约等幅上升。</text>
 <text x="48" y="1500" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 货币幻觉</text>
-<text x="241" y="1500" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">只看货币金额，忽略购买力。实际工资＝名义工资 W ÷ 物价水平 P。</text>
+<text x="241" y="1500" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">实际工资＝名义工资 W÷物价水平 P。若指数基期为 100，先除以 100。</text>
 <text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 通胀代价</text>
 <text x="241" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">现金和固定收入购买力下降。高且波动的通胀还会干扰定价与投资。</text>
 </svg>`
@@ -2965,14 +2946,14 @@ const SHEETS = [
 <circle cx="71" cy="56" r="23" fill="#143747"/>
 <text x="71" y="64" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">01</text>
 <text x="110" y="67" font-size="32" fill="#143747" font-weight="700" text-anchor="start">国民收入核算</text>
-<text x="1072" y="64" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">总投资＝净投资＋折旧</text>
-<path d="M318 57 L834 57" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
+<text x="1072" y="64" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">实际总投资＝净投资＋折旧</text>
+<path d="M318 57 L790 57" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
 <rect x="48" y="107" width="485" height="55" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="143.08" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">支出法　从 GDP 算起</text>
+<text x="290.5" y="143.08" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">支出法　按实际支出核算</text>
 <rect x="587" y="107" width="485" height="55" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
 <text x="829.5" y="143.08" font-size="26" fill="#215785" font-weight="700" text-anchor="middle">收入法　直接求 NI</text>
 <text x="62" y="216" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="87" y="216" font-size="28" fill="#00695F" font-weight="700" text-anchor="start">GDP＝C＋I＋G＋(X−M)</text>
+<text x="87" y="216" font-size="28" fill="#00695F" font-weight="700" text-anchor="start">GDP＝C＋I实＋G＋(X−M)</text>
 <text x="54" y="264" font-size="22.6" fill="#415B69" font-weight="400" text-anchor="start">F＝从国外取得的要素收入−付给国外的要素收入</text>
 <rect x="49" y="296" width="167" height="54" rx="10" fill="#00695F" stroke="none" stroke-width="1.8"/>
 <text x="132.5" y="331.91" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">GDP</text>
@@ -3056,7 +3037,7 @@ const SHEETS = [
 <text x="1072" y="1097" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">S 指私人储蓄　T 指税收总额</text>
 <path d="M350 1090 L765.3599999999999 1090" fill="none" stroke="#A5C5DC" stroke-width="2.2"/>
 <rect x="48" y="1144" width="1024" height="64" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
-<text x="560" y="1185.57" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle">四部门　I ＝ S ＋ (T−TR−G) ＋ (M−X)</text>
+<text x="560" y="1185.57" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle">四部门恒等　I实＝S＋(T−TR−G)＋(M−X)</text>
 <path d="M560 1213 L560 1237.5" fill="none" stroke="#143747" stroke-width="2.8"/>
 <path d="M290 1259 V1246.5 Q290 1237.5 300 1237.5 H819 Q829 1237.5 829 1246.5 V1259" fill="none" stroke="#143747" stroke-width="2.8"/>
 <path d="M290 1243.5 L290 1260" fill="none" stroke="#143747" stroke-width="2.8"/>
@@ -3069,7 +3050,7 @@ const SHEETS = [
 <rect x="587" y="1274" width="485" height="92" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
 <text x="829.5" y="1314" font-size="26" fill="#215785" font-weight="700" text-anchor="middle">国外储蓄＝M−X</text>
 <text x="829.5" y="1348" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">进口−出口，符号与净出口相反</text>
-<text x="560" y="1418" font-size="25" fill="#143747" font-weight="600" text-anchor="middle">三部门去掉国外储蓄，两部门再去掉政府储蓄，得到 I＝S。</text>
+<text x="560" y="1418" font-size="25" fill="#143747" font-weight="600" text-anchor="middle">两部门始终有 I实＝S。若产品市场均衡，计划投资也等于 S。</text>
 <path d="M48 1457 L1072 1457" fill="none" stroke="#143747" stroke-width="2.3"/>
 <text x="48" y="1497" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 净税收</text>
 <text x="221" y="1497" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">已给净税收，政府储蓄直接用净税收减 G，不再扣 TR。</text>
@@ -3083,116 +3064,110 @@ const SHEETS = [
     title: "消费、均衡收入与乘数",
     ids: [3, 5, 6, 7],
     svg: String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1584" width="1120" height="1584" role="img" aria-labelledby="ttl dc" xml:lang="zh-CN">
-<title id="ttl">消费、均衡收入与乘数</title><desc id="dc">从消费与储蓄函数到均衡收入、意外存货与充分就业缺口，最后按变化项选择乘数。</desc>
+<title id="ttl">消费、均衡收入与乘数</title><desc id="dc">从四部门计划支出出发，对比任意产出和产品市场均衡，最后计算收入变化。</desc>
 <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif} .latin{font-family:Arial,"Microsoft YaHei",sans-serif;letter-spacing:0.4px}path{stroke-linejoin:round;stroke-linecap:round}</style>
 <rect x="0" y="0" width="1120" height="1584" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.8"/>
 <g data-chapter="4">
-<circle cx="71" cy="57" r="23" fill="#00695F"/>
-<text x="71" y="65" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">04</text>
-<text x="110" y="68" font-size="32" fill="#00695F" font-weight="700" text-anchor="start">消费与储蓄</text>
-<text x="1072" y="65" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">Yd 为可支配收入　b 为边际消费倾向</text>
-<path d="M286 58 L684.8399999999999 58" fill="none" stroke="#9EC7BC" stroke-width="2.2"/>
-<rect x="48" y="109" width="485" height="56" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="145.91" font-size="27" fill="#00695F" font-weight="700" text-anchor="middle">C＝a＋bYd</text>
-<rect x="587" y="109" width="485" height="56" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="145.91" font-size="27" fill="#215785" font-weight="700" text-anchor="middle">S＝−a＋(1−b)Yd</text>
-<path d="M61 195 L61 253" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<path d="M61 209 L85 209" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="209" r="3.7" fill="#00695F"/>
-<text x="97" y="218" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">平均消费倾向　APC＝C÷Yd</text>
-<path d="M61 253 L85 253" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="253" r="3.7" fill="#00695F"/>
-<text x="97" y="262" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">边际消费倾向　MPC＝ΔC÷ΔYd＝b</text>
-<path d="M600 195 L600 253" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<path d="M600 209 L624 209" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="209" r="3.7" fill="#215785"/>
-<text x="636" y="218" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">平均储蓄倾向　APS＝S÷Yd</text>
-<path d="M600 253 L624 253" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="253" r="3.7" fill="#215785"/>
-<text x="636" y="262" font-size="23.8" fill="#152F42" font-weight="400" text-anchor="start">边际储蓄倾向　MPS＝ΔS÷ΔYd＝1−b</text>
-<text x="560" y="318" font-size="25" fill="#143747" font-weight="600" text-anchor="middle">APC＋APS＝1　　　MPC＋MPS＝1　　　线性式 b 固定，APC 可大于 1</text>
+<circle cx="71" cy="53" r="23" fill="#00695F"/>
+<text x="71" y="61" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">04</text>
+<text x="110" y="64" font-size="32" fill="#00695F" font-weight="700" text-anchor="start">消费与储蓄</text>
+<text x="1072" y="61" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">Yd 可支配收入　T 税收　TR 转移支付</text>
+<path d="M286 54 L669 54" fill="none" stroke="#9EC7BC" stroke-width="2.2"/>
+<rect x="48" y="101" width="485" height="55" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
+<text x="290.5" y="136.75" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">任意产出　Yd＝Y−T＋TR</text>
+<rect x="587" y="101" width="485" height="55" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
+<text x="829.5" y="136.75" font-size="25" fill="#215785" font-weight="700" text-anchor="middle">定义　S＝Yd−C</text>
+<path d="M61 181 L61 235" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<path d="M61 195 L85 195" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<circle cx="61" cy="195" r="3.7" fill="#00695F"/>
+<text x="97" y="204" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">平均消费倾向 APC＝C÷Yd</text>
+<path d="M61 235 L85 235" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<circle cx="61" cy="235" r="3.7" fill="#00695F"/>
+<text x="97" y="244" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">边际消费倾向 MPC＝ΔC÷ΔYd</text>
+<path d="M600 181 L600 235" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<path d="M600 195 L624 195" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<circle cx="600" cy="195" r="3.7" fill="#215785"/>
+<text x="636" y="204" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">平均储蓄倾向 APS＝S÷Yd</text>
+<path d="M600 235 L624 235" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<circle cx="600" cy="235" r="3.7" fill="#215785"/>
+<text x="636" y="244" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">边际储蓄倾向 MPS＝ΔS÷ΔYd</text>
+<text x="560" y="297" font-size="24" fill="#143747" font-weight="600" text-anchor="middle">线性消费 C＝a＋bYd 时　MPC＝b，MPS＝1−b。平均之和、边际之和各为 1。</text>
 </g>
 <g data-chapter="6">
-<circle cx="71" cy="389" r="23" fill="#215785"/>
-<text x="71" y="397" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">06</text>
-<text x="110" y="400" font-size="32" fill="#215785" font-weight="700" text-anchor="start">计划支出 E 与均衡收入</text>
-<text x="1072" y="397" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">短期价格给定，有闲置资源</text>
-<path d="M460.72 390 L790 390" fill="none" stroke="#A5C5DC" stroke-width="2.2"/>
-<rect x="48" y="440" width="485" height="55" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="476.08" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">两部门　Yd＝Y</text>
-<rect x="587" y="440" width="485" height="55" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="476.08" font-size="26" fill="#215785" font-weight="700" text-anchor="middle">三部门定额税　Yd＝Y−T＋TR</text>
-<path d="M61 522 L61 580" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<path d="M61 536 L85 536" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="536" r="3.7" fill="#00695F"/>
-<text x="97" y="545" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">E＝C＋I</text>
-<path d="M61 580 L85 580" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
-<circle cx="61" cy="580" r="3.7" fill="#00695F"/>
-<text x="97" y="589" font-size="25" fill="#00695F" font-weight="600" text-anchor="start">Y*＝(a＋I) ÷ (1−b)</text>
-<path d="M600 522 L600 580" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<path d="M600 536 L624 536" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="536" r="3.7" fill="#215785"/>
-<text x="636" y="545" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">E＝C＋I＋G</text>
-<path d="M600 580 L624 580" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
-<circle cx="600" cy="580" r="3.7" fill="#215785"/>
-<text x="636" y="589" font-size="24.9" fill="#215785" font-weight="600" text-anchor="start">Y*＝[a＋I＋G−b(T−TR)] ÷ (1−b)</text>
-<path d="M290 615 V626 Q290 635 300 635 H560" fill="none" stroke="#00695F" stroke-width="3"/>
-<path d="M829 615 V626 Q829 635 819 635 H560" fill="none" stroke="#215785" stroke-width="3"/>
-<circle cx="560" cy="635" r="4" fill="#143747"/>
-<path d="M560 635 L560 655" fill="none" stroke="#143747" stroke-width="3"/>
-<path d="M560 665 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
-<rect x="103" y="670" width="914" height="60" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
-<text x="560" y="708.91" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">★　均衡时 Y＝E　　　　当期意外存货＝实际 Y−当期 E(Y)</text>
-<text x="290" y="783" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">Y ＞ E　库存积压 → 减产</text>
-<text x="829" y="783" font-size="25" fill="#215785" font-weight="700" text-anchor="middle">Y ＜ E　动用库存 → 增产</text>
+<circle cx="71" cy="362" r="23" fill="#215785"/>
+<text x="71" y="370" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">06</text>
+<text x="110" y="373" font-size="32" fill="#215785" font-weight="700" text-anchor="start">计划支出与实际产出</text>
+<text x="1072" y="370" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">Y 产出　G 政府购买　NX 净出口</text>
+<path d="M414 363 L727.52 363" fill="none" stroke="#A5C5DC" stroke-width="2.2"/>
+<rect x="48" y="408" width="1024" height="60" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
+<text x="560" y="446.91" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">任意产出　计划支出 E＝消费 C＋计划投资 I计＋G＋NX</text>
+<rect x="48" y="490" width="485" height="57" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
+<text x="290.5" y="526.75" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">意外存货变动 U＝Y−E</text>
+<rect x="587" y="490" width="485" height="57" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
+<text x="829.5" y="526.75" font-size="25" fill="#215785" font-weight="700" text-anchor="middle">实际投资 I实＝I计＋U</text>
+<text x="560" y="592" font-size="24" fill="#415B69" font-weight="600" text-anchor="middle">三部门无外贸，NX＝0。两部门再去掉 G、T、TR，此时 S＝I实＝Y−C。</text>
+<rect x="48" y="622" width="1024" height="63" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
+<text x="560" y="662.41" font-size="27" fill="#A94018" font-weight="700" text-anchor="middle">仅产品均衡　U＝0　→　Y*＝E(Y*)，I实＝I计</text>
+<path d="M61 714 L61 770" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<path d="M61 728 L85 728" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<circle cx="61" cy="728" r="3.7" fill="#00695F"/>
+<text x="97" y="737" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">问库存　代实际 Y，算 Y−E</text>
+<path d="M61 770 L85 770" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
+<circle cx="61" cy="770" r="3.7" fill="#00695F"/>
+<text x="97" y="779" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">积压为正，动用旧库存为负</text>
+<path d="M600 714 L600 770" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<path d="M600 728 L624 728" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<circle cx="600" cy="728" r="3.7" fill="#215785"/>
+<text x="636" y="737" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">问均衡　令 Y＝E，解出 Y*</text>
+<path d="M600 770 L624 770" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
+<circle cx="600" cy="770" r="3.7" fill="#215785"/>
+<text x="636" y="779" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">两部门且均衡才有 S＝I计</text>
 </g>
 <g data-chapter="7">
-<circle cx="71" cy="855" r="23" fill="#143747"/>
-<text x="71" y="863" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">07</text>
-<text x="110" y="866" font-size="32" fill="#143747" font-weight="700" text-anchor="start">均衡与充分就业</text>
-<text x="1072" y="863" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">两部门　看谁与 45° 线相交</text>
-<path d="M350 856 L765.3599999999999 856" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
-<text x="48" y="914" font-size="25" fill="#00695F" font-weight="600" text-anchor="start">消费线 C 相交 → 储蓄 S＝0</text>
-<text x="587" y="914" font-size="25" fill="#215785" font-weight="600" text-anchor="start">支出线 C＋I 相交 → 均衡，S＝I</text>
-<rect x="48" y="949" width="1024" height="63" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
-<text x="560" y="989.41" font-size="27" fill="#A94018" font-weight="700" text-anchor="middle">Y* 可低于充分就业收入 Yf　　需增加的收入 ΔY＝Yf−Y*</text>
+<circle cx="71" cy="845" r="23" fill="#143747"/>
+<text x="71" y="853" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">07</text>
+<text x="110" y="856" font-size="32" fill="#143747" font-weight="700" text-anchor="start">均衡与充分就业</text>
+<text x="1072" y="853" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">两部门　看谁与 45° 线相交</text>
+<path d="M350 846 L765.3599999999999 846" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
+<text x="48" y="904" font-size="24" fill="#00695F" font-weight="600" text-anchor="start">消费线相交 → C＝Y，储蓄 S＝0</text>
+<text x="587" y="904" font-size="24" fill="#215785" font-weight="600" text-anchor="start">计划支出线相交 → Y＝E，U＝0</text>
+<rect x="48" y="939" width="1024" height="54" rx="10" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
+<text x="560" y="974.25" font-size="25" fill="#143747" font-weight="700" text-anchor="middle">收入缺口＝充分就业收入 Yf−均衡收入 Y*。两者未必相等。</text>
 </g>
 <g data-chapter="8">
-<circle cx="71" cy="1079" r="23" fill="#00695F"/>
-<text x="71" y="1087" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">08</text>
-<text x="110" y="1090" font-size="32" fill="#00695F" font-weight="700" text-anchor="start">乘数与收入缺口</text>
-<text x="1072" y="1087" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">定额税、无外贸、利率和物价固定</text>
-<path d="M350 1080 L724 1080" fill="none" stroke="#9EC7BC" stroke-width="2.2"/>
-<rect x="48" y="1133" width="1024" height="55" rx="0" fill="#143747" stroke="none" stroke-width="1.8"/>
-<text x="222.5" y="1168.42" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">投资、政府购买</text>
-<path d="M397 1134 L397 1187" fill="none" stroke="#658393" stroke-width="1.2"/>
-<text x="484.5" y="1168.42" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">定额税</text>
-<path d="M572 1134 L572 1187" fill="none" stroke="#658393" stroke-width="1.2"/>
-<text x="674" y="1168.42" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">转移支付</text>
-<path d="M776 1134 L776 1187" fill="none" stroke="#658393" stroke-width="1.2"/>
-<text x="924" y="1168.42" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">等额增购和增税</text>
-<rect x="48" y="1188" width="1024" height="55" rx="0" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
-<text x="222.5" y="1223.42" font-size="24" fill="#00695F" font-weight="700" text-anchor="middle">k＝1÷(1−b)＝1÷MPS</text>
-<path d="M397 1189 L397 1242" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
-<text x="484.5" y="1223.42" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">−bk</text>
-<path d="M572 1189 L572 1242" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
-<text x="674" y="1223.42" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">＋bk</text>
-<path d="M776 1189 L776 1242" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
-<text x="924" y="1223.42" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">1</text>
-<path d="M48 1243 L1072 1243" fill="none" stroke="#BFD0D3" stroke-width="1.6"/>
-<text x="62" y="1308" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="87" y="1308" font-size="25" fill="#00695F" font-weight="700" text-anchor="start">求 ΔY　变化量 × 对应乘数</text>
-<text x="601" y="1308" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
-<text x="626" y="1308" font-size="25" fill="#215785" font-weight="700" text-anchor="start">求政策变化量　ΔY ÷ 对应乘数</text>
-<path d="M48 1368 L1072 1368" fill="none" stroke="#143747" stroke-width="2.3"/>
-<text x="48" y="1408" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 库存</text>
-<text x="205" y="1408" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">用实际 Y 代入消费函数。Y−Y* 是产出差额，不能直接当意外存货。</text>
-<text x="48" y="1452" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 比例税</text>
-<text x="205" y="1452" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">若 T＝tY，Yd＝(1−t)Y＋TR，政府购买乘数＝1÷[1−b(1−t)]。</text>
-<text x="48" y="1496" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 符号</text>
-<text x="205" y="1496" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">减税 ΔT 为负，乘负的税收乘数，收入上升。几项同变，收入增量相加。</text>
+<circle cx="71" cy="1054" r="23" fill="#00695F"/>
+<text x="71" y="1062" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">08</text>
+<text x="110" y="1065" font-size="32" fill="#00695F" font-weight="700" text-anchor="start">乘数与收入变化</text>
+<text x="1072" y="1062" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">固定物价和利率　有闲置产能</text>
+<path d="M350 1055 L768 1055" fill="none" stroke="#9EC7BC" stroke-width="2.2"/>
+<text x="560" y="1115" font-size="26" fill="#143747" font-weight="700" text-anchor="middle">支出乘数 k＝1÷[1−b(1−t)＋q]　　t 为比例税率，q 为边际进口倾向</text>
+<rect x="48" y="1155" width="1024" height="50" rx="0" fill="#143747" stroke="none" stroke-width="1.8"/>
+<text x="223" y="1187.92" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">自主投资、政府购买</text>
+<path d="M398 1156 L398 1204" fill="none" stroke="#658393" stroke-width="1.2"/>
+<text x="492" y="1187.92" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">定额税</text>
+<path d="M586 1156 L586 1204" fill="none" stroke="#658393" stroke-width="1.2"/>
+<text x="685.5" y="1187.92" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">转移支付</text>
+<path d="M785 1156 L785 1204" fill="none" stroke="#658393" stroke-width="1.2"/>
+<text x="928.5" y="1187.92" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">等额增购和增税</text>
+<rect x="48" y="1205" width="1024" height="50" rx="0" fill="#F1F5F7" stroke="none" stroke-width="1.8"/>
+<text x="223" y="1237.92" font-size="24" fill="#00695F" font-weight="700" text-anchor="middle">k</text>
+<path d="M398 1206 L398 1254" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="492" y="1237.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">−bk</text>
+<path d="M586 1206 L586 1254" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="685.5" y="1237.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">＋bk</text>
+<path d="M785 1206 L785 1254" fill="none" stroke="#BFD0D3" stroke-width="1.2"/>
+<text x="928.5" y="1237.92" font-size="24" fill="#152F42" font-weight="500" text-anchor="middle">(1−b)k</text>
+<path d="M48 1255 L1072 1255" fill="none" stroke="#BFD0D3" stroke-width="1.6"/>
+<text x="560" y="1303" font-size="24" fill="#143747" font-weight="600" text-anchor="middle">求收入变化　ΔY*＝各项变化量乘对应乘数后相加。Δ 表示新值减旧值。</text>
+<path d="M48 1371 L1072 1371" fill="none" stroke="#143747" stroke-width="2.3"/>
+<text x="48" y="1411" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 简化条件</text>
+<text x="208" y="1411" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">定额税、无进口时 t＝q＝0，k＝1÷(1−b)。此时等额增购、增税的乘数为 1。</text>
+<text x="48" y="1454" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 只改一项</text>
+<text x="208" y="1454" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">其他项的变化量取零，原值仍保留。减税时税收变化量为负。</text>
+<text x="48" y="1497" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 存货</text>
+<text x="208" y="1497" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">Y−Y* 是产出差额。意外存货用实际 Y 减当期计划支出，计划内存货可非零。</text>
 <text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 节俭悖论</text>
-<text x="205" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">两部门且 I 固定，家庭都想多存 → 消费下降 → Y 下降，均衡 S 不变。</text>
+<text x="208" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">两部门且计划投资固定，人人想多存 → 消费下降 → Y 下降，均衡储蓄不变。</text>
 </g>
 </svg>`
   },
@@ -3312,18 +3287,18 @@ const SHEETS = [
 <path d="M600 1191 L600 1293" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
 <path d="M600 1205 L624 1205" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
 <circle cx="600" cy="1205" r="3.7" fill="#215785"/>
-<text x="636" y="1214" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">总准备率＝rd＋re</text>
+<text x="636" y="1214" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">现金存款比 c＝公众现金÷存款</text>
 <path d="M600 1249 L624 1249" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
 <circle cx="600" cy="1249" r="3.7" fill="#215785"/>
-<text x="636" y="1258" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">货币乘数 m＝1 ÷ (rd＋re)</text>
+<text x="636" y="1258" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">货币乘数 μ＝(1＋c)÷(rd＋re＋c)</text>
 <path d="M600 1293 L624 1293" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
 <circle cx="600" cy="1293" r="3.7" fill="#215785"/>
-<text x="636" y="1302" font-size="24" fill="#215785" font-weight="600" text-anchor="start">货币增量＝m × 新增基础货币</text>
+<text x="636" y="1302" font-size="24" fill="#215785" font-weight="600" text-anchor="start">比率固定　货币增量＝μ×基础货币增量</text>
 <rect x="48" y="1341" width="1024" height="63" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
-<text x="560" y="1381.41" font-size="27" fill="#A94018" font-weight="700" text-anchor="middle">re 不变时　rd ↑ → 货币乘数 ↓ → 信贷扩张能力 ↓</text>
+<text x="560" y="1381.41" font-size="27" fill="#A94018" font-weight="700" text-anchor="middle">无现金漏损　c＝0　→　μ＝1÷(rd＋re)</text>
 <path d="M48 1457 L1072 1457" fill="none" stroke="#143747" stroke-width="2.3"/>
-<text x="48" y="1497" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 适用前提</text>
-<text x="214" y="1497" font-size="23.6" fill="#152F42" font-weight="400" text-anchor="start">无现金漏损，余款全贷出再存入。无超额准备时 re＝0，已给总准备率就直接用。</text>
+<text x="48" y="1497" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 准备率</text>
+<text x="214" y="1497" font-size="22.5" fill="#152F42" font-weight="400" text-anchor="start">无超额准备时 re＝0。已给总准备率就别重复加 re。比率变动时先分别求新旧总量。</text>
 <text x="48" y="1540" font-size="24" fill="#A94018" font-weight="700" text-anchor="start">※ 派生存款</text>
 <text x="214" y="1540" font-size="24" fill="#152F42" font-weight="400" text-anchor="start">总存款增量包含原始存款。只求新派生的部分，再扣掉原始存款。</text>
 </g>
@@ -3344,23 +3319,23 @@ const SHEETS = [
 <text x="1072" y="65" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">横轴 Y 收入　纵轴 r 利率</text>
 <path d="M319.92 58 L791.76 58" fill="none" stroke="#BFD0D3" stroke-width="2.2"/>
 <rect x="48" y="109" width="485" height="61" rx="10" fill="#E5F4EF" stroke="none" stroke-width="1.8"/>
-<text x="290.5" y="148.41" font-size="27" fill="#00695F" font-weight="700" text-anchor="middle">IS　产品市场　Y＝C＋I＋G</text>
+<text x="290.5" y="148.41" font-size="27" fill="#00695F" font-weight="700" text-anchor="middle">IS 上　Y＝C＋I计＋G＋净出口</text>
 <rect x="587" y="109" width="485" height="61" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
-<text x="829.5" y="148.41" font-size="27" fill="#215785" font-weight="700" text-anchor="middle">LM　货币市场　L＝m</text>
+<text x="829.5" y="148.41" font-size="27" fill="#215785" font-weight="700" text-anchor="middle">LM 上　实际货币需求 L＝实际供给 m</text>
 <path d="M61 195 L61 295" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <path d="M61 209 L85 209" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="61" cy="209" r="3.7" fill="#00695F"/>
 <text x="97" y="218" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">消费 C＝a＋b(Y−T＋TR)</text>
 <path d="M61 252 L85 252" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="61" cy="252" r="3.7" fill="#00695F"/>
-<text x="97" y="261" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">投资 I＝e−dr</text>
+<text x="97" y="261" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">计划投资 I计＝e−dr</text>
 <path d="M61 295 L85 295" fill="none" stroke="#80B6AD" stroke-width="2.5"/>
 <circle cx="61" cy="295" r="3.7" fill="#00695F"/>
-<text x="97" y="304" font-size="25" fill="#00695F" font-weight="600" text-anchor="start">定额税下斜率＝−(1−b)÷d</text>
+<text x="97" y="304" font-size="25" fill="#00695F" font-weight="600" text-anchor="start">定额税、封闭时斜率＝−(1−b)÷d</text>
 <path d="M600 195 L600 295" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
 <path d="M600 209 L624 209" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
 <circle cx="600" cy="209" r="3.7" fill="#215785"/>
-<text x="636" y="218" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">实际货币需求 L＝kY−hr</text>
+<text x="636" y="218" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">实际货币需求 L＝L₀＋kY−hr</text>
 <path d="M600 252 L624 252" fill="none" stroke="#8EAEC9" stroke-width="2.5"/>
 <circle cx="600" cy="252" r="3.7" fill="#215785"/>
 <text x="636" y="261" font-size="25" fill="#152F42" font-weight="400" text-anchor="start">实际货币供给 m＝M÷P</text>
@@ -3374,7 +3349,7 @@ const SHEETS = [
 <path d="M560 379 l-7.000000000000001 -15 l14 -8.572527594031472e-16 Z" fill="#143747" stroke="#143747" stroke-width="0.7"/>
 <rect x="143" y="384" width="834" height="60" rx="10" fill="#143747" stroke="none" stroke-width="1.8"/>
 <text x="560" y="422.91" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">★　两式化成 Y＝…　→　令右边相等求 r　→　代回求 Y</text>
-<text x="51" y="490" font-size="24" fill="#A94018" font-weight="600" text-anchor="start">※  比例税 T＝tY 时，Yd＝(1−t)Y＋TR。已给实际货币供给 m，不再除 P。</text>
+<text x="51" y="490" font-size="24" fill="#A94018" font-weight="600" text-anchor="start">※  封闭经济去掉净出口。无自主货币需求时 L₀＝0。已给实际货币供给 m，不再除 P。</text>
 </g>
 <g data-chapter="13">
 <circle cx="71" cy="557" r="23" fill="#00695F"/>
@@ -3666,8 +3641,8 @@ const SHEETS = [
 <circle cx="71" cy="57" r="23" fill="#00695F"/>
 <text x="71" y="65" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="latin">05</text>
 <text x="110" y="68" font-size="32" fill="#00695F" font-weight="700" text-anchor="start">投资决策与折现</text>
-<text x="1072" y="65" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">r 为每期利率　t 为距今期数</text>
-<path d="M350 58 L771.0799999999999 58" fill="none" stroke="#9EC7BC" stroke-width="2.2"/>
+<text x="1072" y="65" font-size="22" fill="#415B69" font-weight="500" text-anchor="end">r 为固定的每期利率　t 为距今期数</text>
+<path d="M350 58 L705.0799999999999 58" fill="none" stroke="#9EC7BC" stroke-width="2.2"/>
 <text x="62" y="129" font-size="29" fill="#A94018" font-weight="700" text-anchor="middle">★</text>
 <text x="87" y="129" font-size="28" fill="#00695F" font-weight="700" text-anchor="start">第 t 期现值＝第 t 期净收益 ÷ (1＋r)ᵗ</text>
 <text x="48" y="181" font-size="24" fill="#152F42" font-weight="500" text-anchor="start">各期现值相加，残值并入末期净收益。市场利率 ↑ → 现值 ↓ → 合算的项目减少。</text>
@@ -3696,7 +3671,7 @@ const SHEETS = [
 <text x="290.5" y="621.58" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">乘数　投资先变</text>
 <rect x="587" y="585" width="485" height="56" rx="10" fill="#EAF2F9" stroke="none" stroke-width="1.8"/>
 <text x="829.5" y="621.58" font-size="26" fill="#215785" font-weight="700" text-anchor="middle">加速原理　产出先变</text>
-<text x="290" y="699" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">收入变化＝投资乘数 × 投资变化</text>
+<text x="290" y="699" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">均衡收入变化＝投资乘数 × 自发投资变化</text>
 <text x="829" y="699" font-size="25" fill="#215785" font-weight="700" text-anchor="middle">引致净投资＝资本产出比 × 产出增量</text>
 <rect x="48" y="741" width="1024" height="63" rx="10" fill="#FEF0E6" stroke="none" stroke-width="1.8"/>
 <text x="560" y="781.08" font-size="26" fill="#A94018" font-weight="700" text-anchor="middle">★　产量仍在增长，只要产出增量变小，引致净投资就可能下降。</text>
@@ -4586,6 +4561,54 @@ const scopeData = {
       [
         "U",
         "意外存货变动"
+      ],
+      [
+        "T₀",
+        "固定税额"
+      ],
+      [
+        "t",
+        "比例税率"
+      ],
+      [
+        "a",
+        "自发消费"
+      ],
+      [
+        "b",
+        "边际消费倾向"
+      ],
+      [
+        "e",
+        "自主投资"
+      ],
+      [
+        "d",
+        "投资对利率的敏感度"
+      ],
+      [
+        "L₀",
+        "自主货币需求"
+      ],
+      [
+        "k",
+        "货币需求对收入的敏感度"
+      ],
+      [
+        "h",
+        "货币需求对利率的敏感度"
+      ],
+      [
+        "A",
+        "自主支出合计"
+      ],
+      [
+        "D",
+        "移项后 Y 的系数"
+      ],
+      [
+        "H",
+        "实际货币供给减自主需求"
       ]
     ],
     "rows": [
@@ -4605,9 +4628,19 @@ const scopeData = {
         "供求同用实际量。给名义货币量才除物价，已给实际供给不再除。"
       ],
       [
+        "线性模型",
+        "C＝a＋bYd，T＝T₀＋tY，I计＝e−dr，L＝L₀＋kY−hr",
+        "无比例税取 t＝0，纯比例税取 T₀＝0。若需求式无常数项，取 L₀＝0。这里的 k 衡量货币需求对收入的反应。"
+      ],
+      [
+        "净出口固定",
+        "A＝a＋e＋G＋NX＋b(TR−T₀)，D＝1−b(1−t)，H＝m−L₀",
+        "若净出口随收入变化，先代入净出口函数，把随收入变化的部分移到左侧。"
+      ],
+      [
         "同时均衡",
-        "IS 与 LM 联立，解同一个 Y 和 r",
-        "定额税和比例税可同时存在。先用固定税额＋税率×收入替换税收，再移项。货币需求有自主项也要保留。"
+        "IS　DY＝A−dr　　LM　kY＝H＋hr",
+        "联立得 (kd＋Dh)r＝kA−DH。系数不为零时先求 r，再代回解 Y。只剩一个未知数的式子可以先解。"
       ]
     ]
   },
@@ -4647,12 +4680,24 @@ const scopeData = {
         "利率"
       ],
       [
+        "L₀",
+        "自主货币需求"
+      ],
+      [
         "k",
         "货币需求对收入的敏感度"
       ],
       [
         "h",
         "货币需求对利率的敏感度"
+      ],
+      [
+        "b",
+        "边际消费倾向"
+      ],
+      [
+        "d",
+        "投资对利率的敏感度"
       ]
     ],
     "rows": [
@@ -4667,8 +4712,13 @@ const scopeData = {
         "交点才同时为零。常规曲线下，某条线上方是相应市场供过于求。"
       ],
       [
-        "常规斜率",
-        "若 L＝kY−hr，LM 斜率＝k÷h",
+        "IS 斜率",
+        "定额税、净出口固定时，IS 斜率＝−(1−b)÷d",
+        "横轴 Y、纵轴 r。线性消费、投资随利率线性减少。若 d＝0 且 b＜1，IS 垂直。"
+      ],
+      [
+        "LM 斜率",
+        "若 L＝L₀＋kY−hr，LM 斜率＝k÷h",
         "横轴 Y、纵轴 r，h 非零。h＝0 且 k 为正时，收入由货币市场单独决定，LM 垂直。"
       ]
     ]
@@ -5264,16 +5314,19 @@ const plan = [
         ],
         "terms": [
           [
-            "I实",
-            "实际投资"
+            "I实 / I",
+            "实际总投资"
           ]
         ],
         "scope": "核算恒等",
         "usage": "实际总投资包括用于弥补折旧的部分。",
-        "exam": "净投资为 130，折旧为 60。求总投资。",
+        "exam": "净投资为 130，折旧为 60。求 I。",
         "word": "折旧是本期消耗的固定资本价值。净投资是扣除折旧后新增的资本。",
         "guide": 1,
-        "blind": false
+        "blind": false,
+        "examFields": [
+          "I"
+        ]
       },
       {
         "minutes": 4,
@@ -5302,12 +5355,16 @@ const plan = [
             "消费"
           ],
           [
-            "I实",
-            "实际投资"
+            "I实 / I",
+            "实际总投资"
           ],
           [
             "G",
             "政府购买"
+          ],
+          [
+            "NX",
+            "净出口"
           ],
           [
             "X",
@@ -5316,11 +5373,15 @@ const plan = [
           [
             "M",
             "进口"
+          ],
+          [
+            "TR",
+            "政府转移支付"
           ]
         ],
         "scope": "核算恒等",
         "usage": "GDP 用实际发生的投资。不要求产品市场均衡。",
-        "exam": "C＝700，I实＝190，G＝220，净出口为 20，政府转移支付为 100。求 GDP。",
+        "exam": "C＝700，I＝190，G＝220，NX＝20，TR＝100。求 GDP。",
         "word": "净出口是出口减进口。政府转移支付只转移购买力，政府没有换回当期产品或服务。",
         "guide": 1,
         "blind": false
@@ -5481,6 +5542,26 @@ const plan = [
             "国内生产总值"
           ],
           [
+            "C",
+            "消费"
+          ],
+          [
+            "I实 / I",
+            "实际总投资"
+          ],
+          [
+            "G",
+            "政府购买"
+          ],
+          [
+            "NX",
+            "净出口"
+          ],
+          [
+            "TR",
+            "政府转移支付"
+          ],
+          [
             "NDP",
             "国内生产净值"
           ],
@@ -5499,7 +5580,7 @@ const plan = [
         ],
         "scope": "核算恒等",
         "usage": "实际总投资＝净投资＋折旧。",
-        "exam": "消费 700，净投资 130，折旧 60，政府购买 220，净出口 20，居民补助 100。求 GDP。",
+        "exam": "C＝700，净投资 130，折旧 60，G＝220，NX＝20，TR＝100。求 GDP。",
         "word": "",
         "guide": 1,
         "blind": true
@@ -5564,7 +5645,7 @@ const plan = [
         ],
         "scope": "仅产品均衡",
         "usage": "平时 E 是计划支出。求均衡收入才让 U＝0，令 Y＝E。",
-        "exam": "两部门经济中，C＝100＋0.8Y，I＝50。求均衡收入。",
+        "exam": "两部门经济中，C＝100＋0.8Y，I＝50。求 Y*。",
         "word": "两部门只有家庭和企业。I 在本题表示计划投资。",
         "guide": 6,
         "blind": false,
@@ -5695,7 +5776,7 @@ const plan = [
         ],
         "scope": "任意产出",
         "usage": "算意外存货要代入当期实际产出。不能预先让 U 等于零。",
-        "exam": "两部门经济中，C＝100＋0.8Y，I＝50，均衡产出 750，当期实际产出 800。求意外存货变动额。",
+        "exam": "两部门经济中，C＝100＋0.8Y，I＝50，Y*＝750。当期 Y＝800，求 U。",
         "word": "意外存货是库存增减中超出原计划的部分。I 在题干中指计划投资。",
         "guide": 6,
         "blind": false,
@@ -5752,7 +5833,7 @@ const plan = [
         ],
         "scope": "两部门且均衡",
         "usage": "两部门用 S＝Y−C 算储蓄。仅在均衡时可直接用 S＝I。",
-        "exam": "两部门经济中，C＝80＋0.8Y，I＝20。求均衡收入和储蓄。",
+        "exam": "两部门经济中，C＝80＋0.8Y，I＝20。求 Y* 和对应的 S。",
         "word": "",
         "guide": 6,
         "blind": true,
@@ -5860,8 +5941,12 @@ const plan = [
             "变化量（新值减旧值）"
           ],
           [
-            "I计",
+            "I计 / I",
             "计划投资"
+          ],
+          [
+            "k",
+            "投资乘数"
           ],
           [
             "t",
@@ -5874,10 +5959,14 @@ const plan = [
         ],
         "scope": "比较两次均衡",
         "usage": "价格和利率固定，线性消费，只有计划投资变化。",
-        "exam": "两部门中 C＝100＋0.8Y，投资由 300 亿元增至 600 亿元。求投资乘数与收入增加额。",
+        "exam": "两部门中 C＝100＋0.8Y，I 由 300 亿元增至 600 亿元。求 k 和 ΔY。",
         "word": "乘数表示自发支出多一单位，均衡收入改变几单位。",
         "guide": 8,
-        "blind": false
+        "blind": false,
+        "examFields": [
+          "k",
+          "ΔY（亿元）"
+        ]
       },
       {
         "minutes": 5,
@@ -5932,10 +6021,14 @@ const plan = [
         ],
         "scope": "比率固定",
         "usage": "先看公众是否持有现金，再看银行有无超额准备。",
-        "exam": "法定准备率为 15%，超额准备率为 5%，无现金漏损，基础货币增加 2000 亿元。求货币乘数和货币供给增量。",
+        "exam": "rd＝15%，re＝5%，无现金漏损，ΔB＝2000 亿元。求 μ 和 ΔM。",
         "word": "基础货币是公众现金和银行准备金之和。现金漏损指公众把部分钱留作现金。",
         "guide": 11,
-        "blind": false
+        "blind": false,
+        "examFields": [
+          "μ",
+          "ΔM（亿元）"
+        ]
       },
       {
         "minutes": 3,
@@ -5960,8 +6053,20 @@ const plan = [
         ],
         "terms": [
           [
+            "MPC",
+            "边际消费倾向"
+          ],
+          [
             "b",
             "边际消费倾向"
+          ],
+          [
+            "k",
+            "投资乘数"
+          ],
+          [
+            "μ",
+            "货币乘数"
           ],
           [
             "rd",
@@ -5974,10 +6079,14 @@ const plan = [
         ],
         "scope": "两个模型",
         "usage": "投资乘数用于简单两部门均衡。货币乘数按无现金漏损、准备率不变计算。",
-        "exam": "两部门边际消费倾向为 0.8，银行法定准备率为 20%，超额准备率为 5%，无现金漏损。分别求投资乘数和货币乘数。",
+        "exam": "两部门中 MPC＝0.8，rd＝20%，re＝5%，无现金漏损。分别求 k、μ。",
         "word": "",
         "guide": 8,
-        "blind": true
+        "blind": true,
+        "examFields": [
+          "k",
+          "μ"
+        ]
       }
     ]
   },
@@ -6023,15 +6132,11 @@ const plan = [
           [
             "C",
             "消费"
-          ],
-          [
-            "r",
-            "利率"
           ]
         ],
         "scope": "任意产出",
         "usage": "算可支配收入、消费都不必先令产品市场均衡。",
-        "exam": "C＝100＋0.8Yd，定额税 50，转移支付为零。展开后 C＝□＋0.8Y，求常数项。",
+        "exam": "C＝100＋0.8Yd，T＝50，TR＝0。展开后 C＝□＋0.8Y，求常数项。",
         "word": "定额税是固定金额。比例税等于税率乘收入。",
         "guide": 12,
         "blind": false
@@ -6143,7 +6248,7 @@ const plan = [
         "guide": 12,
         "blind": false,
         "examFields": [
-          "M÷P"
+          "□"
         ]
       },
       {
@@ -6284,6 +6389,14 @@ const plan = [
             "政府购买"
           ],
           [
+            "T",
+            "税收总额"
+          ],
+          [
+            "TR",
+            "政府转移支付"
+          ],
+          [
             "L",
             "实际货币需求"
           ],
@@ -6302,7 +6415,7 @@ const plan = [
         ],
         "scope": "两市场同时均衡",
         "usage": "产品和货币必须分别满足均衡条件。",
-        "exam": "三部门中，C＝100＋0.8Yd，I＝150−6r，G＝40，定额税 50，转移支付为零。L＝0.2Y−4r，M＝150，P＝1.2。选出正确的一组方程。",
+        "exam": "三部门中，C＝100＋0.8Yd，I＝150−6r，G＝40，T＝50，TR＝0。L＝0.2Y−4r，M＝150，P＝1.2。选出正确的一组方程。",
         "word": "",
         "guide": 12,
         "blind": true
@@ -6545,7 +6658,7 @@ const plan = [
         ],
         "scope": "增量定义",
         "usage": "分母是可支配收入的变化量，且不能为零。",
-        "exam": "可支配收入增加 100 元，其中新增消费 80 元。求 MPC，填小数。",
+        "exam": "ΔYd＝100 元，ΔC＝80 元。求 MPC，填小数。",
         "word": "边际是多一单位收入时的变化。平均是原有总量之比。",
         "guide": 4,
         "blind": true,
@@ -6594,11 +6707,23 @@ const plan = [
           [
             "NI",
             "国民收入（要素收入）"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "G",
+            "政府购买"
+          ],
+          [
+            "NX",
+            "净出口"
           ]
         ],
         "scope": "核算恒等",
         "usage": "总投资包括折旧。只有题设忽略国外净要素收入，国内与国民口径才相同。",
-        "exam": "消费 500，净投资 80，折旧 20，政府购买 100，净出口 30，间接税 50。无其他调整项。求 GDP 和 NI。",
+        "exam": "C＝500，净投资 80，折旧 20，G＝100，NX＝30，间接税 50。无其他调整项。求 GDP 和 NI。",
         "word": "",
         "guide": 1,
         "blind": true,
@@ -6637,6 +6762,10 @@ const plan = [
             "产出（收入）"
           ],
           [
+            "Y*",
+            "均衡产出"
+          ],
+          [
             "E",
             "计划总支出"
           ],
@@ -6647,12 +6776,12 @@ const plan = [
         ],
         "scope": "两部门且均衡",
         "usage": "求均衡时令意外存货为零。",
-        "exam": "两部门经济，C＝100＋0.8Y，I＝50。求均衡收入。",
+        "exam": "两部门经济，C＝100＋0.8Y，I＝50。求 Y*。",
         "word": "",
         "guide": 6,
         "blind": true,
         "examFields": [
-          "Y"
+          "Y*"
         ]
       },
       {
@@ -6678,8 +6807,20 @@ const plan = [
         ],
         "terms": [
           [
+            "MPC",
+            "边际消费倾向"
+          ],
+          [
             "b",
             "边际消费倾向"
+          ],
+          [
+            "k",
+            "投资乘数"
+          ],
+          [
+            "μ",
+            "货币乘数"
           ],
           [
             "rd",
@@ -6692,10 +6833,14 @@ const plan = [
         ],
         "scope": "两个模型",
         "usage": "投资乘数按简单两部门计算，货币乘数按没有现金漏损计算。",
-        "exam": "两部门边际消费倾向为 0.75，法定准备率 15%，超额准备率 5%，无现金漏损。分别求投资乘数和货币乘数。",
+        "exam": "两部门中 MPC＝0.75，rd＝15%，re＝5%，无现金漏损。分别求 k、μ。",
         "word": "",
         "guide": 11,
-        "blind": true
+        "blind": true,
+        "examFields": [
+          "k",
+          "μ"
+        ]
       },
       {
         "minutes": 4,
@@ -6749,6 +6894,14 @@ const plan = [
             "政府购买"
           ],
           [
+            "T",
+            "税收总额"
+          ],
+          [
+            "TR",
+            "政府转移支付"
+          ],
+          [
             "r",
             "利率"
           ],
@@ -6767,7 +6920,7 @@ const plan = [
         ],
         "scope": "两市场同时均衡",
         "usage": "没有外贸，转移支付为零，先扣税再代入消费函数。",
-        "exam": "封闭三部门中 C＝100＋0.8Yd，I＝120−4r，G＝40，定额税 50，转移支付为零。L＝0.2Y−4r，M＝150，P＝1.5。求 r 和 Y。",
+        "exam": "封闭三部门中 C＝100＋0.8Yd，I＝120−4r，G＝40，T＝50，TR＝0。L＝0.2Y−4r，M＝150，P＝1.5。求 r 和 Y。",
         "word": "",
         "guide": 12,
         "blind": true,
