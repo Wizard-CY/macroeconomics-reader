@@ -262,6 +262,63 @@ nav .brief small{display:block;font-size:13px;letter-spacing:.4px;font-weight:40
  .guides button{padding:7px 8px;font-size:13px}
 }
 @media(max-height:600px){.track{position:static}}
+/* 公式与适用范围 */
+#scopeBook{margin:19px auto -10px;background:#fff;border:1px solid #cfdfe1;border-radius:9px;max-width:min(850px,100% - 42px);overflow-wrap:anywhere}
+#scopeBook[hidden]{display:none!important}
+#scopeBook>summary,.scopeMore>summary{color:#17567c;cursor:pointer;line-height:1.6;font-size:15px}
+#scopeBook>summary{padding:10px 16px}
+#scopeBook>summary span{margin-left:13px;color:#405e6e;font-size:14px}
+#scopeBook[open]{padding-bottom:8px}
+#scopeBook>.switchRow{padding:0 15px;margin:3px 0}
+.scopePanel{font-size:16px;line-height:1.65;padding:10px 16px;color:#17394b}
+.scopePanel h3{color:#14394a;font-size:18px;margin:2px 0 8px}
+.keyLine{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px;font-size:15px;color:#26495b;line-height:1.65}
+.keyLine b{font-weight:700;color:#0b6259}
+.keyLine span{display:inline-block}
+.scopeTag{font-size:14px;font-weight:650;padding:3px 9px;line-height:1.5;white-space:nowrap;display:inline-block;border-radius:5px}
+.scopeTag.always{color:#005b50;background:#d6f1e7}
+.scopeTag.balance{color:#983811;background:#ffead7}
+.scopeTag.given{color:#1b5281;background:#e1edf8}
+.scopeRow{display:grid;grid-template-columns:minmax(115px,auto) minmax(0,1fr);gap:10px;align-items:start;justify-items:start;padding:11px 0;border-top:1px solid #d1dfe1}
+.scopePanel>.keyLine{margin-bottom:10px}
+.scopeRow strong,.equations strong{font-size:16px;font-weight:650;display:block;color:#163a50}
+.scopeRow p,.scopeIntro,.balanceLab p,#question .scopePanel p{font-size:15px;line-height:1.65;color:#445f6c;margin:4px 0}
+.balanceLab{padding:13px 16px;background:#f2f7f8;border:1px solid #d6e5e9;border-radius:8px;margin:10px 0 15px;font-size:16px}
+.balanceLab>b{color:#135376}
+.switchRow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.switchRow button,#sprint .switchRow button{padding:6px 13px;font-weight:500;font-size:14px;color:#1f536d;background:white;border:1px solid #c4d9df}
+.switchRow [aria-pressed=true],#sprint .switchRow [aria-pressed=true]{background:#166556;color:white;border-color:#166556}
+.equations{margin-top:10px}
+.equations strong{margin:4px 0}
+#question .rule{padding:13px 16px 10px}
+#question .rule>.wordNote{font-size:15px;color:#405f6e}
+.scopeLead{border-top:1px solid #c4ded8;margin:9px 0 7px;padding-top:10px;font-size:15px;line-height:1.65}
+.scopeLead:first-child{border:0;padding:0;margin-top:0}
+.scopeLead .scopeTag{margin:0 8px 3px 0}
+#question .rule>.modelLine{line-height:1.65;margin:4px 0;font-weight:550}
+#question .scopeMore{margin:9px 0 0;border-color:#cee3df}
+#question .scopeMore summary{padding:7px 0 0;font-size:14px}
+#question .scopeMore .scopePanel{background:white;margin-top:10px;padding:10px 12px;border-radius:8px}
+#question .scopeMore .scopeRow{display:block}
+#question .scopeRow strong{margin-top:4px}
+#question .scopeMore .balanceLab{padding:10px}
+#question .inventory{background:white}
+@media(max-width:760px){
+ #scopeBook{margin:7px auto;max-width:calc(100% - 20px)}
+ #scopeBook>summary{padding:7px 8px;font-size:14px}
+ #scopeBook>summary span{margin-left:7px;font-size:12px}
+ .scopePanel{padding:9px 12px}
+ .scopeRow{display:block}
+ .scopeRow strong{margin-top:4px;font-size:15px}
+ #question .rule{padding:11px 10px 8px}
+ .keyLine{gap:3px 10px;font-size:14px}
+ .scopeTag{font-size:13px}
+ .scopeLead,#question .rule>.wordNote{font-size:14px}
+ .balanceLab{padding:10px}
+ .balanceLab .switchRow button,#sprint .switchRow button,.switchRow button{font-size:13px;padding:7px 8px}
+ #scopeBook>.switchRow{padding:0 9px}
+}
+@media print{#scopeBook{display:none!important}}
 </style>
 </head>
 <body>
@@ -282,7 +339,9 @@ nav .brief small{display:block;font-size:13px;letter-spacing:.4px;font-weight:40
   <span id="quickText">2 小时抢分</span>
 </button>
 </header>
-<div id="shortcut" aria-label="本图对应详解"></div><div id="desk"><div id="graph"></div><article id="reader" hidden></article></div>
+<div id="shortcut" aria-label="本图对应详解"></div>
+<details id="scopeBook"></details>
+<div id="desk"><div id="graph"></div><article id="reader" hidden></article></div>
 </main>
 </div>
 <main id="sprint" hidden>
@@ -3701,10 +3760,1344 @@ const which=(id=cur)=>SHEETS.findIndex(s=>s.ids.includes(id));
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s—\-_–]/g,'');
 const mk=(name,t='',cls='')=>{const it=document.createElement(name);it.textContent=t;if(cls)it.className=cls;return it};
 const closeMenu=()=>document.body.classList.remove('open');
+const scopeData = {
+  "1": {
+    "title": "实际支出与个人到手收入",
+    "terms": [
+      [
+        "GDP",
+        "国内生产总值"
+      ],
+      [
+        "GNP",
+        "国民生产总值"
+      ],
+      [
+        "NDP",
+        "国内生产净值"
+      ],
+      [
+        "NNP",
+        "国民生产净值"
+      ],
+      [
+        "NI",
+        "国民收入（要素收入）"
+      ],
+      [
+        "PI",
+        "个人收入"
+      ],
+      [
+        "DPI",
+        "个人可支配收入"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "I实",
+        "实际投资"
+      ],
+      [
+        "G",
+        "政府购买"
+      ],
+      [
+        "X",
+        "出口"
+      ],
+      [
+        "M",
+        "进口"
+      ],
+      [
+        "F",
+        "国外净要素收入"
+      ]
+    ],
+    "rows": [
+      [
+        "核算恒等",
+        "GDP＝C＋I实＋G＋(X−M)",
+        "I实＝净投资＋折旧，含实际存货变动。已给总投资就不再加折旧。"
+      ],
+      [
+        "换口径",
+        "NDP＝GDP−折旧　　GNP＝GDP＋F",
+        "NNP＝NDP＋F。只有 F＝0，国内与国民两种口径才相等。"
+      ],
+      [
+        "旧卷口径",
+        "NI＝NNP−企业间接税＋企业生产补贴",
+        "按居民口径也可加总工资、租金、利息、公司税前利润和非公司业主收入。"
+      ],
+      [
+        "个人收入",
+        "PI＝NI−公司所得税−未分配利润−个人社保缴费＋个人收到的转移支付",
+        "若只给公司利润和红利，前两项扣款合并为公司税前利润减红利。"
+      ],
+      [
+        "税后",
+        "DPI＝PI−个人所得税",
+        "个人储蓄＝DPI−个人消费。政府给个人的补助不计入政府购买。"
+      ]
+    ]
+  },
+  "2": {
+    "title": "现价、基期价与资本存量",
+    "terms": [
+      [
+        "GDP",
+        "国内生产总值"
+      ]
+    ],
+    "rows": [
+      [
+        "价格口径",
+        "名义 GDP＝各项当期价格×当期产量后加总",
+        "固定基期法下，实际 GDP 用基期价格乘当期产量再加总。"
+      ],
+      [
+        "指数",
+        "平减指数＝名义 GDP÷实际 GDP×100",
+        "实际增长率＝(本期实际 GDP−上期实际 GDP)÷上期实际 GDP×100%。分母非零。"
+      ],
+      [
+        "存量变化",
+        "期末资本＝期初资本＋总投资−折旧",
+        "同一价格口径，忽略重估及其他资产变动。净投资为零才表示资本存量不变。"
+      ]
+    ]
+  },
+  "3": {
+    "title": "先分实际投资与计划投资",
+    "terms": [
+      [
+        "S",
+        "私人储蓄"
+      ],
+      [
+        "I实",
+        "实际投资"
+      ],
+      [
+        "I计",
+        "计划投资"
+      ],
+      [
+        "U",
+        "意外存货变动"
+      ],
+      [
+        "T",
+        "税收总额"
+      ],
+      [
+        "TR",
+        "政府转移支付"
+      ],
+      [
+        "G",
+        "政府购买"
+      ],
+      [
+        "X",
+        "出口"
+      ],
+      [
+        "M",
+        "进口"
+      ],
+      [
+        "NX",
+        "净出口"
+      ]
+    ],
+    "rows": [
+      [
+        "核算恒等",
+        "I实＝S＋(T−TR−G)＋(M−X)",
+        "忽略跨境要素收入和净转移的四部门模型。私人储蓄含企业储蓄。总、净口径要配套。"
+      ],
+      [
+        "任意产出",
+        "I实＝I计＋U",
+        "在非计划变动都由存货吸收的模型中，U 可正、可负。计划增加的存货已在 I计 中。"
+      ],
+      [
+        "两部门",
+        "S＝I实＝I计＋U",
+        "没有政府和外贸。即使没有均衡，实际投资也与实际储蓄相等。"
+      ],
+      [
+        "产品均衡",
+        "U＝0，才能把上式中的 I实 换成 I计",
+        "有政府或外贸，仍要算政府储蓄和国外储蓄。不能直接写私人储蓄等于计划投资。"
+      ]
+    ]
+  },
+  "4": {
+    "title": "定义与线性消费函数分开记",
+    "terms": [
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "Yd",
+        "可支配收入"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "S",
+        "私人储蓄"
+      ],
+      [
+        "T",
+        "税收总额"
+      ],
+      [
+        "TR",
+        "政府转移支付"
+      ],
+      [
+        "a",
+        "自发消费"
+      ],
+      [
+        "b",
+        "边际消费倾向"
+      ],
+      [
+        "APC",
+        "平均消费倾向"
+      ],
+      [
+        "APS",
+        "平均储蓄倾向"
+      ],
+      [
+        "MPC",
+        "边际消费倾向"
+      ],
+      [
+        "MPS",
+        "边际储蓄倾向"
+      ],
+      [
+        "Δ",
+        "变化量（新值减旧值）"
+      ]
+    ],
+    "rows": [
+      [
+        "任意产出",
+        "Yd＝Y−T＋TR　　S＝Yd−C",
+        "简单收入模型。若给净税收，直接从 Y 中扣净税收。两部门中 Yd＝Y。"
+      ],
+      [
+        "定义",
+        "APC＝C÷Yd　　APS＝S÷Yd",
+        "平均看总量，Yd 必须非零。APC＋APS＝1。"
+      ],
+      [
+        "定义",
+        "MPC＝ΔC÷ΔYd　　MPS＝ΔS÷ΔYd",
+        "边际看增量，ΔYd 必须非零。MPC＋MPS＝1。"
+      ],
+      [
+        "线性假设",
+        "若 C＝a＋bYd，则 S＝−a＋(1−b)Yd",
+        "此时 MPC＝b，MPS＝1−b。这些关系都不要求产品市场均衡。"
+      ]
+    ]
+  },
+  "5": {
+    "title": "跨期折现和引致投资",
+    "terms": [
+      [
+        "NPV",
+        "净现值"
+      ],
+      [
+        "MEC",
+        "资本边际效率"
+      ],
+      [
+        "MEI",
+        "投资边际效率"
+      ],
+      [
+        "r",
+        "利率"
+      ],
+      [
+        "t",
+        "距今期数"
+      ],
+      [
+        "v",
+        "资本产出比"
+      ],
+      [
+        "q",
+        "托宾 q 比率"
+      ]
+    ],
+    "rows": [
+      [
+        "恒定贴现率",
+        "第 t 期现值＝第 t 期净收益÷(1＋r)ᵗ",
+        "若各期利率不同，分母换成逐期的 (1＋当期利率) 连乘。残值并入末期，不重复计算。"
+      ],
+      [
+        "决策",
+        "NPV＝未来各期净收益的现值之和−初始成本",
+        "NPV＞0 值得投。先投入、后获正收益的常规项目才适合直接用 MEC 与利率比较。"
+      ],
+      [
+        "固定资本产出比",
+        "引致净投资＝v×产出增量",
+        "假设资本及时调整。托宾 q＝已有资本市场价值÷重置成本。"
+      ]
+    ]
+  },
+  "6": {
+    "title": "任意产出与均衡产出",
+    "terms": [
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "Y*",
+        "均衡产出"
+      ],
+      [
+        "Yd",
+        "可支配收入"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "S",
+        "私人储蓄"
+      ],
+      [
+        "E",
+        "计划总支出"
+      ],
+      [
+        "I计",
+        "计划投资"
+      ],
+      [
+        "I实",
+        "实际投资"
+      ],
+      [
+        "U",
+        "意外存货变动"
+      ],
+      [
+        "G",
+        "政府购买"
+      ],
+      [
+        "T",
+        "税收总额"
+      ],
+      [
+        "TR",
+        "政府转移支付"
+      ],
+      [
+        "NX",
+        "净出口"
+      ],
+      [
+        "X",
+        "出口"
+      ],
+      [
+        "M",
+        "进口"
+      ],
+      [
+        "a",
+        "自发消费"
+      ],
+      [
+        "b",
+        "边际消费倾向"
+      ]
+    ],
+    "rows": [
+      [
+        "任意产出",
+        "Yd＝Y−T＋TR　　S＝Yd−C",
+        "这里是简化的收入决定模型。线性消费时 C＝a＋bYd。"
+      ],
+      [
+        "任意产出",
+        "E＝C＋I计＋G＋NX　　NX＝X−M",
+        "计划支出中的投资不含意外存货。G 只算政府购买，转移支付改变 Yd。"
+      ],
+      [
+        "任意产出",
+        "U＝Y−E　　I实＝I计＋U",
+        "Y＝C＋I实＋G＋NX 是事后核算恒等式。失衡时也成立。"
+      ],
+      [
+        "产品均衡",
+        "U＝0　→　Y*＝E(Y*)，I实＝I计",
+        "只有意外存货为零。计划投资、计划内存货、储蓄都可能非零。"
+      ],
+      [
+        "线性模型",
+        "Y*＝[a＋I计＋G＋NX＋b(TR−T)]÷(1−b)",
+        "计划投资、税收、转移、政府购买和净出口均给定，b 不等于 1。税或进口随收入变时先代入函数，见乘数专题。"
+      ]
+    ]
+  },
+  "7": {
+    "title": "均衡、零储蓄和充分就业",
+    "terms": [
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "Y*",
+        "均衡产出"
+      ],
+      [
+        "Yf",
+        "充分就业产出"
+      ],
+      [
+        "Yd",
+        "可支配收入"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "S",
+        "私人储蓄"
+      ],
+      [
+        "E",
+        "计划总支出"
+      ],
+      [
+        "I计",
+        "计划投资"
+      ],
+      [
+        "U",
+        "意外存货变动"
+      ],
+      [
+        "Δ",
+        "变化量（新值减旧值）"
+      ]
+    ],
+    "rows": [
+      [
+        "零储蓄",
+        "C＝Yd　→　S＝0",
+        "两部门中消费线与 45° 线的交点。消费等于收入不能推出市场均衡。"
+      ],
+      [
+        "产品均衡",
+        "Y*＝E(Y*)　→　U＝0",
+        "计划支出线与 45° 线的交点。两部门中 S＝I计。"
+      ],
+      [
+        "充分就业",
+        "所需 ΔY＝Yf−Y*",
+        "只有均衡收入刚好达到充分就业收入，缺口才为零。调整购买额还需除以适用乘数。"
+      ]
+    ]
+  },
+  "8": {
+    "title": "两个均衡之间的变化",
+    "terms": [
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "Y*",
+        "均衡产出"
+      ],
+      [
+        "Yd",
+        "可支配收入"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "I计",
+        "计划投资"
+      ],
+      [
+        "G",
+        "政府购买"
+      ],
+      [
+        "T",
+        "税收总额"
+      ],
+      [
+        "T₀",
+        "固定税额"
+      ],
+      [
+        "TR",
+        "政府转移支付"
+      ],
+      [
+        "NX",
+        "净出口"
+      ],
+      [
+        "NX₀",
+        "自主净出口"
+      ],
+      [
+        "a",
+        "自发消费"
+      ],
+      [
+        "t",
+        "比例税率"
+      ],
+      [
+        "q",
+        "边际进口倾向"
+      ],
+      [
+        "b",
+        "边际消费倾向"
+      ],
+      [
+        "D",
+        "收入方程的分母"
+      ],
+      [
+        "k",
+        "支出乘数"
+      ],
+      [
+        "Δ",
+        "变化量（新值减旧值）"
+      ],
+      [
+        "MPC",
+        "边际消费倾向"
+      ],
+      [
+        "MPS",
+        "边际储蓄倾向"
+      ]
+    ],
+    "rows": [
+      [
+        "线性假设",
+        "C＝a＋bYd，T＝T₀＋tY，NX＝NX₀−qY",
+        "a 为自发消费。假设计划投资、政府购买、转移支付外生，价格和利率固定。"
+      ],
+      [
+        "通用分母",
+        "D＝1−b(1−t)＋q　　k＝1÷D",
+        "D 非零。没有比例税时 t＝0，进口不随收入变化时 q＝0。两者都为零，才有 k＝1÷(1−b)。"
+      ],
+      [
+        "均衡水平",
+        "Y*＝[a＋I计＋G＋NX₀＋b(TR−T₀)]÷D",
+        "Y* 是均衡产出。无外贸令 NX₀、q 都为零。无政府还要令 G、T₀、t、TR 都为零。"
+      ],
+      [
+        "均衡变化",
+        "ΔY*＝k×[Δa＋ΔI计＋ΔG＋ΔNX₀＋b(ΔTR−ΔT₀)]",
+        "b、t、q 不变。本题未变的项令其变化量为零。变化量为零不等于原来的量为零。"
+      ],
+      [
+        "等额增购增税",
+        "ΔG＝ΔT₀ 时，ΔY*＝k(1−b)ΔG",
+        "只改这两项。定额税、进口不随收入变、无挤出时，等额增购增税的乘数才是 1。"
+      ]
+    ]
+  },
+  "9": {
+    "title": "预算收支与第一轮需求",
+    "terms": [
+      [
+        "G",
+        "政府购买"
+      ],
+      [
+        "T",
+        "税收总额"
+      ],
+      [
+        "TR",
+        "政府转移支付"
+      ],
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "Yf",
+        "充分就业产出"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "b",
+        "边际消费倾向"
+      ],
+      [
+        "Δ",
+        "变化量（新值减旧值）"
+      ]
+    ],
+    "rows": [
+      [
+        "简化预算",
+        "赤字＝G＋TR−T　　政府储蓄＝−赤字",
+        "若给净税收 T−TR，赤字＝G−净税收。若单列利息支出且未包含在上述项目内，按题意另加。"
+      ],
+      [
+        "周期调整",
+        "周期性赤字＝实际赤字−充分就业赤字",
+        "充分就业赤字按原政策把收入替换为 Yf，重算所有随收入变化的项目。"
+      ],
+      [
+        "第一轮",
+        "Δ支出＝ΔG＋b(ΔTR−ΔT)",
+        "给定初始收入，线性消费且只改变这三项。最终收入变化还取决于乘数和利率反馈。"
+      ]
+    ]
+  },
+  "10": {
+    "title": "持币动机与货币市场",
+    "terms": [
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "r",
+        "利率"
+      ],
+      [
+        "L",
+        "实际货币需求"
+      ],
+      [
+        "L₀",
+        "自主货币需求"
+      ],
+      [
+        "k",
+        "货币需求对收入的敏感度"
+      ],
+      [
+        "h",
+        "货币需求对利率的敏感度"
+      ],
+      [
+        "M",
+        "名义货币量"
+      ],
+      [
+        "P",
+        "物价水平"
+      ],
+      [
+        "m",
+        "实际货币供给"
+      ],
+      [
+        "LM",
+        "货币市场均衡曲线"
+      ]
+    ],
+    "rows": [
+      [
+        "定义",
+        "m＝M÷P",
+        "名义量转实际量。若题目已给实际量，直接用，不能把没写的物价设成零。"
+      ],
+      [
+        "行为式",
+        "L＝L₀＋kY−hr",
+        "按题设的实际需求函数计算。没有常数项才取 L₀＝0，此处 k 不是投资乘数。"
+      ],
+      [
+        "货币均衡",
+        "L＝m",
+        "只有在 LM 曲线上才相等。若给的是名义货币需求，直接与名义货币供给比较。"
+      ]
+    ]
+  },
+  "11": {
+    "title": "货币、准备金与现金漏损",
+    "terms": [
+      [
+        "D",
+        "存款总额"
+      ],
+      [
+        "R",
+        "银行准备金"
+      ],
+      [
+        "rd",
+        "法定准备率"
+      ],
+      [
+        "re",
+        "超额准备率"
+      ],
+      [
+        "c",
+        "现金与存款之比"
+      ],
+      [
+        "B",
+        "基础货币"
+      ],
+      [
+        "M",
+        "名义货币量"
+      ],
+      [
+        "μ",
+        "货币乘数"
+      ],
+      [
+        "Δ",
+        "变化量（新值减旧值）"
+      ]
+    ],
+    "rows": [
+      [
+        "定义",
+        "法定准备金＝D×rd　　超额准备金＝R−D×rd",
+        "re＝超额准备金÷D。总准备率＝R÷D＝rd＋re。给总准备率就不要再加 re。"
+      ],
+      [
+        "简化银行体系",
+        "M＝公众现金＋D　　B＝公众现金＋R",
+        "c＝公众持有现金÷存款，不等于现金占全部货币的比例。"
+      ],
+      [
+        "含现金",
+        "μ＝M÷B＝(1＋c)÷(rd＋re＋c)",
+        "公众不持现金取 c＝0。银行不留超额准备取 re＝0。两者都为零才化为 1÷rd。"
+      ],
+      [
+        "比率不变",
+        "ΔM＝μ×ΔB",
+        "比率改变时分别算新旧货币量再相减。货币增量与派生存款不是同一个口径。"
+      ]
+    ]
+  },
+  "12": {
+    "title": "两条曲线各有一个均衡条件",
+    "terms": [
+      [
+        "IS",
+        "产品市场均衡曲线"
+      ],
+      [
+        "LM",
+        "货币市场均衡曲线"
+      ],
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "Yd",
+        "可支配收入"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "I计",
+        "计划投资"
+      ],
+      [
+        "G",
+        "政府购买"
+      ],
+      [
+        "NX",
+        "净出口"
+      ],
+      [
+        "T",
+        "税收总额"
+      ],
+      [
+        "TR",
+        "政府转移支付"
+      ],
+      [
+        "M",
+        "名义货币量"
+      ],
+      [
+        "P",
+        "物价水平"
+      ],
+      [
+        "m",
+        "实际货币供给"
+      ],
+      [
+        "L",
+        "实际货币需求"
+      ],
+      [
+        "r",
+        "利率"
+      ],
+      [
+        "U",
+        "意外存货变动"
+      ]
+    ],
+    "rows": [
+      [
+        "任意点",
+        "Yd＝Y−T＋TR　　m＝M÷P",
+        "按本题的收入模型。消费、投资和货币需求都按给定函数求，不能在任意点就把需求写成供给。"
+      ],
+      [
+        "产品均衡",
+        "IS　Y＝C＋I计＋G＋NX",
+        "意外存货 U＝0。封闭经济令 NX＝0。两部门再去掉 G、T、TR。"
+      ],
+      [
+        "货币均衡",
+        "LM　L＝m",
+        "供求同用实际量。给名义货币量才除物价，已给实际供给不再除。"
+      ],
+      [
+        "同时均衡",
+        "IS 与 LM 联立，解同一个 Y 和 r",
+        "定额税和比例税可同时存在。先用固定税额＋税率×收入替换税收，再移项。货币需求有自主项也要保留。"
+      ]
+    ]
+  },
+  "13": {
+    "title": "线上相等，线外比较大小",
+    "terms": [
+      [
+        "IS",
+        "产品市场均衡曲线"
+      ],
+      [
+        "LM",
+        "货币市场均衡曲线"
+      ],
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "E",
+        "计划总支出"
+      ],
+      [
+        "U",
+        "意外存货变动"
+      ],
+      [
+        "L",
+        "实际货币需求"
+      ],
+      [
+        "m",
+        "实际货币供给"
+      ],
+      [
+        "r",
+        "利率"
+      ],
+      [
+        "k",
+        "货币需求对收入的敏感度"
+      ],
+      [
+        "h",
+        "货币需求对利率的敏感度"
+      ]
+    ],
+    "rows": [
+      [
+        "任意点",
+        "产品差额 U＝Y−E　　货币超额需求＝L−m",
+        "固定收入比较。U＞0 产品过剩，倾向减产。L＞m 货币短缺，利率趋升。"
+      ],
+      [
+        "两条线上",
+        "IS 上 U＝0　　LM 上 L−m＝0",
+        "交点才同时为零。常规曲线下，某条线上方是相应市场供过于求。"
+      ],
+      [
+        "常规斜率",
+        "若 L＝kY−hr，LM 斜率＝k÷h",
+        "横轴 Y、纵轴 r，h 非零。h＝0 且 k 为正时，收入由货币市场单独决定，LM 垂直。"
+      ]
+    ]
+  },
+  "14": {
+    "title": "比较两次均衡",
+    "terms": [
+      [
+        "IS",
+        "产品市场均衡曲线"
+      ],
+      [
+        "LM",
+        "货币市场均衡曲线"
+      ],
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "r",
+        "利率"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "I",
+        "计划投资"
+      ],
+      [
+        "G",
+        "政府购买"
+      ],
+      [
+        "T",
+        "税收总额"
+      ],
+      [
+        "TR",
+        "政府转移支付"
+      ],
+      [
+        "M",
+        "名义货币量"
+      ],
+      [
+        "P",
+        "物价水平"
+      ]
+    ],
+    "rows": [
+      [
+        "常规模型",
+        "政府增购或减税使 IS 右移，Y 和 r 同升",
+        "物价固定，IS 右下、LM 右上。只变一个政策工具。消费随可支配收入同向变，投资随利率反向变。"
+      ],
+      [
+        "货币扩张",
+        "实际货币供给 M÷P 增加，LM 右移",
+        "常规情况下 Y 升、r 降。若财政与货币同时扩张，收入通常上升，利率方向取决于相对力度。"
+      ]
+    ]
+  },
+  "15": {
+    "title": "区分部分挤出和完全挤出",
+    "terms": [
+      [
+        "IS",
+        "产品市场均衡曲线"
+      ],
+      [
+        "LM",
+        "货币市场均衡曲线"
+      ],
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "r",
+        "利率"
+      ],
+      [
+        "C",
+        "消费"
+      ],
+      [
+        "I计",
+        "计划投资"
+      ],
+      [
+        "G",
+        "政府购买"
+      ],
+      [
+        "NX",
+        "净出口"
+      ],
+      [
+        "Δ",
+        "变化量（新值减旧值）"
+      ]
+    ],
+    "rows": [
+      [
+        "比较均衡",
+        "ΔY＝ΔC＋ΔI计＋ΔG＋ΔNX",
+        "同一核算口径，两个端点均为产品市场均衡。政府增购通常推高利率，私人投资下降。"
+      ],
+      [
+        "完全挤出",
+        "若 ΔY、ΔC、ΔNX 都为零，ΔI计＝−ΔG",
+        "典型条件是实际货币供给固定、LM 垂直、税收与转移不变、消费只随收入变、无外贸。"
+      ],
+      [
+        "无利率挤出",
+        "若利率不变，投资只取决于利率，则 ΔI计＝0",
+        "投资变化为零不代表投资水平为零。"
+      ]
+    ]
+  },
+  "16": {
+    "title": "总需求和总供给",
+    "terms": [
+      [
+        "AD",
+        "总需求曲线"
+      ],
+      [
+        "AS",
+        "总供给曲线"
+      ],
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "P",
+        "物价水平"
+      ]
+    ],
+    "rows": [
+      [
+        "交点",
+        "总需求量＝总供给量",
+        "同一物价下的相等只在市场均衡时成立。只改变物价时沿曲线移动，其他决定因素变化会使曲线移动。"
+      ],
+      [
+        "需求右移",
+        "水平 AS 只增产，垂直 AS 只涨价",
+        "常规短期 AS 向右上方倾斜，需求扩张会同时提高产出和物价。"
+      ]
+    ]
+  },
+  "17": {
+    "title": "精确关系和近似算法",
+    "terms": [
+      [
+        "π",
+        "通胀率"
+      ],
+      [
+        "πᵉ",
+        "预期通胀率"
+      ],
+      [
+        "i",
+        "名义利率"
+      ],
+      [
+        "r",
+        "实际利率"
+      ],
+      [
+        "M",
+        "名义货币量"
+      ],
+      [
+        "V",
+        "货币流通速度"
+      ],
+      [
+        "P",
+        "物价水平"
+      ],
+      [
+        "Y",
+        "产出（收入）"
+      ],
+      [
+        "W",
+        "名义工资"
+      ],
+      [
+        "≈",
+        "近似等于"
+      ]
+    ],
+    "rows": [
+      [
+        "定义",
+        "π＝(本期物价指数−上期指数)÷上期指数",
+        "比率换成百分数再乘 100%。实际工资＝W÷P，基期为 100 的指数先除以 100。"
+      ],
+      [
+        "事后精确值",
+        "r＝(1＋i)÷(1＋π)−1",
+        "利率、通胀率按小数代入。幅度较小时，事后 r≈i−π，事前用预期通胀率 πᵉ。"
+      ],
+      [
+        "数量关系",
+        "MV＝PY",
+        "1＋通胀率＝(1＋货币增速)(1＋流通速度增速)÷(1＋实际产出增速)。流通速度不变时，其增速为零，速度本身不为零。"
+      ]
+    ]
+  },
+  "18": {
+    "title": "先找百分比的分母",
+    "terms": [
+      [
+        "u",
+        "失业率"
+      ]
+    ],
+    "rows": [
+      [
+        "定义",
+        "劳动力＝就业人数＋失业人数",
+        "失业者通常要没有工作、可以上岗、正在求职。不找工作者通常不算失业。"
+      ],
+      [
+        "分母不同",
+        "u＝失业人数÷劳动力×100%",
+        "劳动参与率＝劳动力÷劳动年龄人口×100%。两式都要求相应分母非零。"
+      ],
+      [
+        "充分就业",
+        "周期性失业为零，仍有自然失业",
+        "充分就业时，失业率不必为零。商品市场均衡也不保证充分就业。"
+      ]
+    ]
+  },
+  "19": {
+    "title": "短期和长期菲利普斯曲线",
+    "terms": [
+      [
+        "π",
+        "通胀率"
+      ],
+      [
+        "πᵉ",
+        "预期通胀率"
+      ],
+      [
+        "u",
+        "失业率"
+      ],
+      [
+        "uₙ",
+        "自然失业率"
+      ]
+    ],
+    "rows": [
+      [
+        "短期",
+        "在通胀预期和供给条件给定时，失业率与通胀率通常反向变化",
+        "不利供给冲击会使两者同时上升。预期通胀提高使短期曲线上移。"
+      ],
+      [
+        "长期",
+        "预期调整充分后，u＝uₙ",
+        "长期曲线垂直。自然失业率不必为零，长期不存在稳定的通胀与失业替代关系。"
+      ]
+    ]
+  },
+  "20": {
+    "title": "总量、人均和增长率",
+    "terms": [
+      [
+        "GDP",
+        "国内生产总值"
+      ]
+    ],
+    "rows": [
+      [
+        "定义",
+        "实际人均产出＝实际 GDP÷人口",
+        "1＋人均实际增速＝(1＋实际总产出增速)÷(1＋人口增速)。两种增速相减只是小变动下的近似。"
+      ],
+      [
+        "存量变化",
+        "期末资本＝期初资本＋总投资−折旧",
+        "忽略重估等其他变化。总投资等于折旧时，净投资为零。"
+      ],
+      [
+        "索洛模型",
+        "提高储蓄率可提高稳态人均产出水平",
+        "其他条件不变时，过渡期增长加快，长期人均增速由技术进步决定。"
+      ]
+    ]
+  }
+};
+
+// 符号按专题解释。M 在净出口、货币供给两处的含义不同。
+function keyLine(terms) {
+  const line=mk('div','','keyLine');
+  for(const [sign,meaning] of terms) {
+    const pair=mk('span');
+    pair.append(mk('b',sign),document.createTextNode(' '+meaning));
+    line.append(pair);
+  }
+  return line;
+}
+function ruleTag(tag) {
+  const kind=/均衡|联立/.test(tag)?'balance':/任意|恒等|定义/.test(tag)?'always':'given';
+  return mk('span',tag,'scopeTag '+kind);
+}
+function switchRow(name,labels,initial,change) {
+  const row=mk('div','','switchRow');
+  row.setAttribute('role','group');
+  row.setAttribute('aria-label',name);
+  labels.forEach((txt,i)=>{
+    const b=mk('button',txt);
+    b.type='button';
+    b.setAttribute('aria-pressed',String(i===initial));
+    b.onclick=()=>{
+      for(const other of row.children)other.setAttribute('aria-pressed',String(other===b));
+      change(i);
+    };
+    row.append(b);
+  });
+  return row;
+}
+function equilibriumLab(){
+  const pane=mk('div','','balanceLab');
+  let sectors=4,eq=false;
+  const out=mk('div','','equations');
+  out.setAttribute('aria-live','polite');
+  function refresh(){
+    const demand=['C＋I计','C＋I计＋G','C＋I计＋G＋NX'][sectors-2];
+    const supply=['S','S＋(T−TR−G)','S＋(T−TR−G)−NX'][sectors-2];
+    const zero=['无政府和外贸，G、T、TR、NX 均为零。','无外贸，NX＝0。政府购买与税收、转移支付仍要保留。','政府和外贸均保留。NX 是出口减进口。'][sectors-2];
+    out.replaceChildren(mk('p',zero),mk('strong',sectors===2?'Yd＝Y，S＝Y−C':'Yd＝Y−T＋TR，S＝Yd−C'),
+      mk('strong','E＝'+demand));
+    if (eq) {
+      out.append(mk('strong','U＝0，Y*＝E(Y*)，I实＝I计'),mk('strong','I计＝'+supply),
+        mk('p','只把意外变动归零。计划增加的存货和其他投资仍可以为正。'));
+    } else {
+      out.append(mk('strong','U＝Y−E，I实＝I计＋U'),mk('strong','I实＝'+supply),
+        mk('p','用实际 Y 算当期 E。U＞0 表示积压，U＜0 表示动用库存，U＝0 才均衡。'));
+    }
+  }
+  pane.append(mk('b','选部门，再看是否均衡'),
+    switchRow('经济部门',['两部门','三部门','四部门'],2,i=>{sectors=i+2;refresh()}),
+    switchRow('均衡条件',['任意产出','产品市场均衡'],0,i=>{eq=i===1;refresh()}),out);
+  refresh();return pane;
+}
+function inventoryLab(){
+  const pane=mk('div','','balanceLab inventory');
+  const out=mk('div','','equations');
+  out.setAttribute('aria-live','polite');
+  const levels=[700,750,800];
+  function change(i){
+    const y=levels[i],c=100+0.8*y,e=c+50,u=y-e;
+    out.replaceChildren(mk('strong','消费＝'+c+'，计划支出＝'+e),
+      mk('strong','意外存货＝'+y+'−'+e+'＝'+u),
+      mk('strong','储蓄＝实际投资＝'+(y-c)+'，计划投资＝50'),
+      mk('p',u===0?'均衡时储蓄与计划投资相等。':
+        (u>0?'产出多于计划支出，库存意外增加。':'计划支出大于产出，库存意外减少。')+'储蓄与计划投资的差额恰好等于意外存货。'));
+  }
+  pane.append(mk('b','只改实际产出，观察储蓄和投资'),switchRow('实际产出',levels.map(y=>'Y＝'+y),2,change),out);
+  change(2);
+  return pane;
+}
+function rulePanel(chapter){
+  const info=scopeData[chapter], part=mk('div','','scopePanel');
+  part.append(mk('h3',info.title),keyLine(info.terms));
+  if(chapter===6 || chapter===3){
+    part.append(mk('p','按简化收入模型，忽略跨境要素收入和净转移，意外存货吸收计划支出与产出之差。','scopeIntro'));
+    if(chapter===3)part.append(keyLine([['Y','产出'],['Y*','均衡产出'],['Yd','可支配收入'],['C','消费'],['E','计划支出']]));
+    part.append(equilibriumLab());
+  }
+  for(const [tag,equation,note] of info.rows){
+    const row=mk('div','','scopeRow'),content=mk('div');
+    content.append(mk('strong',equation),mk('p',note));
+    row.append(ruleTag(tag),content);part.append(row);
+  }
+  return part;
+}
+function fillFormulaShelf(){
+  const shelf=$('scopeBook');
+  const group=mode===0?SHEETS[which()].ids:[cur];
+  const focus=mode===0 && group.includes(5) && cur===group[0] ? 5 : cur;
+  const title=mk('summary');
+  title.append(mk('b','公式适用范围'),mk('span',scopeData[focus+1].title));
+  shelf.replaceChildren(title);
+  const holder=mk('div');
+  const pick=i=>holder.replaceChildren(rulePanel(group[i]+1));
+  if(group.length>1) {
+    const titleShort=['核算','实际产出','储蓄与投资','消费','投资','均衡','充分就业','乘数','财政','货币','准备金','联立','四区','移线','挤出','总供求','通胀','失业','菲利普斯','增长'];
+    shelf.append(switchRow('查看本图不同专题的公式',group.map(k=>num(k)+' '+titleShort[k]),group.indexOf(focus),i=>{
+      pick(i);title.lastElementChild.textContent=scopeData[group[i]+1].title;
+    }));
+  }
+  pick(group.indexOf(focus));
+  shelf.append(holder);
+  shelf.open=mode===2 && cur===5;
+}
+function makeExample(step) {
+  const model=mk('div','','rule');model.id='example';
+  if(step.terms.length)model.append(keyLine(step.terms));
+  if(step.word) model.append(mk('p',step.word,'wordNote'));
+  const tagLine=mk('div','','scopeLead');tagLine.append(ruleTag(step.scope),mk('span',step.usage));
+  model.append(tagLine);
+  for (const line of step.model.split('|')) model.append(mk('p',line,'modelLine'));
+  const extra=mk('details','','scopeMore');
+  extra.append(mk('summary',step.guide===6?'切换部门与均衡条件':'看完整公式与适用条件'));
+  extra.addEventListener('toggle',()=>{
+    if(extra.open && extra.childElementCount===1)extra.append(rulePanel(step.guide));
+  });
+  model.append(extra);return model;
+}
+
 function directory(){
  const q=norm($('find').value);let total=0;
  const results=$('list');results.replaceChildren();
- const matches=k=>norm(num(k)+DB[k].title+DB[k].search).includes(q);
+ const matches=k=>norm(num(k)+DB[k].title+DB[k].search+JSON.stringify(scopeData[k+1])).includes(q);
  const matchID=k=>/^\d{1,2}$/.test(q)?k+1===+q:matches(k);
  if(mode===0){
   results.append(mk('h2','六张回忆图'));
@@ -3734,6 +5127,7 @@ function article(d){
  const ft=mk('footer');ft.append(mk('h3','※ '+n[0]),mk('p',n[1]));box.append(ft);
 }
 function applyCover(){
+ $('scopeBook').hidden = covered && mode===0;
  $('graph').classList.toggle('cover',covered&&mode===0);
  $('reveal').textContent=mode===0?(covered?'显示结论':'遮住结论'):'回到合图';
  $('reveal').setAttribute('aria-pressed',String(covered&&mode===0));
@@ -3804,6 +5198,7 @@ function draw(){
   }
   let z=mk('button','放大');z.id='zoom';z.setAttribute('aria-pressed','false');z.onclick=()=>{let large=$('graph').classList.toggle('magnify');z.textContent=large?'整图':'放大';z.setAttribute('aria-pressed',String(large));$('graph').scrollLeft=0};tips.append(z)
  }
+ fillFormulaShelf();
  tabs.forEach((t,k)=>t.setAttribute('aria-pressed',String(k===mode)));applyCover();directory();
  const current=$('list').querySelector('[aria-current=true]');if(current&&current.offsetParent){let b=current.getBoundingClientRect();if(b.bottom>innerHeight||b.top<0)$('side').scrollTop+=b.top-190}
  window.scrollTo(0,0);
@@ -3866,13 +5261,25 @@ const plan = [
             "总投资",
             190
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "I实",
+            "实际投资"
+          ]
+        ],
+        "scope": "核算恒等",
+        "usage": "实际总投资包括用于弥补折旧的部分。",
+        "exam": "净投资为 130，折旧为 60。求总投资。",
+        "word": "折旧是本期消耗的固定资本价值。净投资是扣除折旧后新增的资本。",
+        "guide": 1,
+        "blind": false
       },
       {
         "minutes": 4,
         "chapter": 1,
         "title": "算 GDP，只加四项",
-        "model": "GDP＝消费＋总投资＋政府购买＋净出口|净出口＝出口−进口。",
+        "model": "GDP＝C＋I实＋G＋(X−M)|题目已给净出口，直接代入 X−M。",
         "prompt": "消费 700，总投资 190，政府购买 220，净出口 20，政府转移支付 100。求 GDP。",
         "hint": "转移支付不属于政府购买。把另外四项相加。",
         "answer": [
@@ -3884,13 +5291,45 @@ const plan = [
             "GDP",
             1130
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "GDP",
+            "国内生产总值"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "I实",
+            "实际投资"
+          ],
+          [
+            "G",
+            "政府购买"
+          ],
+          [
+            "X",
+            "出口"
+          ],
+          [
+            "M",
+            "进口"
+          ]
+        ],
+        "scope": "核算恒等",
+        "usage": "GDP 用实际发生的投资。不要求产品市场均衡。",
+        "exam": "C＝700，I实＝190，G＝220，净出口为 20，政府转移支付为 100。求 GDP。",
+        "word": "净出口是出口减进口。政府转移支付只转移购买力，政府没有换回当期产品或服务。",
+        "guide": 1,
+        "blind": false
       },
       {
         "minutes": 4,
         "chapter": 1,
         "title": "扣折旧，再处理税和补贴",
-        "model": "国内生产净值 NDP＝GDP−折旧|国民收入 NI＝NDP＋国外净要素收入−企业间接税＋生产补贴",
+        "model": "NDP＝GDP−折旧　　NNP＝NDP＋F|NI＝NNP−企业间接税＋企业生产补贴",
         "prompt": "GDP 为 1130，折旧 60，间接税 80。国外净要素收入和生产补贴均为零。",
         "hint": "先减 60。再用刚得到的数减 80。",
         "answer": [
@@ -3907,7 +5346,39 @@ const plan = [
             "NI",
             990
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "GDP",
+            "国内生产总值"
+          ],
+          [
+            "NDP",
+            "国内生产净值"
+          ],
+          [
+            "GNP",
+            "国民生产总值"
+          ],
+          [
+            "NNP",
+            "国民生产净值"
+          ],
+          [
+            "NI",
+            "国民收入（要素收入）"
+          ],
+          [
+            "F",
+            "国外净要素收入"
+          ]
+        ],
+        "scope": "旧卷核算",
+        "usage": "先把国内口径换成国民口径。只有国外净要素收入为零，NDP 才等于 NNP。",
+        "exam": "GDP＝1130，折旧 60，企业间接税 80，国外净要素收入与生产补贴均为零。求 NDP、NI。",
+        "word": "国外净要素收入是从国外取得的要素收入减付给国外的要素收入。",
+        "guide": 1,
+        "blind": false
       },
       {
         "minutes": 4,
@@ -3930,7 +5401,27 @@ const plan = [
             "DPI",
             850
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "NI",
+            "国民收入（要素收入）"
+          ],
+          [
+            "PI",
+            "个人收入"
+          ],
+          [
+            "DPI",
+            "个人可支配收入"
+          ]
+        ],
+        "scope": "旧卷核算",
+        "usage": "公司留下的和交税的部分扣掉，居民实际收到的补助加上。",
+        "exam": "NI＝990，公司所得税 65，未分配利润 90，居民补助 100，个人所得税 85，社保缴费为零。求 PI、DPI。",
+        "word": "未分配利润是公司留存、没有分给股东的利润。",
+        "guide": 1,
+        "blind": false
       },
       {
         "minutes": 3,
@@ -3948,13 +5439,29 @@ const plan = [
             "NI",
             1115
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "NI",
+            "国民收入（要素收入）"
+          ],
+          [
+            "PI",
+            "个人收入"
+          ]
+        ],
+        "scope": "收入法",
+        "usage": "按居民口径加总要素收入。税前利润本身已经包含红利。",
+        "exam": "雇员报酬 500，租金 140，利息 25，公司税前利润 250，非公司企业主收入 200，红利 100。按本国居民口径求 NI。",
+        "word": "红利是公司分给股东的利润。",
+        "guide": 1,
+        "blind": false
       },
       {
         "minutes": 2,
         "chapter": 1,
         "title": "合上笔记，再算一次 GDP",
-        "model": "",
+        "model": "GDP＝消费＋实际总投资＋政府购买＋净出口|居民补助放到个人收入那一步。",
         "prompt": "消费 700，净投资 130，折旧 60，政府购买 220，净出口 20，居民补助 100。求 GDP。",
         "hint": "把净投资换成总投资。补助先不管。",
         "answer": [
@@ -3967,7 +5474,35 @@ const plan = [
             "GDP",
             1130
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "GDP",
+            "国内生产总值"
+          ],
+          [
+            "NDP",
+            "国内生产净值"
+          ],
+          [
+            "NI",
+            "国民收入（要素收入）"
+          ],
+          [
+            "PI",
+            "个人收入"
+          ],
+          [
+            "DPI",
+            "个人可支配收入"
+          ]
+        ],
+        "scope": "核算恒等",
+        "usage": "实际总投资＝净投资＋折旧。",
+        "exam": "消费 700，净投资 130，折旧 60，政府购买 220，净出口 20，居民补助 100。求 GDP。",
+        "word": "",
+        "guide": 1,
+        "blind": true
       }
     ]
   },
@@ -3980,7 +5515,7 @@ const plan = [
         "minutes": 4,
         "chapter": 6,
         "title": "把含 Y 的项移到一起",
-        "model": "两部门均衡时，收入 Y＝消费 C＋计划投资 I。|例如 Y＝40＋0.8Y＋20，移项后 0.2Y＝60，所以 Y＝300。",
+        "model": "通式　E＝C＋I计＋G＋NX，U＝Y−E。|两部门　G、NX 都为零。均衡时 Y＝C＋I计。|示范　Y＝40＋0.8Y＋20，移项得 0.2Y＝60，Y＝300。",
         "prompt": "消费 C＝100＋0.8Y，计划投资 I＝50。求均衡收入 Y。",
         "hint": "写 Y＝100＋0.8Y＋50。左边的 Y 相当于 1 个 Y。",
         "answer": [
@@ -3992,13 +5527,56 @@ const plan = [
             "均衡收入 Y",
             750
           ]
+        ],
+        "terms": [
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "Y*",
+            "均衡产出"
+          ],
+          [
+            "E",
+            "计划总支出"
+          ],
+          [
+            "U",
+            "意外存货变动"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "I计 / I",
+            "计划投资"
+          ],
+          [
+            "G",
+            "政府购买"
+          ],
+          [
+            "NX",
+            "净出口"
+          ]
+        ],
+        "scope": "仅产品均衡",
+        "usage": "平时 E 是计划支出。求均衡收入才让 U＝0，令 Y＝E。",
+        "exam": "两部门经济中，C＝100＋0.8Y，I＝50。求均衡收入。",
+        "word": "两部门只有家庭和企业。I 在本题表示计划投资。",
+        "guide": 6,
+        "blind": false,
+        "examFields": [
+          "Y*"
         ]
       },
       {
         "minutes": 3,
         "chapter": 4,
         "title": "把收入代回去，剩下的是储蓄",
-        "model": "两部门中，储蓄 S＝收入 Y−消费 C。",
+        "model": "任意产出　Yd＝Y−T＋TR，S＝Yd−C。|两部门　T＝TR＝0，所以 S＝Y−C＝I实。|两部门且均衡　才有 S＝I计。",
         "prompt": "已知均衡收入为 750，消费 C＝100＋0.8Y。求消费和储蓄。",
         "hint": "先把式子中的 Y 改写成 750，再用 750 减消费。",
         "answer": [
@@ -4014,13 +5592,57 @@ const plan = [
             "储蓄 S",
             50
           ]
+        ],
+        "terms": [
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "Yd",
+            "可支配收入"
+          ],
+          [
+            "T",
+            "税收总额"
+          ],
+          [
+            "TR",
+            "政府转移支付"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "S",
+            "私人储蓄"
+          ],
+          [
+            "I计 / I",
+            "计划投资"
+          ],
+          [
+            "I实",
+            "实际投资"
+          ]
+        ],
+        "scope": "任意产出",
+        "usage": "储蓄的定义随时能用。换成计划投资需要再判断是否均衡。",
+        "exam": "两部门经济中，Y＝750，C＝100＋0.8Y。求 C、S。",
+        "word": "I 在这类收入决定题中指计划投资。私人储蓄是可支配收入中未消费的部分。",
+        "guide": 6,
+        "blind": false,
+        "examFields": [
+          "C",
+          "S"
         ]
       },
       {
         "minutes": 4,
         "chapter": 6,
         "title": "问意外存货，代实际产出",
-        "model": "意外存货＝实际产出−当期计划支出|两部门计划支出＝消费＋计划投资。",
+        "model": "E＝C＋I计＋G＋NX。本题没有政府和外贸。|U＝Y−E，I实＝I计＋U。|仅均衡时　U＝0，此时 Y＝Y*。",
         "prompt": "C＝100＋0.8Y，计划投资 50。均衡收入 750，但本期实际产出是 800。求意外存货变动量。",
         "hint": "算消费时用实际的 800。不要直接拿 800 减 750。",
         "answer": [
@@ -4032,13 +5654,60 @@ const plan = [
             "意外存货",
             10
           ]
+        ],
+        "terms": [
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "Y*",
+            "均衡产出"
+          ],
+          [
+            "E",
+            "计划总支出"
+          ],
+          [
+            "U",
+            "意外存货变动"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "I计 / I",
+            "计划投资"
+          ],
+          [
+            "I实",
+            "实际投资"
+          ],
+          [
+            "G",
+            "政府购买"
+          ],
+          [
+            "NX",
+            "净出口"
+          ]
+        ],
+        "scope": "任意产出",
+        "usage": "算意外存货要代入当期实际产出。不能预先让 U 等于零。",
+        "exam": "两部门经济中，C＝100＋0.8Y，I＝50，均衡产出 750，当期实际产出 800。求意外存货变动额。",
+        "word": "意外存货是库存增减中超出原计划的部分。I 在题干中指计划投资。",
+        "guide": 6,
+        "blind": false,
+        "examFields": [
+          "U"
         ]
       },
       {
         "minutes": 4,
         "chapter": 6,
         "title": "换个数字，自己列式",
-        "model": "",
+        "model": "任意产出　E＝C＋I，S＝Y−C。|求均衡　令 Y＝E，解出 Y*，再代回。",
         "prompt": "两部门经济中 C＝80＋0.8Y，计划投资 I＝20。先在纸上列式，再填均衡收入和储蓄。",
         "hint": "先写 Y＝C＋I。两部门均衡时 S＝I。",
         "answer": [
@@ -4054,6 +5723,42 @@ const plan = [
             "储蓄 S",
             20
           ]
+        ],
+        "terms": [
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "Y*",
+            "均衡产出"
+          ],
+          [
+            "E",
+            "计划总支出"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "I",
+            "计划投资"
+          ],
+          [
+            "S",
+            "私人储蓄"
+          ]
+        ],
+        "scope": "两部门且均衡",
+        "usage": "两部门用 S＝Y−C 算储蓄。仅在均衡时可直接用 S＝I。",
+        "exam": "两部门经济中，C＝80＋0.8Y，I＝20。求均衡收入和储蓄。",
+        "word": "",
+        "guide": 6,
+        "blind": true,
+        "examFields": [
+          "Y*",
+          "S"
         ]
       }
     ]
@@ -4073,7 +5778,7 @@ const plan = [
         "minutes": 2,
         "chapter": 1,
         "title": "隔一会儿，再认一次补贴",
-        "model": "",
+        "model": "给企业的生产补贴在 NNP 转 NI 时加。|给居民的转移支付在 NI 转 PI 时加。",
         "prompt": "政府向居民发放失业救济。按旧卷核算口径，这笔钱在哪一步加？",
         "hint": "先看钱给了谁，再看政府有没有买到产品。",
         "answer": [
@@ -4085,13 +5790,37 @@ const plan = [
           "作为企业生产补贴加进 NI",
           "作为转移支付加进 PI"
         ],
-        "correct": 2
+        "correct": 2,
+        "terms": [
+          [
+            "GDP",
+            "国内生产总值"
+          ],
+          [
+            "NI",
+            "国民收入（要素收入）"
+          ],
+          [
+            "NNP",
+            "国民生产净值"
+          ],
+          [
+            "PI",
+            "个人收入"
+          ]
+        ],
+        "scope": "看收款方",
+        "usage": "先分清政府购买、给企业的生产补贴和给个人的转移支付。",
+        "exam": "政府向居民发放失业救济，在核算的哪一步加？",
+        "word": "",
+        "guide": 1,
+        "blind": true
       },
       {
         "minutes": 5,
         "chapter": 8,
         "title": "投资变化，收入跟着变多少",
-        "model": "简单两部门下，投资乘数＝1÷(1−b)。b 是边际消费倾向。|收入增量＝投资增量×投资乘数。",
+        "model": "投资乘数＝1÷[1−b(1−t)＋q]。|本题无税收、无进口，t＝q＝0，乘数＝1÷(1−b)。|均衡收入增量＝投资乘数×ΔI计。",
         "prompt": "C＝100＋0.8Y，投资从 300 亿元增加到 600 亿元。求投资乘数和收入增加额。",
         "hint": "b 是 Y 前面的 0.8。投资增量用新数减旧数。",
         "answer": [
@@ -4108,13 +5837,53 @@ const plan = [
             "收入增加额（亿元）",
             1500
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "S",
+            "私人储蓄"
+          ],
+          [
+            "b",
+            "边际消费倾向"
+          ],
+          [
+            "Δ",
+            "变化量（新值减旧值）"
+          ],
+          [
+            "I计",
+            "计划投资"
+          ],
+          [
+            "t",
+            "比例税率"
+          ],
+          [
+            "q",
+            "边际进口倾向"
+          ]
+        ],
+        "scope": "比较两次均衡",
+        "usage": "价格和利率固定，线性消费，只有计划投资变化。",
+        "exam": "两部门中 C＝100＋0.8Y，投资由 300 亿元增至 600 亿元。求投资乘数与收入增加额。",
+        "word": "乘数表示自发支出多一单位，均衡收入改变几单位。",
+        "guide": 8,
+        "blind": false
       },
       {
         "minutes": 5,
         "chapter": 11,
         "title": "看到准备率，两个比率先相加",
-        "model": "不考虑现金漏损、准备率固定时，货币乘数＝1÷(法定准备率＋超额准备率)。|货币增量＝新增基础货币×货币乘数。",
+        "model": "μ＝(1＋c)÷(rd＋re＋c)。比率不变时 ΔM＝μ×ΔB。|无现金漏损　c＝0，μ＝1÷(rd＋re)。",
         "prompt": "法定准备率 15%，超额准备率 5%，无现金漏损，基础货币增加 2000 亿元。",
         "hint": "15%＋5%＝20%＝0.20。用 1 除以 0.20。",
         "answer": [
@@ -4130,13 +5899,49 @@ const plan = [
             "货币增量（亿元）",
             10000
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "μ",
+            "货币乘数"
+          ],
+          [
+            "c",
+            "现金与存款之比"
+          ],
+          [
+            "rd",
+            "法定准备率"
+          ],
+          [
+            "re",
+            "超额准备率"
+          ],
+          [
+            "Δ",
+            "变化量（新值减旧值）"
+          ],
+          [
+            "M",
+            "名义货币量"
+          ],
+          [
+            "B",
+            "基础货币"
+          ]
+        ],
+        "scope": "比率固定",
+        "usage": "先看公众是否持有现金，再看银行有无超额准备。",
+        "exam": "法定准备率为 15%，超额准备率为 5%，无现金漏损，基础货币增加 2000 亿元。求货币乘数和货币供给增量。",
+        "word": "基础货币是公众现金和银行准备金之和。现金漏损指公众把部分钱留作现金。",
+        "guide": 11,
+        "blind": false
       },
       {
         "minutes": 3,
         "chapter": 8,
         "title": "不看公式，分清两个乘数",
-        "model": "",
+        "model": "简单两部门　投资乘数＝1÷(1−b)。|无现金漏损　货币乘数＝1÷(rd＋re)。",
         "prompt": "两部门边际消费倾向为 0.8。银行法定准备率为 20%，超额准备率为 5%，无现金漏损。分别求两个乘数。",
         "hint": "投资用 1 减去消费倾向。银行用两个准备率相加。",
         "answer": [
@@ -4152,7 +5957,27 @@ const plan = [
             "货币乘数",
             4
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "b",
+            "边际消费倾向"
+          ],
+          [
+            "rd",
+            "法定准备率"
+          ],
+          [
+            "re",
+            "超额准备率"
+          ]
+        ],
+        "scope": "两个模型",
+        "usage": "投资乘数用于简单两部门均衡。货币乘数按无现金漏损、准备率不变计算。",
+        "exam": "两部门边际消费倾向为 0.8，银行法定准备率为 20%，超额准备率为 5%，无现金漏损。分别求投资乘数和货币乘数。",
+        "word": "",
+        "guide": 8,
+        "blind": true
       }
     ]
   },
@@ -4165,7 +5990,7 @@ const plan = [
         "minutes": 4,
         "chapter": 12,
         "title": "先把税扣掉，代进消费",
-        "model": "Y 是收入，r 是利率。可支配收入 Yd＝Y−税＋转移支付。|定额税 50、转移支付为零时，Yd＝Y−50。",
+        "model": "Yd＝Y−T＋TR。税额可能含固定税额和比例税。|本题没有转移支付，所以 Yd＝Y−50。",
         "prompt": "消费函数 C＝100＋0.8Yd，定额税为 50，无转移支付。展开后 C＝多少＋0.8Y？",
         "hint": "0.8 要乘括号中的每一项，包括 50。",
         "answer": [
@@ -4177,13 +6002,45 @@ const plan = [
             "常数项",
             60
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "Yd",
+            "可支配收入"
+          ],
+          [
+            "T",
+            "税收总额"
+          ],
+          [
+            "TR",
+            "政府转移支付"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "r",
+            "利率"
+          ]
+        ],
+        "scope": "任意产出",
+        "usage": "算可支配收入、消费都不必先令产品市场均衡。",
+        "exam": "C＝100＋0.8Yd，定额税 50，转移支付为零。展开后 C＝□＋0.8Y，求常数项。",
+        "word": "定额税是固定金额。比例税等于税率乘收入。",
+        "guide": 12,
+        "blind": false
       },
       {
         "minutes": 5,
         "chapter": 12,
         "title": "列 IS，先加所有常数",
-        "model": "封闭三部门的产品市场均衡式是 Y＝C＋I＋G。|把所有纯数字相加。含 Y 的项移到左边。",
+        "model": "IS　Y＝C＋I计＋G＋NX。|封闭经济 NX＝0，化为 Y＝C＋I＋G。|把不含 Y、r 的数相加，含 Y 的项移到左边。",
         "prompt": "消费 C＝60＋0.8Y，投资 I＝150−6r，政府购买 G＝40。代入并移项，得到 0.2Y＝□−6r。填入方框中的数。",
         "hint": "加 60、150 和 40。把右边的 0.8Y 移到左边。",
         "answer": [
@@ -4195,13 +6052,52 @@ const plan = [
             "常数项",
             250
           ]
+        ],
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "I计 / I",
+            "计划投资"
+          ],
+          [
+            "G",
+            "政府购买"
+          ],
+          [
+            "NX",
+            "净出口"
+          ],
+          [
+            "r",
+            "利率"
+          ]
+        ],
+        "scope": "仅产品均衡",
+        "usage": "本题是封闭三部门，没有净出口。题干中的 I 表示计划投资。",
+        "exam": "封闭三部门中，C＝60＋0.8Y，I＝150−6r，G＝40。将 IS 化成 0.2Y＝□−6r，求常数项。",
+        "word": "",
+        "guide": 12,
+        "blind": false,
+        "examFields": [
+          "常数项"
         ]
       },
       {
         "minutes": 4,
         "chapter": 12,
         "title": "列 LM，名义货币量先除物价",
-        "model": "货币市场均衡时，实际货币需求 L＝名义货币供给 M÷物价 P。",
+        "model": "任意点　实际货币供给＝M÷P。|在 LM 上　L＝M÷P。已给实际量直接用。",
         "prompt": "L＝0.2Y−4r，M＝150，P＝1.2。写出 0.2Y−4r＝□，右边是多少？",
         "hint": "给了名义量，算 150÷1.2。",
         "answer": [
@@ -4213,6 +6109,41 @@ const plan = [
             "实际货币量",
             125
           ]
+        ],
+        "terms": [
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ],
+          [
+            "L",
+            "实际货币需求"
+          ],
+          [
+            "M",
+            "名义货币量"
+          ],
+          [
+            "P",
+            "物价水平"
+          ],
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "r",
+            "利率"
+          ]
+        ],
+        "scope": "仅货币均衡",
+        "usage": "M 在这里是货币量。只有货币市场均衡时，需求才等于供给。",
+        "exam": "L＝0.2Y−4r，M＝150，P＝1.2。在 LM 上，0.2Y−4r＝□，求右边的数值。",
+        "word": "",
+        "guide": 12,
+        "blind": false,
+        "examFields": [
+          "M÷P"
         ]
       },
       {
@@ -4231,6 +6162,33 @@ const plan = [
             "利率 r",
             12.5
           ]
+        ],
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ],
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "r",
+            "利率"
+          ]
+        ],
+        "scope": "两市场同时均衡",
+        "usage": "只有要求同一个均衡点，才把两条曲线的收入和利率都取成同一组值。",
+        "exam": "IS 为 0.2Y＝250−6r，LM 为 0.2Y＝125＋4r。求交点的 r。",
+        "word": "",
+        "guide": 12,
+        "blind": false,
+        "examFields": [
+          "r"
         ]
       },
       {
@@ -4249,13 +6207,40 @@ const plan = [
             "均衡收入 Y",
             875
           ]
+        ],
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ],
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "r",
+            "利率"
+          ]
+        ],
+        "scope": "两市场同时均衡",
+        "usage": "把交点的利率代进任一条曲线，另一条用来验算。",
+        "exam": "LM 为 0.2Y＝125＋4r，交点处 r＝12.5。求 Y。",
+        "word": "",
+        "guide": 12,
+        "blind": false,
+        "examFields": [
+          "Y"
         ]
       },
       {
         "minutes": 4,
         "chapter": 12,
         "title": "从原题重新写第一行",
-        "model": "",
+        "model": "封闭三部门　Y＝C＋I＋G。|货币市场　L＝M÷P。注意在消费函数中扣税。",
         "prompt": "三部门经济，C＝100＋0.8Yd，I＝150−6r，政府购买 40，定额税 50。L＝0.2Y−4r，名义货币量 150，物价 1.2。先在纸上写出 IS 和 LM，再选正确的一组。",
         "hint": "检查消费有没有扣税，名义货币量有没有除以物价。",
         "answer": [
@@ -4268,7 +6253,59 @@ const plan = [
           "Y＝100＋0.8(Y−50)＋150−6r＋40，L＝125",
           "Y＝100＋0.8(Y−50)＋150−6r＋40，L＝150"
         ],
-        "correct": 1
+        "correct": 1,
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ],
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "Yd",
+            "可支配收入"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "I",
+            "计划投资"
+          ],
+          [
+            "G",
+            "政府购买"
+          ],
+          [
+            "L",
+            "实际货币需求"
+          ],
+          [
+            "M",
+            "名义货币量"
+          ],
+          [
+            "P",
+            "物价水平"
+          ],
+          [
+            "r",
+            "利率"
+          ]
+        ],
+        "scope": "两市场同时均衡",
+        "usage": "产品和货币必须分别满足均衡条件。",
+        "exam": "三部门中，C＝100＋0.8Yd，I＝150−6r，G＝40，定额税 50，转移支付为零。L＝0.2Y−4r，M＝150，P＝1.2。选出正确的一组方程。",
+        "word": "",
+        "guide": 12,
+        "blind": true
       }
     ]
   },
@@ -4300,13 +6337,29 @@ const plan = [
           "利率下降，私人投资增加",
           "利率不变，私人投资必然清零"
         ],
-        "correct": 0
+        "correct": 0,
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ]
+        ],
+        "scope": "常规斜率",
+        "usage": "物价和名义货币供给固定，投资随利率上升而减少。",
+        "exam": "常规 IS–LM 模型中，政府增购，实际货币供给不变。哪条链是挤出效应？",
+        "word": "交易性货币需求是为了日常买卖而持有货币的需要。挤出是政府扩张使私人支出减少的现象。",
+        "guide": 15,
+        "blind": false
       },
       {
         "minutes": 3,
         "chapter": 10,
         "title": "央行买债，货币流向哪里？",
-        "model": "",
+        "model": "央行买入债券，向市场支付货币。|货币供给增加，LM 右移，利率下降，投资和收入通常上升。",
         "prompt": "央行买入债券，向市场投放货币。在常规 IS–LM 图中，哪种结果正确？",
         "hint": "央行改变的是货币供给，所以看 LM。",
         "answer": [
@@ -4318,13 +6371,29 @@ const plan = [
           "LM 左移，利率升、收入降",
           "LM 右移，利率降、收入升"
         ],
-        "correct": 2
+        "correct": 2,
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ]
+        ],
+        "scope": "常规斜率",
+        "usage": "假设物价给定，投资会对利率变化作出反应。",
+        "exam": "在常规 IS–LM 模型中，央行买入债券。哪种结果正确？",
+        "word": "央行是中央银行。流动性陷阱指利率很低时，增发货币也很难再压低利率。",
+        "guide": 10,
+        "blind": true
       },
       {
         "minutes": 3,
         "chapter": 18,
         "title": "两个市场都均衡，就一定充分就业吗？",
-        "model": "",
+        "model": "交点处的收入可能低于充分就业收入。|即使达到充分就业，仍会有自然失业。",
         "prompt": "判断这句话。只要 IS 和 LM 相交，经济就不存在失业。",
         "hint": "交点只保证两个市场均衡。想想总需求可能够不够。",
         "answer": [
@@ -4335,7 +6404,23 @@ const plan = [
           "对",
           "错"
         ],
-        "correct": 1
+        "correct": 1,
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ]
+        ],
+        "scope": "均衡与就业",
+        "usage": "两市场均衡只说明供求匹配，产能仍可能闲置。",
+        "exam": "判断。只要 IS 和 LM 相交，经济就不存在失业。",
+        "word": "充分就业意味着周期性失业消除。摩擦性失业来自求职匹配需要时间，结构性失业来自技能或地区不匹配。",
+        "guide": 18,
+        "blind": true
       },
       {
         "minutes": 3,
@@ -4352,13 +6437,20 @@ const plan = [
           "所得税减少，失业救济增加",
           "所得税增加，失业救济减少"
         ],
-        "correct": 0
+        "correct": 0,
+        "terms": [],
+        "scope": "制度条件",
+        "usage": "不需要政府临时作出新决定就能自动发挥作用。",
+        "exam": "经济衰退时，哪种变化可以作为自动稳定器，缓冲居民消费下降？",
+        "word": "可支配收入是家庭可以用于消费和储蓄的收入。",
+        "guide": 9,
+        "blind": false
       },
       {
         "minutes": 3,
         "chapter": 16,
         "title": "区分成本推动和需求拉动",
-        "model": "",
+        "model": "先判断是买的人变多，还是生产变贵。|个别商品价格变化只用来辨认机制。",
         "prompt": "房东因水电、人工成本上升而涨租金。商店因顾客排队抢购而涨价。两者依次反映什么机制？",
         "hint": "先找涨价的起因。是生产贵了，还是买的人多了？",
         "answer": [
@@ -4370,13 +6462,20 @@ const plan = [
           "先成本推动，后需求拉动",
           "先需求拉动，后成本推动"
         ],
-        "correct": 1
+        "correct": 1,
+        "terms": [],
+        "scope": "短期判断",
+        "usage": "通常按需求向右下、短期供给向右上的情形判断。",
+        "exam": "房东因水电、人工成本上升而涨租金。商店因顾客排队抢购而涨价。两者依次反映什么机制？",
+        "word": "需求拉动指总需求增加推动物价上涨。成本推动指生产成本上升使短期总供给减少。",
+        "guide": 16,
+        "blind": true
       },
       {
         "minutes": 2,
         "chapter": 18,
         "title": "失业率除以谁？",
-        "model": "劳动力＝就业人数＋失业人数。",
+        "model": "u＝失业人数÷(就业人数＋失业人数)×100%。",
         "prompt": "某地有 90 人就业、10 人失业，另有 20 人没有工作也不找工作。失业率是多少？只填百分号前的数字。",
         "hint": "没有工作也不找工作的 20 人不计入劳动力。",
         "answer": [
@@ -4388,13 +6487,28 @@ const plan = [
             "失业率（%）",
             10
           ]
+        ],
+        "terms": [
+          [
+            "u",
+            "失业率"
+          ]
+        ],
+        "scope": "统计定义",
+        "usage": "劳动力人数不为零。分母只含就业和失业的人。",
+        "exam": "某地有 90 人就业、10 人失业，另有 20 人没有工作也不找工作。求失业率，只填百分号前的数字。",
+        "word": "劳动力包括就业者和失业者。无工作、可上岗、正在求职，三项都满足才计作失业者。",
+        "guide": 18,
+        "blind": false,
+        "examFields": [
+          "百分数"
         ]
       },
       {
         "minutes": 2,
         "chapter": 4,
         "title": "名词解释，先说一句完整的话",
-        "model": "",
+        "model": "MPC＝ΔC÷ΔYd。|把新增消费除以新增可支配收入。",
         "prompt": "收入每增加 100 元，其中 80 元用于消费。若这里的收入是可支配收入，边际消费倾向是多少？填小数。",
         "hint": "用消费增加额除以可支配收入增加额。",
         "answer": [
@@ -4406,6 +6520,37 @@ const plan = [
             "边际消费倾向",
             0.8
           ]
+        ],
+        "terms": [
+          [
+            "GDP",
+            "国内生产总值"
+          ],
+          [
+            "MPC",
+            "边际消费倾向"
+          ],
+          [
+            "Δ",
+            "变化量（新值减旧值）"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "Yd",
+            "可支配收入"
+          ]
+        ],
+        "scope": "增量定义",
+        "usage": "分母是可支配收入的变化量，且不能为零。",
+        "exam": "可支配收入增加 100 元，其中新增消费 80 元。求 MPC，填小数。",
+        "word": "边际是多一单位收入时的变化。平均是原有总量之比。",
+        "guide": 4,
+        "blind": true,
+        "examFields": [
+          "MPC"
         ]
       }
     ]
@@ -4419,7 +6564,7 @@ const plan = [
         "minutes": 4,
         "chapter": 1,
         "title": "复练 1　重走核算过程",
-        "model": "",
+        "model": "GDP＝消费＋实际总投资＋政府购买＋净出口。|NI＝GDP−折旧＋国外净要素收入−间接税＋生产补贴。",
         "prompt": "消费 500，净投资 80，折旧 20，政府购买 100，净出口 30，间接税 50。无其他调整项。求 GDP 和 NI。",
         "hint": "净投资加折旧才是总投资。算完 GDP 后，先扣折旧，再扣间接税。",
         "answer": [
@@ -4436,13 +6581,37 @@ const plan = [
             "NI",
             660
           ]
+        ],
+        "terms": [
+          [
+            "GDP",
+            "国内生产总值"
+          ],
+          [
+            "NDP",
+            "国内生产净值"
+          ],
+          [
+            "NI",
+            "国民收入（要素收入）"
+          ]
+        ],
+        "scope": "核算恒等",
+        "usage": "总投资包括折旧。只有题设忽略国外净要素收入，国内与国民口径才相同。",
+        "exam": "消费 500，净投资 80，折旧 20，政府购买 100，净出口 30，间接税 50。无其他调整项。求 GDP 和 NI。",
+        "word": "",
+        "guide": 1,
+        "blind": true,
+        "examFields": [
+          "GDP",
+          "NI"
         ]
       },
       {
         "minutes": 2,
         "chapter": 6,
         "title": "复练 2　移项求均衡",
-        "model": "",
+        "model": "任意产出　E＝C＋I，U＝Y−E。|产品均衡　U＝0，所以 Y＝C＋I。",
         "prompt": "两部门中，C＝100＋0.8Y，计划投资 50。求均衡收入。",
         "hint": "写出 Y＝C＋I。把 0.8Y 移到左边。",
         "answer": [
@@ -4453,13 +6622,44 @@ const plan = [
             "均衡收入",
             750
           ]
+        ],
+        "terms": [
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "I",
+            "计划投资"
+          ],
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "E",
+            "计划总支出"
+          ],
+          [
+            "U",
+            "意外存货变动"
+          ]
+        ],
+        "scope": "两部门且均衡",
+        "usage": "求均衡时令意外存货为零。",
+        "exam": "两部门经济，C＝100＋0.8Y，I＝50。求均衡收入。",
+        "word": "",
+        "guide": 6,
+        "blind": true,
+        "examFields": [
+          "Y"
         ]
       },
       {
         "minutes": 3,
         "chapter": 11,
         "title": "复练 3　两个分母别弄反",
-        "model": "",
+        "model": "投资乘数＝1÷(1−b)。|无现金漏损时，货币乘数＝1÷(rd＋re)。",
         "prompt": "简单两部门中，边际消费倾向为 0.75。银行法定准备率 15%，超额准备率 5%，无现金漏损。",
         "hint": "一个分母用减法，另一个用加法。",
         "answer": [
@@ -4475,13 +6675,33 @@ const plan = [
             "货币乘数",
             5
           ]
-        ]
+        ],
+        "terms": [
+          [
+            "b",
+            "边际消费倾向"
+          ],
+          [
+            "rd",
+            "法定准备率"
+          ],
+          [
+            "re",
+            "超额准备率"
+          ]
+        ],
+        "scope": "两个模型",
+        "usage": "投资乘数按简单两部门计算，货币乘数按没有现金漏损计算。",
+        "exam": "两部门边际消费倾向为 0.75，法定准备率 15%，超额准备率 5%，无现金漏损。分别求投资乘数和货币乘数。",
+        "word": "",
+        "guide": 11,
+        "blind": true
       },
       {
         "minutes": 4,
         "chapter": 12,
         "title": "复练 4　独立写两条式子",
-        "model": "",
+        "model": "IS　Y＝C＋I＋G。|LM　L＝M÷P。两式联立。",
         "prompt": "C＝100＋0.8Yd，I＝120−4r，政府购买 40，定额税 50。L＝0.2Y−4r，名义货币量 150，物价 1.5。求 r 和 Y。",
         "hint": "先写 Y＝100＋0.8(Y−50)＋120−4r＋40。再写 0.2Y−4r＝150÷1.5。",
         "answer": [
@@ -4498,13 +6718,69 @@ const plan = [
             "收入 Y",
             800
           ]
+        ],
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ],
+          [
+            "C",
+            "消费"
+          ],
+          [
+            "Y",
+            "产出（收入）"
+          ],
+          [
+            "Yd",
+            "可支配收入"
+          ],
+          [
+            "I",
+            "计划投资"
+          ],
+          [
+            "G",
+            "政府购买"
+          ],
+          [
+            "r",
+            "利率"
+          ],
+          [
+            "L",
+            "实际货币需求"
+          ],
+          [
+            "M",
+            "名义货币量"
+          ],
+          [
+            "P",
+            "物价水平"
+          ]
+        ],
+        "scope": "两市场同时均衡",
+        "usage": "没有外贸，转移支付为零，先扣税再代入消费函数。",
+        "exam": "封闭三部门中 C＝100＋0.8Yd，I＝120−4r，G＝40，定额税 50，转移支付为零。L＝0.2Y−4r，M＝150，P＝1.5。求 r 和 Y。",
+        "word": "",
+        "guide": 12,
+        "blind": true,
+        "examFields": [
+          "r",
+          "Y"
         ]
       },
       {
         "minutes": 2,
         "chapter": 15,
         "title": "复练 5　用一句话说清因果",
-        "model": "",
+        "model": "增购推动 IS 右移，收入与利率通常同升。|利率上升使私人投资减少，形成挤出效应。",
         "prompt": "实际货币供给固定，曲线斜率常规。先说出增购到投资的完整过程，再判断。政府增购后，收入和利率通常怎样变化？",
         "hint": "增购使 IS 右移。比较它与央行买债的不同。",
         "answer": [
@@ -4516,7 +6792,23 @@ const plan = [
           "收入下降、利率上升",
           "收入上升、利率上升"
         ],
-        "correct": 2
+        "correct": 2,
+        "terms": [
+          [
+            "IS",
+            "产品市场均衡曲线"
+          ],
+          [
+            "LM",
+            "货币市场均衡曲线"
+          ]
+        ],
+        "scope": "常规斜率",
+        "usage": "只改政府购买，实际货币供给固定。",
+        "exam": "常规 IS–LM 模型下，实际货币供给固定。政府增购后，收入和利率通常怎样变化？",
+        "word": "",
+        "guide": 15,
+        "blind": true
       }
     ]
   }
@@ -4584,13 +6876,14 @@ function noticeFor(s) {
   let notice;
   if (s.status === 'idle') notice = preview
     ? '当前是预览。点开始计时，从核算练起。'
-    : '每次只做一步。看示范，遮住后填空。到点自动换段。';
+    : $('example')?.hidden ? '先独立作答。想不起时再点「显示示范」。' : '每次只做一步。遮住示范后，符号释义也会收起。';
   else if (s.status === 'done') notice = '2 小时到。收好证件和文具，准备进场。';
   else if (preview) notice = '正在浏览其他段，' + stageLabel(s.stage) + (s.status === 'paused' ? '计时已暂停。' : '仍在计时。');
   else if (s.status === 'paused') notice = '计时已暂停。点继续计时，从这里接着练。';
   else if (!plan[s.stage].steps.length) notice = '休息也算在两小时内。到点自动进入下一段。';
   else if (s.within <= 60000) notice = s.stage === lastStage ? '最后 1 分钟。再想一遍最易忘的公式。'
     : '本段最后 1 分钟。接下来是' + stageLabel(s.stage+1) + '。';
+  else if ($('example')?.hidden) notice = '先独立作答。想不起时再点「显示示范」。';
   else notice = plan[s.stage].cue;
   updateText('notice',notice);
   $('currentStage').hidden = !preview || s.status === 'done';
@@ -4790,7 +7083,8 @@ function updateTools() {
   };
   chapter.hidden=!s;
   if (s) {
-    chapter.textContent='查详解 · '+DB[s.chapter-1].title+' ↗';
+    const hidden=practice.records[keyOf(displayed,practice.positions[displayed])]?.covered ?? s.blind;
+    chapter.textContent=hidden?'查看相关讲解 ↗':'查详解 · '+DB[s.chapter-1].title+' ↗';
     chapter.onclick=() => go(s.chapter-1,2,true);
   }
   $('timerReset').disabled = previousStatus==='idle' && !Object.keys(practice.records).length;
@@ -4805,9 +7099,10 @@ function stepMenu() {
     const record=practice.records[keyOf(p,n)];
     const flag=record?.retry?'retry':record?.pass?'pass':'';
     const button=taskButton(String(n+1),()=>jumpStep(p,n),flag);
-    button.title=step.title;
+    const blind=record?.covered ?? step.blind;
+    button.title=blind?'独立作答':step.title;
     button.setAttribute('aria-current',String(n===at));
-    button.setAttribute('aria-label','第 '+(n+1)+' 步，'+step.title+(flag==='retry'?'，待重练':flag==='pass'?'，已掌握':''));
+    button.setAttribute('aria-label','第 '+(n+1)+' 步，'+button.title+(flag==='retry'?'，待重练':flag==='pass'?'，已掌握':''));
     list.append(button);
   });
   menu.append(list,mk('span','建议 '+group.steps[at].minutes+' 分钟'));
@@ -4825,33 +7120,33 @@ function renderExercise() {
   }
   const key=keyOf(p,n);
   const rec=practice.records[key] || {};
+  if (rec.covered===undefined) rec.covered=step.blind;
   const save=()=>{
     practice.records[key]=rec;
     storePractice(); stepMenu(); updateTools();
   };
   const title=mk('h2',step.title);
   const head=mk('div','','drillHead');
-  head.append(title); box.append(head);
-  let model;
-  if (step.model) {
-    model=mk('div','','rule'); model.id='example';
-    for (const line of step.model.split('|')) model.append(mk('p',line));
-    const update=()=>{
-      model.hidden=!!rec.covered;
-      toggle.textContent=model.hidden?'显示示范':'遮住示范';
-      toggle.setAttribute('aria-expanded',String(!model.hidden));
-    };
-    const toggle=taskButton('',()=>{rec.covered=!rec.covered;update();save()},'hideRule');
-    toggle.setAttribute('aria-controls','example');update();
-    head.append(toggle); box.append(model);
-  }
-  box.append(mk('p',step.prompt,'stem'));
+  const model=makeExample(step);
+  const prompt=mk('p','','stem'), fieldLabels=[];
+  const toggle=taskButton('',()=>{
+    rec.covered=!rec.covered;
+    if(rec.covered){
+      rec.hint=false;rec.answer=false;
+      model.querySelector('details').open=false;
+    } else if (step.blind || rec.retry) assist();
+    paint();save();noticeFor(snapshot());
+  },'hideRule');
+  toggle.setAttribute('aria-controls','example');
+  head.append(title,toggle);
+  box.append(head,model,prompt);
   const form=mk('form','','checkRow'), result=mk('div','','result');
   result.setAttribute('role','status');
   const inputs=[], choices=[];
   const note=mk('p',step.hint,'oneHint');
   const work=mk('div','','answerSteps');
   for (const line of step.answer) work.append(mk('p',line));
+  if(p===1 && n===2) work.append(inventoryLab());
   function assist() {
     if (!rec.pass) { rec.retry=true; rec.help=true; }
   }
@@ -4859,6 +7154,17 @@ function renderExercise() {
   const reveal=taskButton('',()=>{rec.answer=!rec.answer;if(rec.answer)assist();paint();save()});
   const repeat=taskButton('遮住重做',()=>jumpStep(p,n,true));
   function paint() {
+    model.hidden=!!rec.covered;
+    const blind=model.hidden;
+    toggle.textContent=blind?'显示示范':'遮住示范';
+    toggle.setAttribute('aria-expanded',String(!blind));
+    title.textContent=blind?'独立作答 · 第 '+(n+1)+' 步':step.title;
+    prompt.textContent=blind?step.exam:step.prompt;
+    fieldLabels.forEach((el,i)=>{
+      const text=blind && step.examFields?step.examFields[i]:step.fields[i][0];
+      el.textContent=text;
+      inputs[i].setAttribute('aria-label',text);
+    });
     note.hidden=!rec.hint;work.hidden=!rec.answer;
     clue.textContent=rec.hint?'收起提示':'一句提示';
     reveal.textContent=rec.answer?'收起步骤':'看步骤';
@@ -4902,7 +7208,8 @@ function renderExercise() {
   } else {
     if (!Array.isArray(rec.values)) rec.values=[];
     step.fields.forEach(([name],i)=>{
-      const label=mk('label',name);
+      const label=mk('label'),caption=mk('span',name);
+      label.append(caption);fieldLabels.push(caption);
       const input=mk('input');
       input.inputMode='decimal';input.autocomplete='off';input.maxLength=16;
       input.value=String(rec.values[i]??'').slice(0,16);
@@ -4936,7 +7243,7 @@ function renderExercise() {
   else next=taskButton('回到第一题',()=>jumpStep(0,0));
   foot.append(prev,next);
   box.append(form,result,help,note,work,foot);
-  paint();
+  paint();noticeFor(snapshot());
 }
 addEventListener('storage',event=>{
   if (event.key!==practiceKey && event.key!==null) return;
